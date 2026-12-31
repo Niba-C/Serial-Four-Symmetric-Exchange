@@ -1,0 +1,3717 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\Span}{\operatorname{span}}
+\title{Serial symmetric exchanges of four prescribed elements outside characteristics two and three}
+\author{Shaohang Ni\\\small AI-assisted mathematical research project}
+\date{30 December 2026\\\small Private manuscript; native and independent kernel verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a structural argument for serial symmetric exchange of four
+prescribed elements of one basis of a matroid representable over a field
+of characteristic different from two and three, with a suitable four elements of a second basis.
+This is an exact length-four exchange statement, with both intermediate
+sets bases at each step. The rectangular formulation is a simultaneous
+nested-minor problem for two matrices \(A,B\) with \(AB=I_4\).
+The proof analyzes a counterexample minimal in the number of donor
+atoms. A two-donor obstruction and tight rank cuts constrain the
+active support patterns; higher principal minors and an acyclicity
+argument eliminate trace-zero active donors, leaving rank-two
+configurations. The remaining families are excluded by explicit
+minor certificates and trace identities. Counterexamples in
+characteristic two to the unrestricted prescribed-four statement
+make the field hypothesis relevant; characteristic three remains open here. The argument does not assert
+the general serial symmetric exchange conjecture.
+\end{abstract}
+
+\section*{Introduction and prior work}
+
+Serial symmetric exchanges sharpen the ordinary basis-exchange axiom by
+requiring a sequence of single exchanges, each preserving both bases.
+Gabow's problem~\cite{gabow} concerns a reversal of two entire disjoint
+bases; Kotlar and Ziv~\cite{kotlar-ziv} formulate a more restrictive
+prescribed-subset problem (Conjecture 3.2) and establish it for a
+two-element prescribed set. The distinction is essential: a serial
+exchange of an arbitrary subset of a given size is stronger than the
+existence of a serial chain of that length starting from the given bases.
+For example, their rank-four full-exchange result does not establish the
+four-element prescribed-subset theorem in a matroid of higher rank.
+The unrestricted full-reversal question has been settled for several
+classes, in particular for regular matroids~\cite{regular}.
+
+McGuinness~\cite{mcguinness} established the three-element prescribed
+property for binary matroids. A recent online research note~\cite{mira}
+proves that the unrestricted prescribed-subset conjecture fails already
+at size four, giving explicit examples over the two- and four-element
+fields (of ranks eight and seven, respectively), and contains a proof
+of the prescribed-three property. Farhat's recent preprints~\cite{farhat1,farhat2}
+distinguish the first and final partners and give a weaker characteristic-zero
+restriction on such an obstruction; in particular compatibility of
+some first partner with some final set is not a proof of a full four-step
+chain. The problem we address is the four-element restriction of the
+prescribed-subset problem over fields of characteristic zero or
+prime characteristic at least five. The examples in characteristic two
+do not resolve this restriction; characteristic three is not settled here.
+
+The simultaneous-exchange results of Oki and Schwarcz~\cite{oki-schwarcz}
+are another important recent development. The conclusion in the present
+paper is an exact chain of nested exchanges, not merely a simultaneous
+exchange or a sequence allowed to use additional elements. We do not claim
+a resolution of Gabow's unrestricted conjecture or the false general
+prescribed-subset conjecture.
+
+The proof works with a rectangular pair realizing precisely the
+prescribed four coordinates, reducing all questions about legality to
+paired minors. Its main ideas are the obstruction to two-donor prefixes,
+the use of actual full-endpoint quotients and the matroid intersection
+rank formula, and the interaction between trace-zero and trace-nonzero
+donors. Although several support case analyses are needed, each eventual
+contradiction concerns an actual serial chain or exact identity, rather
+than a generic choice of coefficients. The finite singleton-class
+certificates are exact polynomial determinant equalities; an optional
+independent finite support verification of the small four-donor
+endpoint arguments is included for reproducibility.
+
+\paragraph{Status of this version.}
+The full theorem under the two scalar conditions \(2\ne0\) and
+\(3\ne0\) in the field is formalized in Lean 4.36.0.
+All 4,547 native build jobs passed, including a concrete specialization
+to \(\mathbb F_5\); the terminal declarations use only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The literal ambient-matrix theorem has the same scope. The reduction
+from represented matroids to matrices is mathematical, not a separate
+Mathlib matroid-interface theorem. The exact named export passed nanoda (27,116 declarations, no typechecker errors) and con-ron (25,641 declarations accepted). Senior and human review remain pending; priority and publication acceptance are not claimed.
+
+
+
+\section{Statement and matrix formulation}\label{sec:model}
+Throughout, the field has \(2\ne0\) and \(3\ne0\).
+Consequently \(4,6\ne0\), and the natural-number casts of the integers
+between zero and four are injective. Whenever a projected rank is
+identified by its trace, the relevant rank is at most four.
+All determinant and support arguments otherwise take place in the
+field; no ordering or infinitude of the field is used.
+
+
+Let \(P_0,D_0\) be bases of a finite matroid, and \(X\subseteq P_0\setminus D_0\).
+A \emph{serial symmetric exchange of \(X\)} is an ordering
+\(x_1,\ldots,x_k\) of \(X\) and a list of distinct elements
+\(y_1,\ldots,y_k\) of \(D_0\setminus P_0\) such that, for every \(0\leq j\leq k\),
+\[
+ (P_0\setminus\{x_1,\ldots,x_j\})\cup\{y_1,\ldots,y_j\},
+ \quad
+ (D_0\setminus\{y_1,\ldots,y_j\})\cup\{x_1,\ldots,x_j\}
+\]
+are both bases. In particular, the length of a serial exchange is the
+cardinality of the prescribed set.
+
+\begin{theorem}\label{thm:main}
+Let \(M\) be a finite matroid represented over a field of characteristic different from two and three.
+For any two bases of \(M\), every prescribed four-element subset of
+their difference admits a serial symmetric exchange.
+\end{theorem}
+
+We prove a rectangular matrix formulation. Rows of a \(4\)-by-\(m\)
+matrix \(A\) and columns of an \(m\)-by-\(4\) matrix \(B\) are indexed by
+the same four coordinates; the other indices, called \emph{donors}, form
+a common set of size \(m\). A pair \((J,E)\) of equally sized sets
+of coordinates and donors is \emph{legal} if
+\[
+ \det A[J,E]\ne0,\qquad \det B[E,J]\ne0.
+\]
+The empty pair is legal. A \emph{serial chain} of length four comprises
+legal states each obtained from the preceding one by adding one
+coordinate and one donor.
+
+\begin{theorem}\label{thm:matrix}
+Over any field \(K\) with \(2\ne0\) and \(3\ne0\), if \(AB=I_4\), then there
+exists a serial chain of length four. Equivalently, there are an
+ordering \(i_1,\ldots,i_4\) of the coordinates and distinct donors
+\(g_1,\ldots,g_4\) such that both
+\[
+ \det A[(i_1,\ldots,i_j),(g_1,\ldots,g_j)],\quad
+ \det B[(g_1,\ldots,g_j),(i_1,\ldots,i_j)]
+\]
+are nonzero for each \(1\le j\le4\).
+\end{theorem}
+
+\begin{lemma}\label{lem:rectangular}
+Theorems~\ref{thm:main} and~\ref{thm:matrix} are equivalent.
+\end{lemma}
+\begin{proof}
+Contract the common elements of the two bases and restrict to their union.
+Both bases are now disjoint; any swap in this represented minor lifts to
+the original matroid by restoring the contracted elements. Normalize one
+basis to the standard basis of \(K^m\) and the other to the columns of
+an invertible matrix \(T\). On the four prescribed row coordinates \(X\),
+put \(A=T[X,:]\), \(B=T^{-1}[:,X]\). Then \(AB=I_4\).
+Express the two swapped bases in their respective original basis
+coordinates and expand their determinants along the unchanged identity
+columns. This shows that each simultaneous swap is valid precisely when
+the two indicated minors are nonzero. It gives every prefix, not
+merely the final exchange.
+
+Conversely, given \(AB=I_4\), the row space of \(A\) is complementary to
+the annihilator of the column space of \(B\): a row in the intersection
+has the form \(uA\) with \(uAB=u=0\). Append a basis of that annihilator
+as rows of \(A\) to give invertible \(T\). Then \(TB=(I_4,0)^{\mathsf T}\),
+so \(B\) is the first four columns of \(T^{-1}\). The column matroid of
+\([I_m\mid T]\), with the first four standard vectors prescribed, gives
+the converse.
+\end{proof}
+
+\subsection{Minimal counterexamples and notation}
+
+Assume throughout that Theorem~\ref{thm:matrix} fails and choose a
+counterexample with the least possible number of donors over the given
+field. Write
+\[
+ A=(a_g)_g,\quad B=(b_g)_g,\quad
+ \sum_g a_g b_g=I_4,\quad P=BA,\quad t_g=b_g a_g .
+\]
+Here \(a_g\) is a column, \(b_g\) a row, and \(a_g b_g\) is called an
+atom. A zero atom can be discarded. Indeed all atoms are linearly
+independent: if \(\sum_g c_g a_g b_g=0\) is a nontrivial relation,
+replace each coefficient by \(1+s c_g\), choosing \(s\) to make at
+least one vanish, and discard the vanishing atoms. This preserves the
+identity sum, and a serial chain in the reduced family lifts to a chain
+in the original family, since nonzero factor scalars do not change
+vanishing of minors. This contradicts minimality.
+In particular both factors of each atom are nonzero, and distinct
+atoms are not proportional.
+
+A donor \(g\) is \emph{active at \(i\)} when
+\(\alpha_i(g)=(a_g)_i(b_g)_i\ne0\); this is precisely the legal-singleton
+condition. Let \(N\) be the set of donors with \(t_g\ne0\), and \(O\)
+the set with \(t_g=0\) but some active position. All other donors are
+inactive. Inactive factors have disjoint coordinate supports. We write
+\(N_j\) for the members of \(N\) with exactly \(j\) active positions.
+Each coordinate has some active donor because its diagonal entry in
+\(AB\) is \(1\). The sum of traces of \(N\) is \(4\).
+For distinct donors define
+\[
+ T_{gh}=\det P[\{g,h\},\{g,h\}]
+       =t_gt_h-(b_g a_h)(b_h a_g).
+\]
+We write \(g\to h\) when \(b_g a_h\ne0\).
+A legal pair of rows and donors is \emph{reachable} when there is an
+active slot among its two rows and two donors.
+
+When normalizing factors solely for minor-vanishing and support tests,
+we may multiply each factor by its own nonzero scalar. When using the
+identity sum or its entries, we retain the actual atom coefficients.
+Diagonal changes of coordinate basis preserve \(AB=I_4\); reciprocal
+rescaling of a donor's two factors preserves its atom.
+
+\subsection{Principal minors and actual full endpoints}
+
+Call a four-set of donors a \emph{full endpoint} if its two factors
+are square nonsingular matrices. A feasible paired triple on three
+coordinates using a subset of these donors can be followed by its
+missing coordinate and donor. Thus seriality of such a local triple
+would solve the problem.
+
+\begin{lemma}\label{lem:principal-extension}
+A nonzero principal minor of \(P\) is contained in a nonzero principal
+minor of order four. Moreover, for every donor,
+\[
+ \sum_{h\ne g} T_{gh}=3t_g.
+\]
+\end{lemma}
+\begin{proof}
+\(P=BA\) is idempotent of rank \(4\). If \(C=P[F,F]\) is invertible,
+write \(P=\begin{pmatrix}C&E\\ F'&G\end{pmatrix}\).
+Its Schur complement \(S=G-F'C^{-1}E\) has rank \(4-|F|\).
+The block identities for \(P^2=P\) give \(ES=SF'=0\) and \(S^2=S\).
+For instance \(EF'=C-C^2\), \(EG=E-CE\) imply \(ES=0\);
+using the dual identity and \(G^2=G-F'E\) gives \(S^2=S\).
+Thus \(\operatorname{tr}S=4-|F|\), and the bordered determinant formula gives
+\[
+ \sum_{h\notin F}\det P[F\cup\{h\},F\cup\{h\}]
+  =(4-|F|)\det C.
+\]
+For \(|F|<4\) this is nonzero, so iteration proves the first statement.
+Cauchy--Binet expresses a principal minor of \(P\) as a sum of paired
+row-minor products of \(A,B\); a nonzero principal minor of order four
+is a full endpoint. Finally the unrestricted size-two identity,
+including trace-zero donors, follows from
+\[
+ \sum_{h\ne g}T_{gh}=P_{gg}\operatorname{tr}P-(P^2)_{gg}=3t_g.
+\]
+\end{proof}
+
+\section{Elementary local reductions}\label{sec:local}
+
+\begin{lemma}\label{lem:ranktwo}
+Consider any family of columns and rows of size \(2\), with sum of
+rank-one products equal to \(C\). If there is no serial two-step chain,
+then either there is no pair of donors independent in both factors,
+in which case \(C\) has rank at most one, or every nonzero atom is a
+scalar matrix unit and at least one diagonal entry of \(C\) is zero.
+\end{lemma}
+\begin{proof}
+Discard zero atoms. If no compatible pair exists, either all columns
+or all rows are parallel: two independent columns must have parallel
+rows, and any further nonzero column is independent of at least one
+of the two. Thus the sum has rank at most one.
+Otherwise choose a compatible pair. Both must be inactive, since a
+compatible pair with an active slot serializes. In dimension two a
+bilateral inactive atom is a pure off-diagonal unit; the pair uses
+opposite types. Any active atom must be incompatible with both.
+Incompatibility with \(e_1e_2^{\mathsf T}\) means either its column
+is parallel to \(e_1\) or its row parallel to \(e_2^{\mathsf T}\).
+Together with the analogous condition for \(e_2e_1^{\mathsf T}\)
+this forces one of the diagonal units. Both diagonal types cannot
+occur, because they would give a compatible active pair.
+\end{proof}
+
+\begin{lemma}\label{lem:serialthree}
+Under \(3\ne0\), rectangular factors of size \(3\) with
+identity product admit a serial chain of length three. Consequently,
+no active donor in the counterexample of order four has a factor
+of support size one.
+\end{lemma}
+\begin{proof}
+For an active pivot of donor \(g\) at coordinate \(i\) write
+\(a=(a_g)_i,\ b=(b_g)_i,\ \alpha=ab\ne0\), and let \(u,v\)
+be its column and row on the other coordinates. Eliminate the pivot,
+defining
+\[
+ A'=A[J,H]-(u/a)A[i,H],\qquad
+ B'=B[H,J]-B[H,i](v/b),
+\]
+where \(J,H\) omit the pivot coordinate and donor. Schur determinant
+expansion shows that any successful residual prefixes lift to the
+original chain. Direct multiplication using \(AB=I\) gives
+\[
+ A'B'=I_2+uv/\alpha,\qquad \det(A'B')=t_g/\alpha.
+\]
+If no serial triple exists and \(t_g\ne0\), the residual sum is
+invertible for every active pivot. Lemma~\ref{lem:ranktwo} forces a
+zero diagonal: some other product \(\alpha_j(g)\) equals
+\(-\alpha_i(g)\). One active coordinate would be impossible, and
+two would force trace zero. Thus \(g\) is active on all three.
+For another donor \(h\) whose column and row are both nonparallel to
+those of \(g\), the ratio functions \(a_h/a_g\) and \(b_h/b_g\) are
+nonconstant triples. Each residual vector is nonzero after any pivot.
+There is an index at which the first ratio differs from its values
+at both other indices; pivot there. The resulting nonzero atom has
+a column supported on both entries, contrary to
+Lemma~\ref{lem:ranktwo}. Hence every donor has its column parallel
+to \(a_g\) or row parallel to \(b_g\). Their sum has rank at most two,
+contrary to the identity. All donors under a failure must have trace
+zero; their sum of traces is instead \(3\).
+
+The same pivot computation in size \(4\) gives \(I_3+uv/\alpha\).
+If one original factor is pure at an active position, one of \(u,v\)
+is zero, so the residual product is \(I_3\). The first part completes
+the chain.
+\end{proof}
+
+\begin{lemma}\label{lem:dense-triple}
+In two nonsingular paired square matrices of order three, a donor
+active on all three rows, or active on two rows with at least one
+factor nonzero on the third, guarantees a serial triple.
+\end{lemma}
+\begin{proof}
+With all three active, each ratio function of any other donor relative
+to this one is nonconstant by independence. Two nonconstant functions
+on a finite set have a pair of indices differing in both: if a pair
+differing in the first has equal second values, choose a third index
+with different second value and one of the pair whose first value
+differs. The two-by-two paired minors are nonzero and a singleton
+is active.
+For two active rows \(i,j\), independently normalize the donor's
+factors to \((1,1,u)\) and \((1,1,v)\) on \(i,j,k\), with \(uv=0\).
+Pivot at \(i\). If no residual singleton is active, the invertible
+residual factors are crossed monomial. After relabeling the other
+two donors, their columns on \(j,k\) are \((x,0),(0,y)\) and rows
+\((0,Y),(X,0)\), all four scalars nonzero. Pivot instead at \(j\):
+the new \(k\)-entries are the old \(k\)-entries minus \(u\) times
+the old \(j\)-entry in the first factor and minus \(v\) times the
+old \(j\)-entry in the second. If \(u\ne0\) the first remaining donor
+is now active on \(k\); if \(v\ne0\) the second is. The given full
+triple supplies the last step.
+\end{proof}
+
+\begin{lemma}\label{lem:local-three}
+In a nonsingular paired square triple where every donor has some
+activity, nonseriality forces the active entries to form a perfect
+matching. After ordering by that matching and normalizing its entries
+to \(1\), one factor is the identity and the other has all
+off-diagonal reciprocal pairs nonzero with product \(1\).
+\end{lemma}
+\begin{proof}
+Any reachable pair would complete the triple. After any active pivot,
+the two residual factors are invertible but have no active entries,
+hence have crossed monomial support.
+
+Suppose \(g\) has two active rows \(i,j\). By
+Lemma~\ref{lem:dense-triple}, its two entries on the remaining row \(k\)
+are zero. Another donor active on \(k\) would give a reachable pair
+with \(g\), so the other donors are inactive there. Full rank forces
+one of them, \(h\), to have a nonzero first-factor entry on \(k\),
+and the other, \(l\), a nonzero second-factor entry (with respective
+opposite entries zero). The crossed residual support after a pivot
+of \(g\) at \(i\) makes \(h\)'s first-factor entries on \(i,j\)
+proportional to \(g\)'s, but not its second factor; dually \(l\)'s
+second factor is proportional on \(i,j\), but not its first.
+These proportional factors are nonzero because both other donors
+have some activity on \(i,j\). Thus the pair \(h,l\) on \(i,j\) is
+reachable, a contradiction.
+
+Every donor therefore has one active row. Suppose two \(h,l\) share
+row \(c\). Their entries there are nonzero in both factors.
+On another row they cannot have entries independent of those at \(c\)
+in both factors, since the resulting pair would be reachable.
+If a nonzero first-factor row of the two entries is proportional
+to their row at \(c\), both entries are nonzero and their second-factor
+entries on that row are zero by inactivity. The dual assertion holds.
+Independence of their two columns and rows forces one other row \(i\)
+independent in the first factor (zero in the second), and the other
+row \(j\) independent in the second (zero in the first).
+Full rank forces the third donor \(d\) to have a nonzero first-factor
+entry at \(j\) and nonzero second-factor entry at \(i\).
+If \(d\) is active at \(c\) or \(i\), both pairs with \(h,l\) on rows
+\(c,i\) are nonsingular in the second factor. Their first-factor
+minors cannot both vanish, since that would force the two distinct
+first-factor ratios on \(c,i\) to coincide or the active entry of
+\(d\) to vanish. If \(d\) is active at \(j\), transpose this argument.
+Thus the matching is perfect.
+
+Normalize all matched entries to \(1\), with only these entries active.
+For each unordered pair \(i,j\) failure to reach a pair gives
+\[
+ (1-A_{ij}A_{ji})(1-B_{ij}B_{ji})=0.
+\]
+By off-diagonal inactivity, exactly one factor has nonzero reciprocal
+off-diagonal entries on this pair and the other has both entries
+zero. If the three pairs are not assigned to the same factor, one
+factor has just a single reciprocal pair and all other off-diagonal
+entries zero. Its determinant is \(1-1=0\), a contradiction.
+\end{proof}
+
+
+
+\section{The two-donor obstruction}
+
+We first establish the local restriction that will be used throughout the proof. All minors in this section are paired minors, in the sense of Section~\ref{sec:model}. For two distinct donor labels \(g,h\), write
+\[
+ T_{gh}=\det P[\{g,h\},\{g,h\}],\qquad P=BA.
+\]
+A two-row set \(I\) is \emph{reachable} for \(g,h\) if its paired minor is nonzero and at least one of the four positions of \((I,\{g,h\})\) is active. Equivalently, it gives the second stage of a paired chain. A set of labels is \emph{viable} if it is contained in a full common donor basis. In the rest of the proof we work in a counterexample with the smallest possible number of donor labels. As explained in Section~\ref{sec:model}, its atoms are bilateral, no two atoms are proportional, and all atoms are linearly independent as matrices.
+
+\begin{lemma}[Adjacent replacement]\label{lem:adjacent-ridge}
+Let \(A_0,B_0,U_0,V_0\) be compatible rectangular matrices over \(K\) with
+\(A_0B_0=U_0V_0=C\), where \(C\) is nonsingular of size \(q\times q\) and the field scalar \(q\) is nonzero.
+There is a common basis of \(q\) donor labels of \(A_0,B_0\) in which one
+label can be replaced by an external label of \(U_0,V_0\), keeping
+both determinants nonzero.
+\end{lemma}
+\begin{proof}
+Fix a set \(J\) of \(q-1\) donor labels. By multilinearity of the two
+determinants, the sum of paired determinant products over all donor
+extensions of \(J\) equals the corresponding sum over all external
+extensions: both are the same linear functional of the atom sum \(C\).
+Ordering the same labels in the two determinants does not change their
+product. If no full donor basis admits an external replacement, the external
+sum is zero whenever \(J\) extends to a full donor basis; if \(J\) does not
+extend, the donor sum is zero directly. Consequently every donor-extension
+sum is zero. Summing over \(J\) and applying Cauchy--Binet gives
+\(q\det C=0\), contradicting the stated nonzero scalar hypothesis. The application below has \(q=2\).
+\end{proof}
+
+\begin{lemma}[Quotient of a viable reachable pair]\label{lem:pairquotient}
+Let \(g,h\) be viable and have a reachable row pair. Quotient the column
+space by \(\langle a_g,a_h\rangle\), and restrict the row space to the
+annihilator of \(\langle b_g,b_h\rangle\). In the resulting pair of
+two-dimensional spaces, normalize the factors of any full residual
+donor pair to the two coordinate axes, independently on the left and
+right. Every external coordinate outside a reachable row pair has
+disjoint factor supports. In particular the two external coordinates
+complementary to a reachable row pair are opposite off-diagonal
+matrix units, up to nonzero coefficients. All bilateral projected
+donor atoms are scalar matrix units, with at most one of the two
+off-diagonal orientations present.
+\end{lemma}
+\begin{proof}
+Let \(L\) denote the surjective quotient map and \(R\) the injective map
+onto the common row annihilator. Projected atoms are
+\((La_d,b_dR)\) and the external atoms are \((Le_i,e_i^{\mathsf T}R)\).
+Both atom sums equal \(LR\). By determinant expansion, two residual
+donors form a common basis exactly when they complete \(g,h\) to
+a full endpoint. A residual donor together with external coordinate
+\(i\) forms a common basis exactly when \(g,h\) and that donor give
+a legal triple omitting row \(i\); two external coordinates form a
+common basis exactly when \(g,h\) are legal on their complement.
+
+An external coordinate \(i\) outside a reachable pair cannot replace
+one member of any residual common donor basis, since the resulting
+triple would extend the given reachable pair inside a full endpoint.
+Call such a coordinate forbidden. In normalized coordinates, a
+forbidden external atom cannot have a nonzero diagonal product,
+since it would replace the corresponding normalized basis member.
+Two complementary external coordinates are themselves a common
+basis, so their disjoint supports make them opposite monomial
+off-diagonal atoms. Call their orientations \(E_{12}\) and \(E_{21}\).
+
+For any projected donor \(d\) with \(a_{2d}b_{d2}\ne0\), the pair
+consisting of \(d\) and normalized donor 1 is a common basis.
+Replacing donor 1 by \(E_{12}\) forces \(b_d\) to be supported on
+coordinate 2; replacement by \(E_{21}\) forces \(a_d\) to be
+supported there. Thus \(d\) is a diagonal atom. The argument with
+coordinate 1 is identical. If neither diagonal product is nonzero,
+a bilateral atom is necessarily \(E_{12}\) or \(E_{21}\).
+Donor atoms of both latter types cannot occur, since they would
+form a common basis in which a forbidden external atom replaces
+one member. This proves the assertion. The conclusion is unchanged
+if we further normalize the two specified opposite external atoms:
+they are already pure units, so only coordinate permutations and
+nonzero coordinate scalings are involved.
+\end{proof}
+
+\begin{theorem}[Two-donor obstruction]\label{lem:pair}
+If \(T_{gh}\ne0\) and \(g,h\) have a reachable pair, exactly one
+position of these two donor labels is active (among all four rows).
+In this case the active donor has support sizes \(3,2\), up to
+transpose. More precisely, after relabeling the rows, the active
+donor has \(A\)-support \(\{1,3,4\}\) and \(B\)-support \(\{1,2\}\),
+and the other donor has \(A\)-support \(\{2\}\) and \(B\)-support
+\(\{1,3,4\}\). The reachable row pair is \(\{1,2\}\).
+With the same labels, the paired minor products satisfy
+\(m_{12}+m_{24}=0\).
+In particular, \(T_{gh}=0\) whenever both donor labels are active.
+\end{theorem}
+\begin{proof}
+Suppose first that \(T_{gh}\ne0\) and the pair is reachable. Its
+two column vectors and two row vectors are independent and their
+pairing is nonsingular. Consequently \(LR\) in Lemma~\ref{lem:pairquotient}
+is nonsingular. By Lemma~\ref{lem:adjacent-ridge}, at least one
+external coordinate is not forbidden. Thus all reachable row pairs
+have a common row.
+
+If there are at least two reachable pairs, their common intersection
+is a singleton \(i\), and the other three external coordinates are
+forbidden. Two of these have one orientation and the third the
+opposite orientation. Write the former as
+\[
+ U_j=a_j e_1,\quad V_j=b_j e_2^{\mathsf T},\qquad
+ U_k=a_k e_1,\quad V_k=b_k e_2^{\mathsf T},
+\]
+and the latter as \(U_l=a_l e_2,V_l=b_l e_1^{\mathsf T}\), with all
+six coefficients nonzero. Write \(U_i=(a,b)^{\mathsf T},V_i=(c,d)\).
+The aggregate is triangular and nonsingular, and only coordinate
+\(i\) contributes diagonal entries. Hence \(ac,bd\ne0\). External
+coordinate \(i\) forms a common basis with each other coordinate.
+Their complementary row pairs, lying in \(\{j,k,l\}\), are legal
+but not reachable. Thus rows \(j,k,l\) have no active position of
+either donor. For either donor, write its original entries as
+\(x_s,y_s\). The two kernel equations give
+\[
+ bx_i+a_lx_l=0,\qquad cy_i+b_ly_l=0.
+\]
+Consequently \(x_ly_l=(bc/(a_lb_l))x_iy_i\), and row \(i\) is
+inactive also, a contradiction.
+
+There is therefore exactly one reachable pair. Relabel it as
+\(\{1,2\}\); the external coordinates 3 and 4 have factors
+\[
+ U_3=(a_3,0)^{\mathsf T},\quad V_3=(0,b_3),\qquad
+ U_4=(0,a_4)^{\mathsf T},\quad V_4=(b_4,0).
+\]
+All four coefficients are nonzero. Put
+\(U_i=(a_i,b_i)^{\mathsf T}, V_i=(c_i,d_i)\) for \(i=1,2\).
+By exchanging the normalized axes and relabeling 3,4 if needed,
+assume that the aggregate is upper triangular. Thus
+\[
+ b_1c_1+b_2c_2+a_4b_4=0,\qquad
+ a_1c_1+a_2c_2\ne0,\qquad b_1d_1+b_2d_2\ne0.
+\]
+We may take \(b_1c_1\ne0\). External coordinates 1 and 3 form
+a common basis, so complementary rows \(\{2,4\}\) are legal but
+not reachable. Both rows are inactive for both labels. If
+\(b_2c_2\ne0\), the same argument using external coordinates
+2 and 3 would make row 1 inactive as well. Hence \(b_2c_2=0\).
+
+For either donor the kernel equations are
+\begin{align}
+ x_3&=-(a_1x_1+a_2x_2)/a_3,&
+ x_4&=-(b_1x_1+b_2x_2)/a_4,\label{eq:skernelA}\\
+ y_3&=-(d_1y_1+d_2y_2)/b_3,&
+ y_4&=-(c_1y_1+c_2y_2)/b_4.\label{eq:skernelB}
+\end{align}
+Suppose first \(b_2=0\). Inactivity at row 4 implies
+\(x_1(c_1y_1+c_2y_2)=0\); since some donor is active at 1,
+\(c_2\ne0\). For any such donor \(y_2\ne0\), so \(x_2=0\).
+Nonsingularity on rows 1 and 2 implies that exactly one donor
+is active at 1. If row 3 were active, both of its factor-row
+vectors would be nonzero, and must be parallel to opposite
+ones among rows 1,2: otherwise a row pair containing 3 would
+be reachable. The possibilities
+\[
+ A_3\parallel A_1,\ B_3\parallel B_2,\qquad
+ A_3\parallel A_2,\ B_3\parallel B_1
+\]
+give, respectively, \(a_2=d_1=0\) or \(a_1=d_2=0\), by
+\eqref{eq:skernelA}--\eqref{eq:skernelB}. The first is contrary
+to the second nonzero aggregate diagonal. In the second,
+\(a_2,d_1\ne0\) and external coordinates 1 and 2 form a
+common basis, making rows \(\{3,4\}\) reachable, a contradiction.
+If \(c_2=0\) instead, transpose the two factor spaces and interchange
+the two normalized axes. The aggregate is again upper triangular,
+the indicated opposite external orientations are retained, and the
+new second column coordinate is the old first row coordinate.
+The same argument applies. Hence row 3 is inactive, proving the
+unique-active-position conclusion.
+
+We record the exact supports in the \(b_2=0\) case; the other
+is its transpose. Label the active donor \(g\). Then \(x_1,y_1,y_2\)
+for \(g\) are nonzero and \(x_2=0\). For the second donor,
+independence and inactivity on row 2 give \(x_2\ne0,y_2=0,y_1\ne0\).
+The row-4 equation makes its \(y_4\ne0\), hence its \(x_1=0\).
+For \(g\), \(x_4\ne0,y_4=0\). Since \(b_1d_1\ne0\),
+the second donor has \(y_3\ne0,x_3=0\) and \(a_2=0\).
+The first aggregate diagonal gives \(a_1\ne0\), hence
+\(g\) has \(x_3\ne0,y_3=0\) and \(d_2\ne0\).
+These give the claimed supports. Substitution into
+\eqref{eq:skernelA}--\eqref{eq:skernelB} gives the only nonzero
+paired products on rows \(12,23,24\), with
+\(m_{24}/m_{12}=b_1c_1/(a_4b_4)=-1\).
+
+It remains to show that two active labels with \(T_{gh}\ne0\)
+would have a reachable pair. At row \(i\) put
+\[
+ \alpha_i=A_{ig}B_{gi},\quad \beta_i=A_{ih}B_{hi},
+ \quad r_i=A_{ig}B_{hi},\quad s_i=A_{ih}B_{gi}.
+\]
+Then
+\[
+ m_{ij}=\alpha_i\beta_j+\alpha_j\beta_i-r_i s_j-r_j s_i.
+\]
+If no pair is reachable, \(m_{ij}=0\) whenever either row
+is active for either donor. On inactive rows, \(r_is_i=0\), so
+Cauchy--Binet gives
+\[
+ T_{gh}=-\Big(\sum_{\text{inactive }i} r_i\Big)
+            \Big(\sum_{\text{inactive }i} s_i\Big).
+\]
+If \(T_{gh}\ne0\), there are distinct inactive rows with
+\(r_i\ne0\) and \(s_j\ne0\). Using their vanishing pair products
+against active rows forces \(r=s=0\) on every active row.
+It follows that \(\alpha_i\beta_i=0\) on all rows and
+\(\alpha_i t_h+\beta_i t_g=0\) on each active row (sum the
+pair products for that row). If either trace is nonzero,
+the other donor cannot be active. If both traces are zero,
+both active donors would require at least two active rows each,
+disjoint; this leaves no room for the two distinct inactive
+rows. Therefore any both-active pair with nonzero \(T\) is
+reachable, contrary to its established unique active position.
+\end{proof}
+
+We shall also use the following consequence of the last calculation:
+in a nonreachable pair with \(T_{gh}\ne0\), both factors of \(h\)
+vanish on every active row of \(g\). Indeed \(r=s=0\) there and
+both factors of \(g\) are nonzero there.
+
+\begin{lemma}[Activity and support restrictions]\label{lem:Nlarge}\label{lem:N2shape}\label{lem:OallT}
+Every \(N\) donor has either one or two active rows. In the
+two-active case its factor supports have size \(3,3\), with
+opposite one-sided entries on the two remaining rows.
+There is then an inactive donor of pure opposite off-diagonal
+type on those two remaining rows whose \(T\) with it is nonzero.
+For every \(O\) donor \(g\), \(T_{gh}=0\) for every label \(h\).
+No \(N\) donor has a dense factor.
+\end{lemma}
+\begin{proof}
+Here \(N\) denotes the donors of nonzero trace, \(O\) the
+active donors of zero trace, and the remaining donors are
+inactive. For \(g\in N\), the principal-extension identity
+(Lemma~\ref{lem:principal-extension}) gives
+\(\sum_h T_{gh}=3t_g\ne0\); by Theorem~\ref{lem:pair} some
+inactive \(h\) has \(T_{gh}\ne0\). If \(g\) has at least two
+active rows, the pair cannot be reachable. The last calculation
+of Theorem~\ref{lem:pair} gives two distinct inactive rows with
+nonzero \(r_i,s_j\). Only two other rows exist, and there
+\(g\) has an \(A\)-only entry and a \(B\)-only entry,
+respectively; \(h\) must be pure on the opposite entries,
+as it is zero on both active rows and inactive everywhere.
+This proves the \(N\) assertions. A single-active \(N\) with
+a dense factor has its other factor pure at the active row,
+already excluded by Lemma~\ref{lem:serialthree}; the two-active
+type is not dense.
+
+For \(g\in O\), there are at least two active rows. Any
+nonzero \(T\) partner would be nonreachable and therefore
+of exactly the same pure opposite type, on the two rows
+outside \(g\)'s actives. Minimality permits at most one atom
+of that proportionality class. But \(\sum_h T_{gh}=0\), so
+no nonzero term can occur.
+\end{proof}
+
+\begin{lemma}[Usability and absence of tight cuts]\label{lem:usable}
+Every bilateral donor belongs to a full common donor basis.
+The directed graph on all donor labels with an arc \(g\to h\)
+when \(b_g a_h\ne0\) is strongly connected.
+\end{lemma}
+\begin{proof}
+Let \(S,T\) partition the donor set, and put \(r_A(S)=
+\dim\langle a_d:d\in S\rangle\), with analogous \(r_B(T)\).
+Cauchy--Binet gives a full common basis, hence \(r_A(S)+
+r_B(T)\ge4\). If equality, set \(U=\langle a_d:d\in S\rangle\),
+\(W=\langle b_d:d\in T\rangle\). The identity \(AB=I\)
+gives \(\ker W\subseteq U\), so equality of dimensions
+makes \(U=\ker W\). The partial atom sum over \(S\) is a
+projection onto \(U\), with trace \(r_A(S)\). Its trace is
+also \(\sum_{d\in S}t_d\). Any two \(N\) labels have mutual
+nonzero Gram entries, by Theorem~\ref{lem:pair}; no such
+labels can be split across this cut, where \(W U=0\).
+All nonzero traces sum to \(4\) as a field scalar. Since \(0\le r_A(S)\le4\) and the five scalars \(0,1,2,3,4\) are distinct under our assumptions, \(r_A(S)=0\) or \(4\) as an integer.
+In the first case all columns in \(S\) are zero, and in the
+second all rows in \(T\) are zero. Bilaterality rules out
+any nontrivial tight cut.
+
+If \(d\) belongs to no full common basis, contract it
+independently in the two represented matroids. A common
+independent set then has size at most 2. By the matroid
+intersection min--max theorem, the remaining labels admit
+a partition \(S,T\) with
+\(r_A(S+d)+r_B(T+d)\le4\). Comparing to both original cuts
+forces equality, \(a_d\) and \(b_d\) in their respective
+spans over \(S,T\), and both cuts tight. The preceding
+argument forces a zero factor for \(d\), impossible.
+Finally, a nontrivial directed cut with no arc from \(T\)
+to \(S\) would have \(B_TA_S=0\), hence
+\(r_A(S)+r_B(T)\le4\), a forbidden tight cut.
+\end{proof}
+
+\begin{lemma}[Absent independent pair]\label{lem:absentpair}
+If two labels \(g,h\) are independent in both factors but not
+viable, the remaining donor labels admit a partition \(S,T\)
+such that
+\[
+ r_A(S)+r_B(T)=5,\quad r_A(S),r_B(T)\ge2,\quad
+ a_g,a_h\in\langle A_S\rangle,\quad b_g,b_h\in\langle B_T\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Contract \(g,h\) in both represented matroids. Their common
+independent sets have size at most 1, so the min--max theorem
+gives \(r_A(S+g+h)+r_B(T+g+h)\le5\). Both sides \(S,T\)
+are nonempty (otherwise the sum is \(6\)). The original
+cuts \((S+g+h,T)\) and \((S,T+g+h)\) are nontrivial and
+hence have rank sum at least 5 by Lemma~\ref{lem:usable}.
+Equality gives all assertions.
+\end{proof}
+
+
+\section{Exclusion of donors with a dense factor}\label{sec:dense}
+
+The results of the preceding section imply the following.
+Each member of \(N\) has either one active position, with neither
+factor pure, or two active positions, in which case both factors
+have support three with opposite one-sided extra coordinates.
+Every \(O\)-donor satisfies \(T_{gh}=0\) for every other donor \(h\).
+Any two \(N\)-donors have both cross products nonzero. We use
+bilateral usability and strong connectivity in the \emph{full}
+Gram digraph (Lemma~\ref{lem:usable}); no acyclicity assertion about
+the active digraph is needed in this section.
+
+For a full endpoint, put \(X=A_D,\ C=B_DA_D\). For each coordinate
+\(i\), let
+\[
+ Q_i=X^{-1}E_{ii}X=v_iw_i,
+\]
+where \(v_i\) is a column of \(X^{-1}\) and \(w_i\) a row of \(X\).
+They obey \(w_i v_j=\delta_{ij}\) and \(\sum_iQ_i=I_4\).
+The activity product for donor \(j\) at row \(i\) is
+\((Cv_i)_j(w_i)_j\).
+Its paired inverse activity is \( (v_i)_j(w_i C^{-1})_j\), since
+\(B_D^{-1}=XC^{-1}\). By complementary minors in the two
+invertible endpoint factors, nonzero inverse activity is precisely
+feasibility of the triple omitting donor \(j\) and coordinate \(i\).
+
+\begin{lemma}\label{lem:Olarge}
+Every \(O\)-donor has precisely two active positions.
+\end{lemma}
+\begin{proof}
+First suppose \(g\in O\) has four active positions, or three with
+the union of its two supports equal to all four rows. Every feasible
+triple containing \(g\) serializes by Lemma~\ref{lem:dense-triple}.
+Hence every principal Gram minor of order three containing \(g\)
+is zero, by Lemma~\ref{lem:principal-extension}. There are no
+reciprocal arcs involving \(g\) because \(T_{gh}=0\) and \(t_g=0\);
+a three-cycle through \(g\) would give a nonzero principal minor
+of order three. By usability, there is a full endpoint containing
+\(g\). Its Gram determinant must have a term with a directed cycle
+through \(g\), and the shortest possible such cycle has length
+four. Number its labels \(0=g,1,2,3\). There can be no forward
+shortcut on the cycle through \(g\). The endpoint matrix has shape
+\[
+ C=\begin{pmatrix}
+ 0&a&0&0\\
+ 0&t&b&0\\
+ 0&c&u&d\\
+ e&f&j&v
+ \end{pmatrix},\qquad abde\ne0 .
+\]
+Solving \(Cz=y\) shows that \(C^{-1}e_1\) has coordinate \(1\)
+zero, and \(C^{-1}e_3=e_0/e\).
+All inverse activities of donors \(1,2,3\) vanish, for their
+complementary triples contain \(g\). In particular,
+\[
+ (v_i)_1(w_iC^{-1})_1=0,\qquad
+ (v_i)_3(w_i)_0=0
+ \quad\text{for every }i .
+\]
+If all four rows of \(g\) are active, then \((v_i)_1\ne0\) at
+every row, forcing all \(w_i\) to annihilate \(C^{-1}e_1\),
+impossible. If exactly three rows are active and \(r\) is missing,
+the three corresponding \(w_i\)'s annihilate \(C^{-1}e_1\),
+which is therefore a nonzero multiple of \(v_r\). As its coordinate
+\(1\) is zero, \(g\)'s row factor at \(r\) is zero. The full union
+assumption forces \((w_r)_0\ne0\). Now all four \((w_i)_0\ne0\),
+so the second displayed identity forces every \((v_i)_3=0\),
+also impossible.
+
+It remains to exclude an \(O\)-donor \(g\) active on three rows
+\(S\) and with both factors zero on the remaining row \(k\).
+Any donor \(h\) active at \(k\) cannot share a full endpoint with
+\(g\): the row pairs \(\{i,k\}\) for \(i\in S\) are all reachable
+for \(\{g,h\}\). In a quotient by their two column and row spans
+with a full residual basis, the external complement axes of
+these pairs would all be forbidden. Their three two-element
+complements form a triangle on \(S\), whereas by
+Lemma~\ref{lem:pairquotient} forbidden axes in a legal pair must
+be opposite off-diagonal units. Two such types cannot color a
+triangle so that every edge is opposite.
+
+Call another donor \emph{viable with \(g\)} if there is a full
+endpoint containing the pair. We show that a viable \(d\) with
+\((a_d)_k\ne0\) has \(a_d|_S\) proportional to \(a_g|_S\).
+The preceding observation gives \((b_d)_k=0\).
+Any legal pair of rows for these two donors must be a pair on \(S\)
+and is reached. If there is exactly one such pair, normalize it
+as \(\{1,2\}\). Formulae of Lemma~\ref{lem:pairquotient} make the
+external axes \(3,4\) opposite off-diagonal units, say
+\(a_3b_3E_{12}\), \(a_4b_4E_{21}\), and the aggregate triangular
+(after interchanging the axes if needed). If the external axes
+\(1,2\) have factors \((a_i,b_i)^{\mathsf T},(c_i,d_i)\), the
+zero lower-left entry reads
+\(b_1c_1+b_2c_2+a_4b_4=0\).
+Thus some \(b_ic_i\ne0\); the complement of its legal external
+pair with axis \(3\) is another legal row pair. It cannot be
+unreached, since \(g\) has three active rows. Contradiction.
+
+If two of the pairs on \(S\) are reached, they share a center
+\(i\in S\). The other two external axes from \(S\) have one
+off-diagonal type and \(k\) the opposite type. With the center
+external column and row written \((a,b)^{\mathsf T},(c,d)\)
+and axis \(k\) the type \(E_{21}\), the second column and first
+row kernel equations imply for each of the two original donors
+\[
+ b(a_d)_i+a_k(a_d)_k=0,\qquad
+ c(b_d)_i+b_k(b_d)_k=0,
+\]
+with nonzero \(a_k,b_k\). Applied to \(g\), these equations give
+\(b=c=0\), since \(g\) is active at \(i\) and zero at \(k\).
+Consequently both factors of the pair are zero at \(k\).
+If all three row pairs on \(S\) are reached, axis \(k\) is the
+singleton opposite type among the four forbidden axes; the
+corresponding kernel equations again force both original factors
+zero at \(k\). These possibilities all contradict \((a_d)_k\ne0\).
+Thus no row pair on \(S\) is legal. Normalize ratios on \(S\)
+relative to the two dense factors of \(g\). If each of the two
+ratio functions is nonconstant, some pair differs in both,
+as in Lemma~\ref{lem:dense-triple}. Hence one factor is proportional
+on \(S\). It cannot be the row factor, as both rows vanish on \(k\)
+and the two donors share a full endpoint. This proves the claim,
+and the transposed claim holds for a viable \(d\) with
+\((b_d)_k\ne0\).
+
+We now quotient by the column and row of \(g\), preserving the
+\(k\)-coordinate in each quotient factor. Its two rank-three
+represented matroids have a common full basis by usability.
+Write \(A',B'\) for these factors. Our claim says that any viable
+column with nonzero \(k\)-entry projects to the pure \(k\)-line,
+and dually for rows. Choose \(h\) active at \(k\) (the \(k\)-diagonal
+of the identity is one). It cannot lie in a residual full basis.
+Contract it in both residual matroids and apply the matroid
+intersection rank formula. Because the resulting maximum common
+independent set has size at most one, a partition \(S_1,T_1\) of
+the other labels satisfies
+\[
+ r_{A'}(S_1+h)+r_{B'}(T_1+h)\le3 .
+\]
+The rank lower bounds from any full residual common basis on the
+two original cuts \(S_1+h\mid T_1\) and \(S_1\mid T_1+h\) force
+equality and \(h\) in both spans; their ranks sum to three. A full
+residual common basis saturates both spans, so it supplies a
+viable column with nonzero \(k\)-entry in \(S_1\) and viable row
+with nonzero \(k\)-entry in \(T_1\). Both respective \(k\)-lines
+are in the spans; one rank is one. Transpose if necessary so that
+the column rank is one. In the original coordinates all \(S_1\)
+columns and \(a_h\) belong to \(U=\operatorname{span}(a_g,e_k)\).
+Since \(h\) is active on \(k\) but cannot be pure, its column is
+dense. The \(N\)-support restrictions and
+Lemma~\ref{lem:serialthree} preclude a dense column of an \(N\)-donor.
+Thus \(h\) is an \(O\)-donor.
+
+Let \(W=\operatorname{span}(b_{T_1},b_g)\) in the original row
+space. Its dimension is three (the quotient row rank is two)
+and \(b_h\in W\). The identity \(AB=I_4\) gives
+\(\ker W\subseteq U\), since only \(S_1\) atoms contribute on
+\(\ker W\). Now \(b_h|_U\ne0\) by activity at \(k\), and
+\(b_ha_h=0\); consequently \(\ker W=Ka_h\).
+Reconstruct \(a_h=\sum_{d\in S_1}a_d(b_d a_h)\).
+Some nonzero summand has \(b_d a_h\ne0\). Since \(T_{hd}=0\)
+and \(t_h=0\), also \(b_ha_d=0\), so \(a_d\in Ka_h\),
+and \(t_d\ne0\). This is an \(N\)-donor with a dense column,
+the final contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:Odense}
+Neither factor of an \(O\)-donor has support four.
+\end{lemma}
+\begin{proof}
+Transpose if necessary and suppose \(g\in O\) has a dense column.
+In view of Lemma~\ref{lem:Olarge}, by diagonal conjugation and
+reciprocal factor scaling its shape on rows \(r,s,k,l\) is
+\[
+ a_g=(1,1,1,1)^{\mathsf T},\qquad
+ b_g=\gamma(1,-1,0,0),\quad \gamma\ne0 .
+\]
+We use the row shape without \(\gamma\) for zero tests, not to change
+the actual identity sum.
+
+\emph{The three-cycle shape.}
+There is a nonzero principal minor of order three containing \(g\).
+Otherwise, take a shortest directed cycle through \(g\) in the full
+strongly connected Gram graph. It has length four: in a shortest
+cycle through a zero-trace vertex, there is no forward shortcut,
+so any determinant term on its vertices must contain the whole
+cycle, with a unique cycle term. Rank four bounds its length.
+There is no two-cycle through \(g\) since \(T_{gh}=0\), or nonzero
+three-cycle since its principal minor would be nonzero.
+For the resulting full endpoint \(g,h,p,q\), \(C=B_DA_D\)
+has row \(g\) supported only at \(h\) and column \(g\) supported
+only at \(q\), and no arc \(h\to q\). Consequently \(C^{-1}e_q\)
+is pure \(g\). Inverse \(q\)-activity at either omitted row \(k,l\)
+is impossible by Lemma~\ref{lem:dense-triple} applied to the
+complementary triple. Since the column of \(g\) is dense, rows
+\(h,q\) of \(A_D^{-1}\) are both supported on \(r,s\):
+the first is a scalar multiple of \(b_g\) and the second vanishes
+at \(k,l\) by inverse inactivity. They are independent and both
+annihilate the column of \(g\), an impossibility in this coordinate
+two-space.
+
+Thus choose a nonzero three-cycle \(g\to h\to p\to g\).
+No feasible row triple on these donors contains \(r,s\) together,
+by Lemma~\ref{lem:dense-triple}. Use one on \(r,k,l\), allowing
+interchange of \(r,s\). Pivot \(g\) at \(r\); the other factors
+are crossed monomial. Relabeling \(k,l\), write their first
+factors on \(r,k,l\) as \((x,x+u,x),(a,a,a+w_0)\),
+where \(uw_0\ne0\); the second entries in rows \(k,l\) are
+\((0,v),(w,0)\), \(vw\ne0\).
+The cross products give \(A_{hr}-A_{hs}=\Delta\ne0\),
+\(\sum B_h=0\), \(A_{ps}=a\), and \(\sum B_p\ne0\)
+(here and below \(A_{hi}\) denotes the coordinate \(i\) of \(a_h\),
+and \(B_{hi}\) that of \(b_h\)).
+On the alternative triple \(s,k,l\), the second factor is
+nonsingular and the first determinant is proportional to
+\((u+\Delta)w_0\); if this is nonzero the pivot at \(s\) makes
+\(h\) active at \(l\) in the residual factors, a serial triple.
+Thus \(u+\Delta=0\). The triple \(r,s,l\) is feasible unless
+\(B_{pr}+B_{ps}=0\), and would serialize. Consequently \(t_p=aw\).
+If \(a\ne0\), either both \(S\)-entries of \(b_p\) are nonzero
+(\(p\) would be an \(N\)-donor with at least three activities),
+or both vanish (a pure active factor). Both impossible.
+After nonzero scaling of the column of \(p\), the universal
+shape for any such nonzero three-cycle is therefore
+\[
+ \begin{array}{c|c|c}
+ &a^{\mathsf T}&b\\\hline
+ g&(1,1,1,1)&(1,-1,0,0)\\
+ h&(x,x+u,x+u,x)&(y,-y-v,0,v)\\
+ p&(0,0,0,1)&(z,-z,w,0)
+ \end{array}
+ \qquad u,v,w\ne0 .                                      \tag{9}
+\]
+Here overall nonzero scalars may be suppressed in the displayed
+shapes for all minor tests.
+
+\emph{Full extensions of this cycle.}
+Write \(d\) for any full extending donor and, for this paragraph,
+its factors as \(A=(A_r,A_s,A_k,A_l)\), \(B=(B_r,B_s,B_k,B_l)\).
+The full determinants are nonzero precisely when
+\[
+ f=A_s-A_k\ne0,\qquad G=B_r+B_s+B_l\ne0.
+\]
+This follows by expanding the first along the pure column of \(p\);
+the second uses the annihilator \((1,1,0,1)^{\mathsf T}\) of the
+rows of \(g,h,p\). If \(B_k\ne0\), exchange \(g\) then \(d\) on
+\(s,k\), then \(h\) on \(l\) (the paired triple factors are
+proportional to \(u f\) and \(v B_k\)), then \(p\).
+Thus \(B_k=0\). As \(G\ne0\), \(T_{gd}=0\) forces
+\(A_r=A_s=a\). If \(d\) is active at \(l\) and \(A_k\ne0\),
+start \(d,p\) on \(l,k\) and add \(g\) on \(s\), with nonzero
+triple factors by \(f,B_l\); this would serialize.
+So \(A_k=0\) and \(a\ne0\). If \(A_l\ne a\), use \(g,d\) on
+\(s,l\), adding \(p\) on \(k\), also a serial triple.
+Hence \(A=(a,a,0,a)\) with trace \(aG\ne0\), an \(N\)-donor.
+Its one-activity possibility has pure row, its two-activity
+possibility has union of supports only three, and higher activity
+is impossible. This contradiction shows \(A_l B_l=0\).
+
+If \(A_l\ne a\), the arc \(h\to d\) is nonzero, by the factor
+\(v(A_l-A_s)\). Together with \(g\to h,d\to g\) it gives a
+nonzero three-cycle on \(g,h,d\), whose universal shape requires
+\(d\) to be pure on one of the missing rows, incompatible with
+both \(f\ne0\) and \(A_l\ne A_s\). Thus \(A_l=a\).
+If \(a\ne0\), inactivity at \(l\) gives \(B_l=0\) and
+\(t_d=a(B_r+B_s)\ne0\). Either \(A_k\ne0\), impossible for a
+dense \(N\)-column, or its union of supports has size three
+with row support at most two, again impossible for \(N\).
+Therefore \(a=0\), and every full extension \(d\) of (9) is
+inactive, pure \(A_k\) and \(B_k=0\). There is at least one such
+\(q\), by principal extension.
+
+\emph{Adapted coordinates and the second three-cycle.}
+Use the column basis \((a_g,e_r,e_k,e_l)\) and its dual row basis:
+\[
+ x=A_s,\quad y=A_r-A_s,\quad u=(A_k-A_s,A_l-A_s),
+ \qquad
+ X=\textstyle\sum B,\quad Y=B_r,\quad v=(B_k,B_l).
+\]
+In these coordinates the identity remains the sum of the atoms.
+The shape of \(g\) is \(e_1e_2^{\mathsf T}\) up to scalar.
+The equations \(T_{gd}=0\) give \(yX=0\) for all \(d\).
+Let \(L\) be the donors with \(y\ne0\), \(R\) those with \(X\ne0\),
+and call the others neutral. For \(h\in L,p\in R\) the principal
+three-minor on \(g,h,p\) is nonzero precisely when \(v_h u_p\ne0\).
+By (9), such a minor forces \(p\) pure at a missing axis with
+row nonzero at the opposite missing axis and equal-opposite
+\(r,s\) entries; the column entries of \(h\) on the two missing
+axes are the two distinct entries of \(h\) on \(r,s\), in either order,
+and its row is nonzero on just the missing axis occupied by \(p\).
+
+We have an \(L\) witness with \(B_l\ne0\) and a full extension \(q\)
+pure \(A_k\). Suppose there is no \(L\) with \(B_k\ne0\).
+For any donor with \(A_s\ne A_k\) and \(B_k\ne0\), we must have
+\(B_r+B_s+B_l=0\) (else a full extension of (9) serializes).
+Thus \(X=B_k\ne0\), so \(A_r=A_s=a\).
+If \(A_l\ne a\), the cycle \(g,h,d\) as above forces incompatible
+pure-column conditions. Hence \(A=(a,a,A_k,a)\) and
+\(t_d=A_kB_k\). If \(A_k\ne0\), this is a dense or pure
+\(N\)-column, impossible. Thus \(A_k=0,\ a\ne0\).
+It cannot be an \(O\)-donor: \(b_d a_q\ne0\) and
+\(b_q a_d=a(B_{qr}+B_{qs}+B_{ql})\ne0\), contrary to
+\(T_{dq}=0\). Consequently all such atoms are inactive and
+proportional to \((1,1,0,1)^{\mathsf T}e_k^{\mathsf T}\).
+The \((s-k,k)\) entry of the identity sum (row \(s\) minus row \(k\),
+column \(k\)) is \(-1\), entirely contributed by these atoms.
+Minimality gives exactly one atom, say \(q_0\), with
+\(a_{q_0}=(1,1,0,1)^{\mathsf T}\), \(b_{q_0}=-e_k^{\mathsf T}\).
+
+Take any donor \(d\) active at \(k\); the foregoing gives
+\(A_s=A_k=a\ne0\). If \(X\ne0\), then \(A_r=a\), and either the
+cycle with \(g,h\) forces an incompatible pure column (\(A_l\ne a\))
+or all four column entries equal \(a\), a dense \(N\)-column.
+Thus \(X=0\); the assumed absence of \(L\) with \(B_k\ne0\)
+forces \(A_r=a\). Both cross products between \(d,q_0\) are
+nonzero, hence \(T_{dq_0}\ne0\). This donor is \(N\), so \(A_l=0\)
+by nondensity. It is not a nonreachable nonzero-\(T\) pair,
+since \(q_0\)'s row is nonzero at \(k\). The reachable support
+theorem (Lemma~\ref{lem:pair}) would require \(q_0\) to have
+pure column and row support three, whereas it has column
+support three and pure row. This contradiction forces another
+\(L\) with \(B_k\ne0\), which together with \(q\) gives the
+second cycle, in the other missing-axis orientation.
+
+\emph{Consequences of both orientations.}
+Every \(R\) donor with a nonzero regular coordinate \(u\) forms
+a nonzero three-cycle with a corresponding \(L\) witness.
+Hence it is pure at one missing row, inactive with row there
+zero, equal-opposite \(S\) entries and nonzero other missing
+row. Otherwise its column is proportional to \(a_g\) and
+\(X\ne0\), impossible for an \(N\)-donor. All \(R\) are inactive.
+
+For every neutral donor \(u_k B_k=u_l B_l=0\). Indeed if
+\(u_k B_k\ne0\), then \(f\ne0\), \(G=-B_k\ne0\), giving
+a full extension of (9) with \(B_k\ne0\), excluded above;
+the other orientation is dual. Its trace is \(u v=0\).
+
+For every \(L\) with a nonzero missing row entry in the second
+factor, use the corresponding \(R\) witness in (9).
+Its second factor has exactly one missing entry, and its first
+factor takes the two distinct \(S\)-values on the missing rows.
+If both these values are nonzero, the endpoint consisting of
+\(g,h,p,q\), using the pure missing columns \(p,q\) from the
+two cycles, is nonsingular: the first determinant is the
+\(S\)-determinant of \(g,h\); after eliminating the \(S\)-multiples
+of \(g\), the rows \(p,q\) are pure missing axes, and the sum
+of the \(S\)-entries of \(b_h\) is the negative of its nonzero
+missing entry. Suppose this entry is at \(l\). The pair \(h,p\)
+on \(l,k\) is reachable at \(l\); add \(g\) at the \(S\)-row
+where \(A_h\ne A_{hk}\), and then \(q\). The paired triple minors
+are nonzero, giving a serial chain. Thus precisely one of the
+two distinct first-factor \(S\)-values is zero. In particular
+such an \(L\) has column support one \(S\)-row plus one missing row.
+
+Suppose a neutral donor is active at \(k\).
+Then \(u_k=0\), \(A_r=A_s=A_k=a\ne0\). The pure missing
+column \(q\) at \(k\) has opposite \(S\)-row entries and
+nonzero row at \(l\), so \(T_{dq}=0\) forces \(A_l=0\);
+then \(u_l\ne0\) gives \(B_l=0\). Its row has sum zero
+and exactly two active positions, hence is supported on \(k\)
+and precisely one \(S\)-row, with opposite coefficients.
+The dual neutral type active at \(l\) has \(A=(a,a,0,a)\)
+and row on \(l\) and one \(S\)-row. Such two orientations cannot
+coexist because both cross products are nonzero.
+If the latter exists, all active \(k\)-donors must lie in \(L\).
+Take one \(h\) whose support is \(k,r\). The cross-product
+equations force the neutral \(l\)-donor to be active at the
+opposite row \(s\). With \(g,h,d_l,p\), where \(p\) is the
+pure \(l\)-column, the first determinant reduces to the
+independent columns \((1,1,1),(1,0,1),(1,1,0)\) on \(r,s,k\).
+For the second determinant eliminate the \(S\)-multiple of \(g\)
+from \(p\); \(h\) has nonzero \(S\)-sum and \(d_l\) nonzero
+\(l\)-entry. Hence this is a full endpoint. Exchange \(h,d_l\)
+on \(k,l\), then \(g\) on \(r\), then \(p\), giving a serial
+chain. All the paired triple determinants here are nonzero by
+the indicated supports. The symmetric argument rules out the
+other neutral orientation. Thus all active missing-row donors are
+in \(L\).
+
+\emph{The form of the active missing donors.}
+If \(h\in N\) is active at \(k\), its column is supported on
+\(k\) and one \(S\)-row \(r\). It must be \(N_1\), with row
+supported on \(k\) and the other \(S\)-row \(s\), since the row
+sum is zero. Both supports have size two. Some nonzero-\(T\)
+partner \(d\) exists by Lemma~\ref{lem:principal-extension}.
+The reachable support theorem forbids this shape of \(h\) in a
+reachable pair. Thus \(d\) is inactive, both factors vanish on
+\(k\), and \(T_{hd}\ne0\) requires \(A_{ds}\ne0\), \(B_{dr}\ne0\).
+It is not an \(R\)-donor (pure missing column), or neutral
+(equal \(S\) column entries contradict inactivity).
+If it is \(L\) with \(B_{dl}\ne0\), its column has one
+\(S\)-row and one missing row: \(A_{ds}\ne0\) and \(A_{dk}=0\)
+force \(A_{dl}\ne0\), contrary to inactivity.
+If \(B_{dl}=0\), its row has only \(S\)-entries with sum zero;
+\(A_{ds}\ne0\) forces both to vanish. In every case contradiction.
+Thus active missing-row donors are \(O\)-donors.
+Such an \(O\) has column proportional to the indicator of
+its missing row and one \(S\)-row, and row supported on the
+same two with opposite coefficients. Two missing-row witnesses
+cannot share their \(S\)-row, because their cross products would
+both be nonzero. Writing \(x=e_r+e_k,\ y=e_s+e_l\),
+minimality and the identity diagonals on \(k,l\) give unique
+atoms
+\[
+ O_k=x(e_k-e_r)^{\mathsf T},\qquad
+ O_l=y(e_l-e_s)^{\mathsf T} .
+\]
+
+\emph{The final trace contradiction.}
+All \(N\) belong to \(L\). Any \(O\)-donor active on \(r,s\)
+must be neutral: an \(L\) with a missing row entry has column
+supported on just one \(S\)-row, while an \(L\) with only
+\(S\)-row entries has nonzero trace. For a neutral \(O\) active
+on \(r,s\), the relations \(u_k B_k=0\) and \(T_{O_k,d}=0\)
+give
+\((A_k-A_r)(B_r+B_k)=0\); since \(B_r\ne0\),
+\(A_k=A_r\), and similarly \(A_l=A_s\). Its column is proportional
+to \(a_g\), and row opposite on \(r,s\); minimality leaves only
+\(g\). Thus the \(O\)-atoms are exactly \(g,O_k,O_l\).
+
+For \(d\in N\) put \(q_d=B_r+B_k=-(B_s+B_l)\). From its
+two cross-product equations with \(O_k,O_l\), if \(q_d\ne0\)
+then \(A_r=A_k,\ A_s=A_l\); its column lies in
+\(U=\operatorname{span}(x,y)\).
+If \(q_d=0\), some missing row entry is nonzero (else \(b_d=0\)).
+For \(B_k\ne0\), necessarily \(B_l=B_s=0,\ B_r=-B_k\).
+Its column has a single \(S\)-row and missing row, and \(N\)
+cannot be active on \(k\); thus its shape is
+\((e_r+e_l)(e_r-e_k)^{\mathsf T}\) up to scalar.
+The other case gives \((e_s+e_k)(e_s-e_l)^{\mathsf T}\).
+Both cross-type rows annihilate \(U\), so they cannot coexist
+with an \(N\)-column in \(U\), since all mutual \(N\) entries
+are nonzero.
+
+For inactive \(d\), \(T_{O_k,d}=0\) implies that \(A_r\ne A_k\)
+forces \(B_r+B_k=0\); disjoint supports then give \(B_r=B_k=0\).
+Dually \(A_s\ne A_l\) forces \(B_s=B_l=0\).
+The identity entry \((r-k,r)\) is \(1\) and receives no inactive
+contribution, and every \(O\)-column has \(A_r=A_k\).
+If all \(N\)-columns lie in \(U\) their contribution is also zero,
+a contradiction. Otherwise all \(N\) have the two cross types above.
+The \((r-k,r)\) entry forces trace sum \(1\) of the \(r\)-centered
+cross types, and the \((s-l,s)\) entry forces trace sum \(1\)
+of the \(s\)-centered ones. This gives total nonzero trace \(2\),
+contrary to \(\operatorname{tr}AB=4\).
+\end{proof}
+
+In particular, after Lemmas~\ref{lem:Olarge}--\ref{lem:Odense}, no
+atom in the minimum counterexample has either factor dense: an
+inactive atom would have its other factor zero, and a dense
+\(N\)-factor is ruled out by the \(N\)-support restrictions or a
+pure active other factor.
+
+
+\section{Higher principal minors on active labels}\label{sec:active-minors}
+
+In this section the support exclusions of Lemmas~\ref{lem:Olarge}
+and~\ref{lem:Odense} are in force, so all factors are nondense
+and every \(O\) has precisely two active rows. These earlier
+exclusions use only the two-donor obstruction and full-Gram
+usability, not the higher-minor conclusions of this section.
+
+We use the following consequence of Lemma~\ref{lem:local-three}.
+In a feasible nonserial triple in which all labels retain
+activity, the local matched factor is diagonal (say \(A\)),
+and the local Gram matrix \(C\) has
+\(C_{ij}C_{ji}=C_{ii}C_{jj}\ne0\).
+If two of these labels are \(O\), their omitted coordinate
+products equal \(-C_{ii}\) and \(-C_{jj}\), respectively.
+The two extra cross terms therefore have product
+\(C_{ii}C_{jj}\). Since the global pair determinant is zero,
+one sum cross term vanishes and consequently the other does
+also. In particular the mutual \emph{global} Gram entries of
+the two \(O\)'s vanish. If a retained label is \(N_1\), its
+local monomial \(A\) has a nonzero omitted entry (globally
+pure active factors are impossible), and its omitted \(B\)
+entry is zero. It thus has nonzero global directed entries
+to both other retained labels, with reverse entries zero
+when the latter are \(O\). The transposed local chart reverses
+these orientations.
+
+\begin{lemma}[Three singleton-active labels]\label{lem:pureNtriples}
+Every principal minor of \(P\) on three \(N_1\) labels vanishes.
+\end{lemma}
+\begin{proof}
+Suppose such a minor is nonzero. Any legal row triple for
+these labels extends to a full endpoint by
+Lemma~\ref{lem:principal-extension} and therefore is not
+locally serial. At least one such triple exists.
+
+If all three centers coincide, no legal triple contains that
+center by Lemma~\ref{lem:local-three}. On the triple omitting
+it, express the omitted \(A\) row and \(B\) column in the
+respective bases of three rows and columns. The coefficient
+supports are disjoint, since no simultaneous one-axis
+replacement gives a legal triple. Both are nonempty, so one
+is a singleton. The corresponding local row or column is
+proportional to the omitted one, which has all three entries
+nonzero. Inactivity forces the opposite local factor to have
+a zero column or row, a contradiction.
+
+Suppose the three centers are distinct. A feasible triple
+omitting one center cannot occur: let \(g_1,g_2\) retain
+centers \(i,j\), let \(d\)'s center \(k\) be omitted, and let
+\(r\) be the other local row. Every local pair of rows for
+\(g_1,g_2\) would be reachable if legal. Thus rows \(i,j\)
+are proportional in one factor, say \(A\), and dense there;
+the other factor's corresponding rows are nonzero
+diagonal. Independence in \(A\) forces its row \(r\)
+independent of both, so the \(B\) row \(r\) is zero
+(otherwise it must be proportional to both independent
+rows \(i,j\)). Full rank gives \(B_{dr}\ne0\), hence
+\(A_{rd}=0\). No reachable pair \(g_\nu,d\) using its center
+and \(r\) implies that at most one of \(A_{rg_1},A_{rg_2}\)
+is nonzero; exactly one is by independence. Take it to be
+\(g_1\). Then \(A_{id}=0,A_{jd}\ne0\), and inactivity gives
+\(B_{dj}=0\). The pair \(g_2,d\) on \(i,j\) forces \(B_{di}=0\).
+The local \(B\) row of \(g_2\) is pure at \(j\), so
+\(B_{g_2k}\ne0,A_{kg_2}=0\). It follows that
+\(b_da_{g_2}=0\), contrary to the nonzero mutual entries of
+\(N\)'s.
+
+The feasible triple therefore consists of the three centers;
+by Lemma~\ref{lem:local-three}, say \(A\) is diagonal.
+Scale its diagonal to 1 and write \(a_i=e_i+u_i e_4\)
+with \(u_i\ne0\), \(b_{i4}=0\). Write \(M\) for the invertible
+local \(B\) matrix, whose diagonal is nonzero and whose
+off-diagonal products are reciprocal after normalizing the
+diagonal. Every nonprincipal two-minor of \(M\) is nonzero:
+if one vanished, the normalized equations would give
+\(m_{lj}=m_{li}m_{ij}\) for distinct \(i,j,l\); using
+reciprocity all entries would then form a rank-one matrix.
+
+Take an actual full extension \(d\), with entries \(a_i\)
+in its column. Necessarily \(b_{d4}\ne0\) and
+\(a_4-\sum_i u_i a_i\ne0\). If \(i\ne j\), \(a_j\ne0\),
+and \(a_4\ne u_i a_i\), exchange first label \(i\) at row
+\(i\), then \(d\) at row 4, and the remaining label \(l\)
+(\(l\ne i,j\)) at row \(j\). The third \(A\) determinant
+is a nonzero multiple of \(u_l a_j\), and the third
+\(B\) determinant expands along column 4 to a nonprincipal
+minor of \(M\). The last label completes the endpoint.
+Thus no such \(i,j\) exist. If at least two of \(a_1,a_2,a_3\)
+are nonzero, it follows that \(a_4=u_i a_i\) for every \(i\),
+giving a dense column, excluded. If none is nonzero,
+\(d\) is pure and active at 4, also excluded. If exactly
+one, at \(i\), is nonzero, the same implication with
+another index gives \(a_4=0\). Thus \(d\) has pure column
+at \(i\) and \(b_{di}=0\).
+If \(b_{dj}\ne0\) for another \(j\in\{1,2,3\}\), start
+with \(g_j,d\) on rows \(j,i\), then add \(g_l\) at row 4.
+The third determinants again expand to \(u_l\) and a
+nonprincipal two-minor of \(M\), respectively, giving a
+chain. Consequently \(b_d\) is pure at 4. But then
+\(T_{g_i d}\ne0\), with reachable pair on \(i,4\);
+Theorem~\ref{lem:pair} would require \(a_d\) to have
+support on all three rows \(1,2,3\), contradiction.
+
+It remains to handle centers \(c,c,k\) with \(k\ne c\);
+write the labels \(g_1,g_2,h\). A feasible triple cannot
+contain both centers. First suppose it omits \(k\).
+On the local rows \(c,i,j\) normalize \(g_\nu\)'s
+two entries at \(c\) to 1 (these are support-preserving
+independent normalizations of each of the three test
+atoms, not changes of the identity sum). As in the
+same-center part of Lemma~\ref{lem:local-three}, the
+independent local rows of \(g_1,g_2\) off \(c\) must
+occupy different factors. Up to transpose, their local
+columns are \((1,x_\nu,0)\) and rows \((1,0,y_\nu)\),
+where \(x_1\ne x_2,\ y_1\ne y_2\). Local rank and absence
+of reachable pairs force \(h\)'s column and row locally
+pure at \(j\) and \(i\), respectively. Write them as
+\(a e_j+A e_k,\ b e_i^{\mathsf T}+B e_k^{\mathsf T}\)
+globally, where \(a,b,A,B\ne0\). Let \(g_\nu\)'s
+omitted entries be \(u_\nu,v_\nu\). Inactivity at \(k\)
+and \(T_{g_1g_2}=0\) give \(u_\nu v_\nu=0\),
+\((1+v_1u_2)(1+v_2u_1)=1\); at most one added term can
+be nonzero, hence both zero. Transpose if needed to
+take \(v_1=v_2=0\). If \(u_1\ne u_2\), rows \(c,j,k\)
+give a feasible triple with repeated retained center,
+impossible. Thus \(u_1=u_2=u\).
+
+For any full extension \(d\), write its entries
+\(X_c,X_i,X_j,X_k\) and \(Y_c,Y_i,Y_j,Y_k\).
+The two full determinants are nonzero exactly when
+\[
+ q_A=X_k-uX_c-(A/a)X_j\ne0,\qquad
+ q_B=Y_k-(B/b)Y_i\ne0.
+\]
+Both \(g_\nu,h\) pairs reach rows \(c,k\). A triple
+with these two and \(d\) on \(c,i,k\) has a nonzero
+\(B\) determinant (by \(q_B\)), so its \(A\) determinant
+must vanish: \(X_i-x_\nu X_c=0\) for both \(\nu\).
+Hence \(X_i=X_c=0\). In the inverse full chart,
+omitting either \(g_\nu\) and row \(i\) cannot be
+a legal triple, as it would extend a reachable pair
+on \(c,k\). The inverse \(A\) entries there are
+\(\pm1/(x_2-x_1)\) by elimination of the last column.
+The corresponding inverse \(B\) entries are
+\((B/b)/q_B\), up to sign, times the two coordinates
+of \((Y_c,Y_j)\) in the basis \((1,y_1),(1,y_2)\).
+Both vanish; hence \(Y_c=Y_j=0\).
+These statements may also be obtained by expanding the
+two complementary minors along the indicated identity
+rows. If \(u\ne0\), each pair \(g_\nu,h\) is reachable
+on \(j,k\). Choose \(\nu\) with \(x_\nu\ne0\).
+Then adding \(d\) at \(i\) gives a legal triple:
+the \(A\) determinant expands along row \(i\) to
+\(g_\nu\)'s \(x_\nu\) times the independent \(h,d\)
+on \(j,k\); \(B\) similarly expands along \(j\)
+(\(y_\nu\ne0\) by mutual \(N\) entries). This serializes
+the endpoint. Thus \(u=0\), and the global shapes are
+\[
+ a_{g_\nu}=(1,x_\nu,0,0),\quad b_{g_\nu}=(1,0,y_\nu,0),
+ \quad a_h=(0,0,a,A),\quad b_h=(0,b,0,B)
+\]
+in row order \(c,i,j,k\), with
+\(x_\nu y_\nu=\kappa=AB/(ab)\ne0\).
+
+For any active donor with entries \(X,Y\) and trace \(\tau\),
+the two zero pair determinants with \(g_\nu\) give
+\[
+ \tau=(X_c+y_\nu X_j)(Y_c+x_\nu Y_i),\qquad
+ X_cY_i=\frac{\kappa}{x_1x_2}X_jY_c.                  \tag{*}
+\]
+We show that rows \(i,j\) cannot both have active
+contributors. For a singleton-active contributor at \(i\),
+\((*)\) gives \(X_c=Y_c=0\) and \(X_i=\kappa X_j\ne0,Y_j=0\).
+Its pair equation with \(h\) gives \(X_k=0,Y_k=(B/b)Y_i\ne0\).
+Writing \(\alpha=A/a,\ \beta=B/b\), its normalized shape is
+\[
+ N_i:\quad (0,\kappa,1,0),\ (0,1,0,\beta).
+\]
+Dually a singleton at \(j\) has
+\[
+ N_j:\quad (0,0,1,\alpha),\ (0,1,\kappa,0).
+\]
+They cannot coexist: their traces are \(\kappa,\kappa\)
+and cross products \(\kappa,2\kappa\), so \(T=-\kappa^2\ne0\).
+
+For an \(O\) contributor at \(i\), if \(X_j\ne0\),
+each of the two factors in \((*)\) has at most one zero
+among \(\nu=1,2\). Thus the directed cross entries to
+and from the two \(g\)'s have opposite nonzero positions,
+giving a nonzero principal triple on the two \(g\)'s and
+this \(O\). A feasible triple containing \(c\) would
+retain all labels with a repeated center, impossible,
+and one omitting \(c\) has the two \(g\) columns
+dependent. Hence \(X_j=0\), and \((*)\) then gives
+\(X_c=0\). Trace zero makes \(X_kY_k=-X_iY_i\ne0\).
+Moreover \(b_h a_O=0\): otherwise the nonzero \(O\to g_\nu\)
+entry for at least one \(\nu\), together with mutual
+\(g_\nu,h\) and \(h\to O\), gives a nonzero principal
+triple. Feasible rows containing both \(c,k\) have
+repeated retained center \(k\); omitting \(c\) gives
+a reachable \(h,O\) pair on \(i,k\) by independence
+of their row restrictions there; omitting \(k\)
+gives a reachable \(g_\nu,O\) pair on \(c,i\).
+All cases serialize. Thus \(bX_i+BX_k=0\), so the
+shape is
+\[
+ O_i:\quad (0,X,0,-X/\beta),\ (Y_c,Y,Y_j,\beta Y),
+ \qquad XY\ne0 .
+\]
+Dually
+\[
+ O_j:\quad (X_c,X_i,X,\alpha X),\ (0,0,Y,-Y/\alpha),
+ \qquad XY\ne0 .
+\]
+
+The two \(O\) types cannot coexist. The entry \(O_j\to O_i\)
+is nonzero, and reverse zero by Lemma~\ref{lem:OallT}.
+At least one of the two \(O_i\to g_\nu\) entries is nonzero,
+and at least one \(g_\nu\to O_j\); their reverse entries
+are zero. If the same \(\nu\) supplies both, this is a
+nonzero principal triple. Every feasible row triple then
+serializes: omitting \(c\) gives \(O_i,O_j\) reachable
+on \(i,j\); omitting \(k\) has all retained but \(g_\nu\)
+nonmonomial in both factors; omitting \(i\) or \(j\)
+has all retained with an \(O\) retaining both actives.
+If different \(\nu\)'s supply the entries, their nonempty
+supports on the two \(g\) labels are disjoint singletons.
+The four labels then have a unique determinant cycle
+through both \(O\)'s and the two \(g\)'s (reverse entries
+zero, and no loops on \(O\)), hence an actual full
+endpoint. Start \(O_i,O_j\) on \(i,j\), then add a \(g\)
+at \(c\) (both triple determinants expand in the local
+pure restrictions and nonzero center entries);
+the other \(g\) completes it.
+
+Nor can \(N_i,O_j\) coexist. Their nonzero entry
+\(O_j\to N_i\) forces the reverse zero, hence
+\(A_{i,O_j}=-\kappa A_{j,O_j}\). The \(O_j\) column
+is nonzero at \(i,j,k\) and its row on \(j,k\).
+There is some \(g_\nu\to O_j\ne0\); together with
+\(O_j\to N_i\) and \(N_i\to g_\nu\) this is a nonzero
+principal triple. Omitting \(c\) retains two actives
+of \(O_j\) and its one-sided extra; omitting \(i\)
+gives a reachable \(g_\nu,O_j\) pair on \(c,j\);
+omitting \(j\) has all retain with a nonmonomial
+\(g_\nu\) column and \(N_i\) row; omitting \(k\)
+has all retain with \(g_\nu\) nonmonomial in both.
+These all serialize. Transpose excludes \(O_i,N_j\).
+(The \(N_2\) contributors at \(i\) or \(j\) are
+excluded by \((*)\) as follows. For activity \(i,c\),
+\((*)\) forces an \(A\)-only extra at \(j\) and
+a \(B\)-only extra at \(k\); its pure opposite partner
+\(e_k e_j^{\mathsf T}\) has a nonzero reachable
+pair determinant with \(h\) on \(j,k\), impossible
+since \(h\) has support \(2,2\).
+For activity \(i,j\), \((*)\) forces both entries at
+\(c\) zero, contrary union4. For activity \(i,k\),
+\((*)\) forces \(X_c=0\), and covering \(c\) with
+\(Y_c\ne0\) forces \(X_j=0\), giving two \(B\)-only
+extras, impossible. The cases at \(j\) are dual.)
+Thus all combinations of active contributors at both
+\(i,j\) are impossible, contrary to the identity diagonal.
+
+Finally suppose the feasible triple omits \(c\).
+Only \(h\) is active locally, at \(k\). Pivot it there,
+normalize its two center entries to 1, and write its
+other local entries \(U,V\) in \(A\) and \(P,Q\) in \(B\).
+The residual two-by-two matrices are invertible with
+disjoint activity (otherwise serialize), hence opposite
+monomial. Write their nonzero entries \(a,b\) in the
+diagonal column factor and \(d,e\) in the antidiagonal
+row factor. At \(k\) put \(g_\nu\)'s entries \(x_\nu,y_\nu\),
+with \(x_\nu y_\nu=0\). Undoing the pivot gives
+\[
+\begin{array}{c|cc|cc}
+ & A_i&A_j&B_i&B_j\\ \hline
+g_1&a+Ux_1&Vx_1&Py_1&e+Qy_1\\
+g_2&Ux_2&b+Vx_2&d+Py_2&Qy_2
+\end{array}
+\]
+and inactivity implies \(Py_1=Vx_1=Ux_2=Qy_2=0\).
+The omitted \(A_c\) row and \(B_c\) column have both
+\(g\)-entries nonzero. Their coefficient supports in
+the three local bases are disjoint (no feasible triple
+contains \(c\)), so one is singleton. It cannot be
+\(i\) or \(j\), where the corresponding \(g\)-entry
+is zero by the four equations. Say \(A_c=\lambda A_k\),
+\(\lambda\ne0\), by transpose. Then \(x_1,x_2\ne0\),
+\(y_1=y_2=0\), \(U=V=0\). We have \(h A_c=\lambda\),
+\(h B_c=0\), and \(t_{g_\nu}=\lambda x_\nu B_{g_\nu c}\).
+The pair equations with \(h\) read
+\(P_{g_\nu h}P_{h g_\nu}=t_{g_\nu}\):
+the first factor is \(\lambda B_{g_\nu c}\), the
+second \(x_\nu+Pa\) or \(x_\nu+Qb\). Thus \(P=Q=0\),
+making \(h\)'s row globally pure at its active center,
+a contradiction. This exhausts the three-\(N_1\) case.
+\end{proof}
+
+\begin{lemma}[Active principal triples]\label{lem:active3}
+Every principal minor of \(P\) on three active labels vanishes.
+\end{lemma}
+\begin{proof}
+Suppose such a minor nonzero and take a feasible row triple
+extending to full. If all three retain activity, apply
+Lemma~\ref{lem:local-three}. No \(N_2\) can occur: if its
+two actives retained it violates perfect matching, and if
+one omitted, each factor has local support 2, violating
+monomial shape. Two retained \(O\)'s have mutual zero
+entries by the preceding observation, so the principal
+triple determinant vanishes. With one \(O\) and two
+\(N_1\)'s, the same observation gives both cross edges
+in the same orientation, so again determinant zero.
+Three \(N_1\)'s were handled above.
+
+Thus at least one \(N_1\) center \(k\) is omitted. First
+suppose precisely one such label \(d\) is omitted and
+the retained labels \(g_1,g_2\) each have one local active
+position. If distinct local centers \(i,j\), the argument
+of Lemma~\ref{lem:pureNtriples} for the omitted-center
+case applies without using the types, up to the following
+shapes: \(A_i,A_j\) of the two \(g\)'s are dense proportional,
+\(B_i,B_j\) diagonal, \(B_r=0\) at the third local row;
+\(g_1 A_r\ne0,g_2 A_r=0\); \(d\) locally pure \(A_j,B_r\),
+and \(d A_k,d B_k\ne0\). The \(g\)'s local rows in \(B\)
+are singleton, so their \(B_k\ne0\) (globally pure
+forbidden) and neither is \(N_2\). If \(g_2\) is \(N_1\),
+then \(A_{kg_2}=0\), giving \(b_d a_{g_2}=0\), contrary
+to mutual \(N\) entries. Thus \(g_2\) is \(O\).
+The entry \(d\to g_2\) is nonzero (its nonzero \(A_k\)
+and \(A_r=0\)), so \(g_2\to d=0\). Writing its \(j,k\)
+entries \(x_j,x_k,b_j,b_k\) and \(d\)'s \(p,P\) there,
+trace zero and the latter equation give
+\(P/p=x_k/x_j\). If \(g_1\) is also \(O\), local
+reciprocal cross-product equality (proportional \(A_i,A_j\))
+and opposite omitted traces give both mutual global
+entries zero, making row \(g_2\) of the principal triple
+zero. Otherwise \(g_1\) is \(N_1\) with \(A_k=0\).
+On alternative rows \(i,j,k\), subtract a multiple of
+\(d\)'s column from \(g_2\)'s; its \(j,k\) entries
+cancel, leaving its nonzero \(i\) entry. The \(A\)
+determinant is nonzero, and \(B\) expands at \(k\)
+along \(d\)'s row. Now \(g_2\) retains both actives
+\(j,k\) and the extra \(i\), giving serial by
+Lemma~\ref{lem:dense-triple}.
+
+If the two retaining local centers coincide at \(c\),
+the same local reasoning gives shapes on \(c,i,j\)
+\((1,x_\nu,0),(1,0,y_\nu)\), with distinct \(x\)'s
+and \(y\)'s, and \(d\) locally pure \(A_j,B_i\),
+zero at \(c\). Write the omitted \(g\) entries \(u_\nu,v_\nu\).
+Their pair determinant is
+\((u_1-u_2)(v_1-v_2)=0\). Say \(u_1=u_2=u\).
+If \(v_1\ne v_2\), rows \(c,i,k\) give full determinants
+(the \(A\) pair independent on \(c,i\), \(B\) pair
+on \(c,k\), and \(d A_k,B_i\ne0\)); all retain repeated
+center, impossible. Thus \(v_1=v_2=v\).
+If \(uv=0\), both \(N_1\), handled above. If
+\(1+uv=0\), both \(O\) and their mutual Gram block
+identically zero, so principal triple zero. Otherwise
+both \(N_2\), active at \(c,k\), with \(A\)-extra \(i\),
+\(B\)-extra \(j\). Their actual pure opposite partner
+\(e\) at \(A_j,B_i\) exists by Lemma~\ref{lem:N2shape}.
+Then \(\{g_1,g_2,d,e\}\) is a full endpoint: the
+two \(g\)'s independent on \(c,i\) in \(A\), on
+\(c,j\) in \(B\); \(d,e\) independent in the complementary
+pairs. Start \(g_1,d\) on \(j,k\) (both paired minors
+nonzero); add \(e\) at \(i\), expanding its column at
+\(j\) and row at \(i\), then \(g_2\). Contradiction.
+
+Still with one omitted center \(d\), suppose some
+retaining label has two local actives. It must be
+\(O\) (an \(N_2\) has union4 and would serialize)
+with local union exactly its two actives \(i,j\)
+(otherwise dense-triple). Let \(r\) be the other local
+row. The second retaining \(g\) cannot be active at
+\(r\) (pair with \(O\) reachable), or both \(i,j\)
+(their local union then both exactly \(i,j\), and
+local pair necessarily legal). Thus its center is \(i\),
+and no legal pair at \(i,j\) makes one factor parallel,
+say \(A\). In row order \(i,j,r,k\) write
+\[
+\begin{array}{c|c|c}
+ &a&b\\ \hline
+O&(a,b,0,u)&(x,y,0,v)\\
+g&(\lambda a,\lambda b,w,s)&(z,0,0,t)\\
+d&(0,p,0,P)&(0,0,q,Q).
+\end{array}
+\]
+Here \(a,b,x,y,\lambda,w,z,t,p,q,P,Q\ne0\);
+\(ax+by+uv=0\). To verify the shape, independence
+in \(A\) supplies \(w\ne0\); \(B_g\) pure locally at
+\(i\), so \(t\ne0\) globally. Full \(B\) requires
+\(d B_r=q\ne0\), hence \(d A_r=0\). No reachable
+\(g,d\) on \(i,r\) forces \(d A_i=0\), full \(A\)
+then \(p\ne0\) and inactivity \(d B_j=0\). No reachable
+\(O,d\) on \(i,j\) forces \(d B_i=0\).
+The cross entries are
+\begin{align*}
+ P_{Od}&=yp+vP,& P_{dO}&=Qu,\\
+ P_{Og}&=v(s-\lambda u),& P_{gO}&=za+tu,\\
+ P_{gd}&=tP,& P_{dg}&=qw+Qs.
+\end{align*}
+If \(u\ne0\), \(T_{Od}=0\) forces \(yp+vP=0\),
+so \(v\ne0\). If \(g\) is \(O\), then
+\(st=-\lambda az\); for \(v\ne0\), the pair
+equation forces \(s=\lambda u\), giving both
+mutual \(O,g\) entries zero. If \(v=0\), then
+\(u=0\) by the previous implication, and
+\(P_{Og}=P_{dO}=P_{dg}=0\), so principal triple
+zero. If \(g\) is \(N_1\), \(s=0\). When \(u\ne0\),
+alternative rows \(i,j,k\) are feasible: subtract
+\(\lambda O\) from \(g\)'s column, leaving
+\(-\lambda u\) at \(k\); \(B\) expands at \(k\)
+along \(d\)'s row. \(O\) then retains three actives.
+When \(u=0\), rows \(j,r,k\) feasible (expand
+local pure entries), and \(O,d\) reach on \(j,k\).
+Both serialize. The case \(g\) type \(N_2\) is
+impossible since its \(B\) support is at most 2.
+
+Now suppose precisely two omitted-center \(N_1\)'s
+\(g_1,g_2\) (necessarily common omitted center \(k\)),
+and retaining \(h\) of type \(N_2\) or \(O\).
+Any feasible triple containing \(k\) has repeated
+retained center, so its only feasible row triple \(I\)
+omits \(k\). The omitted coefficient supports in
+the local \(A,B\) bases are disjoint nonempty; one
+singleton. The associated local row/column has both
+\(g\)-entries nonzero (as omitted entries do).
+
+If \(h\) has two local actives at \(i,j\), its local
+union exactly those two, zero at \(r\). Full \(A,B\)
+force say \(g_1 A_r\ne0,g_2 B_r\ne0\), opposite
+entries zero by inactivity. No reachable \(h,g_1\)
+on \(i,j\) gives parallel restrictions in one
+factor. If the \(g_1\) column restriction is
+nonzero and parallel, both entries nonzero,
+so its opposite row zero locally on all three,
+impossible. If the row restriction is parallel
+and nonzero, its column restriction zero.
+Thus \(g_1\) locally pure \(A_r\), and symmetrically
+\(g_2\) locally pure \(B_r\). No local row/column
+has both \(g\)-entries nonzero, contradict singleton.
+
+If \(h\) has one local active position \(r\), pivot
+\(h\) there; disjoint-activity residual two-by-two
+is opposite monomial. The calculation in the
+last case of Lemma~\ref{lem:pureNtriples} yields
+\(Py_1=Vx_1=Ux_2=Qy_2=0\), with the same notation
+there. Thus the singleton coefficient must be
+\(r\); transpose to \(A_k=\lambda A_r\).
+Then \(x_1,x_2\ne0,y_1=y_2=0,U=V=0\).
+The retaining \(h\) has \(A\) supported \(r,k\),
+so cannot \(N_2\); it is \(O\), \(B_{hk}=\mu\ne0\)
+with \(\lambda\mu=-1\). Now \(g_\nu\to h=
+\lambda B_{g_\nu k}\ne0\); pair equations force
+\(P=Q=0\), since \(h\to g_\nu=(1+\lambda\mu)x_\nu
++Pa\) or \(+Qb\). This makes the row of \(h\) in
+the principal triple zero. Three omitted-center
+\(N_1\)'s were already excluded. All cases contradict,
+proving the lemma.
+\end{proof}
+
+
+\begin{lemma}[Active principal four-minors and active digraph]\label{lem:active4}\label{lem:activedag}
+Every principal four-minor on active labels vanishes. The
+digraph on active donors, after identifying all \(N\) labels
+as one vertex, has no directed cycle.
+\end{lemma}
+\begin{proof}
+First the Gram submatrix on \(N\) has rank one. Divide its
+rows by the respective traces; its diagonal is 1, opposite
+entries have product 1, and every principal triple has
+determinant \(z+z^{-1}-2=0\), where \(z\) is the product
+around one oriented triangle. Hence \(z=1\), and fixing
+one reference label shows that all entries are products
+of the corresponding row and column factors. This is
+also immediate for at most two labels. An \(O\) can have
+edges in only one direction relative to the whole \(N\)
+set: opposite directions to two different \(N\)'s would
+produce a nonzero principal triple along the directed
+triangle (reverse products zero). Thus a four-minor
+with at least three \(N\)'s vanishes.
+
+For an actual full donor endpoint of four labels write
+\(C=B_D A_D\). The inverse paired chart is
+\((B_D^{-1},A_D^{-1})\); its singleton for omitted donor
+and row is legal exactly when the complementary original
+triple is legal, by Jacobi's complementary-minor formula.
+Put
+\[
+ Q_i=A_D^{-1} E_{ii} A_D=v_i w_i.
+\]
+These rank-one matrices have trace 1, sum to the identity,
+and \(w_i v_j=\delta_{ij}\). The original activity of
+label \(r\) at row \(i\) is \((C Q_i)_{rr}\); the inverse
+activity is \((Q_i C^{-1})_{rr}\). In the next calculations
+we suppress the target index \(i\) and number the donor
+coordinates \(0,1,2,3\).
+
+\medskip\noindent
+\emph{Four \(O\)'s, or one \(N\) and three \(O\)'s.}
+If the principal determinant is nonzero, the digraph
+contains a unique directed four-cycle: no shorter cycle
+involving these \(O\)'s is possible by the already-proved
+two- and three-minor restrictions. Label it
+\(0\to1\to2\to3\to0\) with nonzero weights \(p_j\).
+The diagonal is zero in the all-\(O\) case, and otherwise
+only the diagonal \(t\ne0\) at label 0 is present.
+
+For four \(O\)'s, any feasible complementary triple
+would retain activity on all labels. A nonserial such
+triple would have all mutual \(O\) entries zero by the
+observation at the start of Section~\ref{sec:active-minors},
+but cycle edges remain. Thus every inverse singleton
+is zero. Write \(F_j=Q[j+1,j]\) cyclically. Each forward
+entry is nonzero in at least two of the four \(Q_i\)'s
+(original \(O\) activity), and the inverse zeros give
+\(Q[j,j+1]=0\). A rank-one support rectangle cannot
+contain nonadjacent forward entries, since it would
+contain forbidden reverse entries. Thus at most two
+adjacent ones per rectangle; the required eight occurrences
+force exactly two in each. For \(F_j,F_{j+1}\) its support
+is precisely
+\[
+ \{j+1,j+2\}\times\{j,j+1\}
+\]
+(the forbidden reverse entries exclude every other
+row and column), so its only diagonal entry, at \(j+1\),
+equals 1. The diagonal sum forces each of the four types
+to occur once. Its nonzero skip entry \(Q[j+2,j]\) can
+occur in no other type, contradicting the off-diagonal sum.
+
+Next suppose label 0 is \(N_2\). A feasible triple
+containing it and two \(O\)'s would either retain both
+actives and a one-sided extra (dense-triple), or retain
+one active and both factors of \(N_2\) of support 2
+(contrary to the necessary monomial factor). Omitting
+it leaves an all-\(O\) triple with a mutual edge.
+Thus again all inverse entries are zero. With
+\(\tau=t/p_0\ne0\), direct inversion of the weighted
+cycle plus \(tE_{00}\) gives
+\[
+ Q_{01}=Q_{12}=Q_{23}=0,\qquad Q_{30}=\tau Q_{31}.
+ \tag{4.1}\label{eq:cycle-inv}
+\]
+The three forward \(O\) entries are \(F_1=Q_{21}\),
+\(F_2=Q_{32}\), \(F_3=Q_{03}\), each occurring at least
+twice. \(F_1,F_3\) cannot coexist. The two possible
+double rectangles have precisely the supports
+\[
+ D_{12}:\{2,3\}\times\{0,1,2\},\qquad
+ D_{23}:\{0,3\}\times\{2,3\}.
+ \tag{4.2}\label{eq:double-rect}
+\]
+Indeed the forbidden entries exclude the other rows
+and columns, and \(Q_{30}=\tau Q_{31}\) forces column
+0 present in the first case and absent in the second.
+Their sole diagonal entries, 2 and 3, equal 1.
+Label 0 has original product \(tQ_{00}+p_0Q_{10}\);
+it is inactive on either double. Its two active rows
+therefore leave at most two doubles, so at least six
+\(O\) occurrences force two doubles and two singles.
+Both doubles of the first type would leave two
+\(F_3\)-singles, making diagonal 1 zero everywhere;
+both of the other type make diagonal 0 zero.
+Consequently there is one of each double and one
+singleton of each of \(F_1,F_3\). Call these singles
+\(S_1,S_3\). The sums of diagonals 1 and 0 give
+\(Q_{11}(S_1)=1\) and \(Q_{00}(S_3)=1\). The nonzero
+\(Q_{02}\) in \(D_{23}\) can cancel only in \(S_3\)
+(the others have no row 0). Then column 2 is present
+in \(S_3\), so \(Q_{12}=0\) excludes row 1. Its
+original label-0 product is exactly \(t\). Its other
+active row \(S_1\) contributes a nonzero product, both
+doubles contribute zero, contradicting total trace \(t\).
+
+Suppose instead label 0 is \(N_1\), with unique
+active row \(c\). We show that only inverse label 2
+may have an active slot, at row \(c\).
+Omitting 0 gives an all-\(O\) triple with a mutual
+edge. If label 1 or 3 is omitted, the remaining
+labels have a mutual \(O\) edge and just one edge
+between those \(O\)'s and label 0. If all retain
+activity, the preliminary observation excludes
+the mutual \(O\) edge. If the \(N_1\) center is
+omitted, the distinct- and common-center retaining
+one-active cases of the proof of Lemma~\ref{lem:active3}
+also force their mutual entries zero. In its
+two-active-retaining case, nonzero \(v\) forces
+mutual zero, and \(v=0\) forces \(u=0\) and both
+\(O\to d\) entries nonzero (or both reversed in
+the transposed chart). This is incompatible with
+just one edge to the \(N_1\). Thus no feasible
+triple omits 1 or 3. If 2 is omitted and row \(c\)
+retained, the all-retain observation forces both
+edges between \(N_1\) and \(O\) in the same
+orientation; in our cycle they are opposite.
+This proves the inverse restriction.
+
+The same inverse equations~\eqref{eq:cycle-inv} apply,
+except that \(Q_{23}=0\) is required only off row \(c\).
+The double rectangles~\eqref{eq:double-rect} are
+unchanged: either double makes the original label-0
+product zero, so lies off \(c\). Thus \(c\) contains
+at most one forward entry. Three noncenter doubles,
+or two doubles of the same type, are impossible:
+in either case two doubles of one type force all
+remaining rectangles to contain the missing third
+forward entry, making diagonal 1 or 0 zero
+everywhere. Consequently the only pattern is one
+double of each type and singles \(S_1,S_3\), one of
+the singles at \(c\). As before
+\(Q_{11}(S_1)=Q_{00}(S_3)=1\).
+The nonzero \(Q_{02}\) of \(D_{23}\) must cancel
+in \(S_3\), so column 2 is present in \(S_3\) and
+row 1 absent. Its original label-0 product is
+therefore \(t\ne0\), so \(S_3\) is row \(c\).
+In \(S_1\), rows 1 and 2 and column 1 are present,
+row 0 absent, column 2 absent by \(Q_{12}=0\).
+Inactivity of label 0 forbids column 0; the
+off-center restriction \(Q_{23}=0\) forbids column 3.
+Thus \(S_1\) has only column 1. The nonzero \(Q_{30}\)
+of \(D_{12}\) cannot cancel elsewhere: \(D_{23}\)
+and \(S_1\) have no column 0, and \(S_3\) has
+no row 3 because \(Q_{00}\ne0\), \(Q_{01}=0\)
+and \(Q_{30}=\tau Q_{31}\). This completes the case.
+
+\medskip\noindent
+\emph{Two \(N\)'s and two \(O\)'s.}
+A nonzero principal determinant requires a cycle
+\(g\to p\to q\to h\to g\) with \(g,h\in N,p,q\in O\).
+By the rank-one \(N\) block and its one-way interaction
+with each \(O\), and absence of active triangles,
+the matrix \(C\) in this order \(g,h,p,q\) is exactly
+\[
+ C=\begin{pmatrix}
+ t&a&c&0\\ b&u&0&0\\0&0&0&e\\0&d&0&0
+ \end{pmatrix},\qquad ab=tu,
+ \tag{4.3}\label{eq:twoNO}
+\]
+where every displayed letter is nonzero. Its inverse is
+\[
+ \begin{pmatrix}
+ 0&1/b&0&-u/(bd)\\0&0&0&1/d\\
+ 1/c&-t/(bc)&0&0\\0&0&1/e&0
+ \end{pmatrix}.
+\]
+Omitting either \(N\) leaves two \(O\)'s with mutual
+edge, and one \(N\) interacting with only one of them.
+The all-retain observation and the omitted-center
+cases of Lemma~\ref{lem:active3} exclude any nonserial
+feasible triple, by precisely the same two-\(O\)
+argument just used in the \(N_1+3O\) case. Thus both
+inverse \(N\)'s inactive on all rows. Omitting either
+\(O\) leaves only one edge between the two \(N\)'s
+and the \(O\). If all retain with an \(N_2\), monomial
+shape impossible; if both \(N_1\), the observation
+at Section~\ref{sec:active-minors} forces both
+cross edges of the same orientation, impossible.
+Consequently inverse \(O\)'s have activity only
+on a row in \(K\), the set of centers of \(N_1\)'s
+among \(g,h\).
+
+Put \(\kappa=t/c,\ \nu=u/b\), so \(a=c\nu\kappa\).
+In a rank-one projector \(Q=vw\), the inverse zeros
+give, on every row,
+\[
+ v_0w_2=0,\quad v_1(w_0-\kappa w_2)=0;
+ \tag{4.4}\label{eq:twoNOall}
+\]
+and outside \(K\) give
+\[
+ v_2w_3=0,\quad v_3(w_1-\nu w_0)=0.
+ \tag{4.5}\label{eq:twoNOoff}
+\]
+The original \(N\) products are \(w_0G,w_1H\), where
+\(G=tv_0+av_1+cv_2,\ H=bv_0+uv_1\).
+The \(O\)'s are active iff \(v_3w_2\ne0\) and
+\(v_1w_3\ne0\), respectively. A row active for
+either \(O\) has \(Q_{00}=0\) by
+\eqref{eq:twoNOall}. Thus at least one row is neither
+\(O\)-active, and their actives (at least two each)
+intersect. Call a row common, \(p\)-only, \(q\)-only,
+or neither according to its \(O\) activities.
+At a common row \(v_0=0,\ v_1v_3w_2w_3\ne0\),
+\(w_0=\kappa w_2\ne0\). Outside \(K\),
+\eqref{eq:twoNOoff} forces \(v_2=0,w_1=\nu w_0\ne0\);
+both \(N\)'s active, and \(v=(0,v_1,0,v_3)\)
+with all \(w\) entries nonzero.
+
+If both \(N_2\), \(K=\varnothing\).
+There cannot be two common rows, since their
+independent \(v\)'s span \(\langle e_1,e_3\rangle\)
+and all other \(w\)'s then have \(w_1=0\),
+contrary to \(h\)'s \(A\)-support 3.
+Thus the four rows are one common \(D\), one
+\(p\)-only \(P\), one \(q\)-only \(Q\), and one
+neither \(R\). At \(P\), \(v_0=0,v_3w_2\ne0\),
+\(w_1=\nu w_0\). If \(v_1\ne0\), then \(w_0,w_1\ne0\),
+\(w_3=0\) (since \(q\) inactive), violating
+\(w_P v_D=0\). Hence \(v_1=0,H=0\); since \(h\)
+has union4, \(w_1\ne0\). Orthogonality to \(v_D\)
+gives \(w_3\ne0\), hence \(v_2=0\) by
+\eqref{eq:twoNOoff}, so \(v_P\) pure \(e_3\),
+contrary to \(w_D v_P=0\).
+
+If \(g\) is \(N_1\), \(h\) is \(N_2\) (transpose
+and reverse the path for the other order), the sole
+common row \(D\) is \(g\)'s center. Again at \(P\)
+as above, if \(v_1\ne0\) then
+\(w_0=\kappa w_2,w_1=\nu\kappa w_2,w_3=0\).
+The equation \(w_Pv_D=0\) gives
+\(v_{D2}=-\nu\kappa v_{D1}\), contrary to
+\(G(D)\ne0\). Thus \(v_1=0\);
+\(H(P)=0\) forces \(w_1,w_0\ne0\) since \(h\)
+has union4. Inactivity of \(g\) at \(P\)
+gives \(v_2=0\), the same pure-\(e_3\) contradiction.
+
+If both \(N_1\) have the same center \(D\), it
+is sole common row (outside \(K\) both \(N\)'s
+would be active). At \(P\) the preceding \(v_1=0\)
+argument applies (or use \(h\)'s inactivity).
+If \(w_0\ne0\), \(G=0\) forces \(v_2=0\),
+giving pure \(e_3\) contradiction. Hence
+\(w_0=w_1=0\). If \(w_3\ne0\), inverse zero forces
+\(v_2=0\) again. So \(w_P\) pure \(e_2^{\mathsf T}\),
+\(v_{D2}=0\), and \(v_P=(0,0,v_2,v_3)\) with both
+last entries nonzero (trace1).
+At \(Q\), \(v_1w_3\ne0,v_2=0,w_0=\kappa w_2\).
+If \(w_2\ne0\), \(v_0=0\) and \(g\) active, impossible.
+Thus \(w_0=w_2=0\); if \(v_3\ne0\), inverse zero
+gives \(w_1=0\), \(w_Q\) pure \(e_3^{\mathsf T}\),
+not annihilating \(v_D\). Hence \(v_3=0\),
+\(w_1\ne0\) by orthogonality to \(v_D\), and
+\(H=0\) gives \(v_0=-\nu v_1\ne0\).
+Thus \(v_Q=(v_0,v_1,0,0)\) with its first two
+entries nonzero. The remaining \(w_R\) annihilates
+\(v_P,v_D,v_Q\), so all its four entries nonzero
+(solve successively for entries 2,1,0 in terms of
+entry 3). Inverse constraints and neither \(O\)
+activity then force \(v_R=0\), impossible.
+
+Finally both \(N_1\)'s have distinct centers.
+At a common \(g\)-center \(D_g\), \(w_1=0\) by
+\(h\)'s inactivity and \(u v_1\ne0\); at a common
+\(h\)-center \(D_h\), \(w_1\ne0\) and
+\(v_2=-\nu\kappa v_1\ne0\) by \(G=0\).
+If both are common, no \(p\)-only row exists
+outside the centers: \(v_1=0,w_0=w_1=0\) as
+in the preceding case (otherwise \(h\) active
+or pure \(e_3\) contradiction); orthogonality
+to \(v_{D_h}\) now implies \(w_3\ne0\), forcing
+\(v_2=0\) and pure \(e_3\), impossible.
+Similarly no \(q\)-only outside centers:
+the preceding argument gives
+\(v_Q=(v_0,v_1,0,0)\) with \(v_0=-\nu v_1\ne0\),
+but \(w_{D_g}v_Q=w_{D_g0}v_0\ne0\).
+Thus both other rows are neither. By the sum
+of \(Q_{00}\), some outside row \(R\) has
+\(v_0w_0\ne0\). Then \eqref{eq:twoNOall}
+gives \(w_2=v_1=0\); inactivity of \(g\) gives \(G=0\),
+so \(v_2=-\kappa v_0\ne0\), and inactivity of \(h\)
+gives \(w_1=0\) since \(H=bv_0\ne0\),
+and inverse zero gives \(w_3=0\). So \(w_R\)
+pure \(e_0^{\mathsf T}\); orthogonality to
+\(w_{D_g}\) forces \(v_{R3}=0\).
+The last row \(S\) has \(v_{S0}=0\).
+The \(h\) column cannot be globally pure at its
+active center, hence \(w_{S1}\ne0\) (it is already
+zero at \(D_g,R\)). Inactivity then forces
+\(v_{S1}=0\). If \(v_{S3}\ne0\), inverse zero
+implies \(w_{S0}\ne0\), then \(G=0\) gives
+\(v_{S2}=0\), pure \(e_3\) contradiction with
+\(w_{D_g3}\ne0\). Otherwise \(v_S\) pure \(e_2\),
+contrary to \(w_{D_g2}\ne0\).
+
+If just one common row, say \(D_g\) (otherwise
+transpose and reverse path), the \(q\)-only row
+cannot be outside the centers by the argument
+just given, so is the \(h\)-center. The \(p\)-only
+row is outside, and its calculation gives \(w_P\)
+pure \(e_2^{\mathsf T}\) and \(v_{D_g2}=0\).
+At \(Q\) (the \(h\)-center), \(v_1w_3\ne0\),
+\(w_0=\kappa w_2\), and \(v_2=0\) by
+\(w_Pv_Q=0\). Since \(h\) active, \(H,w_1\ne0\).
+But \(G=(t/b)H\ne0\), and \(g\) inactive gives
+\(w_0=w_2=0\). The neither row \(R\) has
+\(v_0w_0=1\), and as before \(w_R\) pure
+\(e_0^{\mathsf T}\), \(v_R=(v_0,0,-\kappa v_0,0)\).
+Orthogonality to \(w_R,w_{D_g}\) gives
+\(v_{Q0}=v_{Q3}=0\). Thus \(v_Q\) pure \(e_1\),
+and \(h\)'s column is globally pure at its
+active center: all \(w_1\)'s off \(Q\) zero.
+This final contradiction exhausts \eqref{eq:twoNO}.
+
+We have shown that every active principal four-minor
+vanishes. To deduce acyclicity, a shortest directed
+cycle consisting only of \(O\)'s is chordless and
+has a unique nonzero determinant term, contradiction
+(the size is at most four by rank). If a shortest
+cycle after collapsing \(N\) passes through \(N\),
+write it as \(N\to O_1\to\cdots\to O_k\to N\).
+There are no shortcuts. If the same \(N\) label
+can supply both ends, the principal submatrix on
+that label and these \(O\)'s has a unique nonzero
+determinant cycle, again impossible. Otherwise
+the starting and ending \(N\) labels \(g,h\)
+are different, and there is no edge from \(h\)
+to \(O_1\) or from \(O_k\) to \(g\); the nonzero
+\(h\to g\) completes the unique determinant
+cycle on the two labels and the intervening
+\(O\)'s. Shortest-cycle absence of chords and
+the zero \(O\) diagonals make every determinant
+term use this cycle. Its nonzero determinant
+contradicts the principal-minor restrictions
+(as before rank at most four). This proves the DAG
+assertion.
+\end{proof}
+
+
+\section{Eliminating zero-trace active donors}\label{sec:noO}
+
+We may speak of a source among the active labels by
+Lemma~\ref{lem:activedag}. Fix such an \(O\) donor \(g\).
+For every active \(d\), \(b_d a_g=0\). The labels with
+\(b_d a_g\ne0\) are therefore inactive, and the identity
+reconstructs \(a_g\) as
+\[
+ a_g=\sum_{d:\,b_da_g\ne0} a_d(b_d a_g).               \tag{5.1}\label{eq:reconstruct}
+\]
+For these donors \(b_g a_d=0\), by Lemma~\ref{lem:OallT}.
+Our sources have precisely two active rows and no dense
+factor. We must distinguish both orientations of a
+one-sided extra; a source with column support 2 is
+\emph{not} automatically impossible if its row support
+is 3.
+
+\begin{lemma}\label{lem:Osource-two}
+An \(O\) with both supports of size 2 is not a source.
+\end{lemma}
+\begin{proof}
+Both supports are its two active rows. In
+\eqref{eq:reconstruct}, each contributing donor is inactive,
+and \(b_g a_d=0\) forces its two column entries there
+either both nonzero or both zero. In the former case
+both corresponding row entries vanish by inactivity,
+so \(b_d a_g=0\), contrary to its occurrence in the sum.
+Thus all contributing columns vanish on the two active
+rows, making \eqref{eq:reconstruct} impossible.
+\end{proof}
+
+In the remaining cases we use adapted coordinates for the
+column and row factors. Let \(g\) become the atom
+\(e_1,\gamma e_2^{\mathsf T}\) with \(\gamma\ne0\).
+Write a general column and row in those dual coordinates
+as \((x,y,u,v)\) and \((X,Y,W,Z)\). Because
+\(T_{gd}=0\) for all \(d\), \(yX=0\). Denote by \(L\)
+the labels with \(y\ne0\), by \(R\) those with \(X\ne0\),
+and call the others neutral. All \(R\) labels are inactive
+by the source assumption. A three-cycle \(g\to h\to p\to g\),
+where \(h\in L,p\in R\), has nonzero principal determinant
+exactly when
+\[
+ W_h u_p+Z_h v_p\ne0,                                \tag{5.2}\label{eq:cycle-test}
+\]
+since the reverse entries to \(g\) are zero. Such a cycle
+gives an actual full endpoint. In particular it makes
+both \(h,p\) viable with \(g\). The quotient by \(g\)
+has paired coordinates \((y,u,v),(X,W,Z)\), whose
+aggregate is \(\operatorname{diag}(0,1,1)\).
+Every full endpoint containing \(g\) has a residual basis,
+so contains at least one \(R\) label.
+
+\begin{lemma}\label{lem:Osource32}
+An \(O\) source cannot have column support 3 and row support 2.
+\end{lemma}
+\begin{proof}
+Use diagonal conjugation to put
+\[
+ a_g=(1,1,1,0),\qquad
+ b_g=\gamma(1,-1,0,0)
+\]
+on rows \(r,s,k,l\). We keep the actual coefficient
+\(\gamma\) in the atom sum; its normalized shape alone is
+used in support and Gram-zero tests. Adapt coordinates by
+the vector basis \((a_g,e_r,e_k,e_l)\):
+\[
+ (x,y,u,v)=(A_s,A_r-A_s,A_k-A_s,A_l),\qquad
+ (X,Y,W,Z)=(B_r+B_s+B_k,B_r,B_k,B_l).
+\]
+Equation~\eqref{eq:reconstruct} requires some \(p_0\in R\)
+with \(A_r=A_s=x\ne0\); inactivity then implies
+\(B_r=B_s=0,B_k\ne0,A_k=0\). Call such a donor reconstructing.
+We establish three restrictions:
+\[
+ \begin{split}
+ &\text{every reconstructing }R\text{ has }A_l=0;\\
+ & B_k=0\text{ for every }L;\\
+ & B_l\ne0\text{ for an }L\text{ implies }A_l=0.
+ \end{split}                                            \tag{5.3}\label{eq:32props}
+\]
+
+First suppose a nonzero principal three-cycle through \(g\)
+exists, with outgoing \(h\in L\) and incoming \(p\in R\).
+A feasible triple cannot be \(r,s,k\) by the dense-triple
+lemma. If \(r,s,l\) feasible, pivot \(g\) at \(r\).
+The residual two-by-two factors must be opposite monomial
+(otherwise serialize); since \(A_{hr}-A_{hs}\ne0\),
+their shapes are
+\[
+\begin{array}{c|c|c}
+ &a&b\\ \hline
+h&(x,x+u,H,0)&(y,-y,0,v)\\
+p&(z,z,P,t)&(w,w',\beta,0)
+\end{array}
+\]
+with \(u,v,t,w+w'\ne0\); here the reverse Gram zero
+conditions give \(B_{hk}=0,A_{pr}=A_{ps}\).
+If \(\beta\ne0\), at least one of \(r,k,l\) and
+\(s,k,l\) is feasible because \(H\) cannot equal both
+\(x,x+u\). The corresponding pivot of \(g\) would
+serialize via \(p\) at \(k\) unless \(P=z\). Thus, if
+\(z\ne0\), \(p\) is \(N\) with dense column
+(\(t_p=z(w+w'+\beta)\ne0\)), impossible. If
+\(\beta=0\) and \(z\ne0\), \(p\) is \(N\) with row
+support at most 2, all of it active, again impossible
+(globally pure active or \(N_2\) with row support 2).
+Thus \(z=0\).
+
+If instead \(r,k,l\) feasible (the \(s\)-case is
+symmetric), pivot \(g\) at \(r\). If the residual \(h\)
+column lies at \(k\), its row at \(l\), the same
+calculation gives
+\[
+ h:(x,H,x+u,0),(y,-y,0,v),\qquad
+ p:(z,z,z,t),(w,w',\beta,0),
+\]
+where \(H\ne x,\ u,v,t,\beta\ne0\). Again \(z=0\)
+else \(N\) dense. If the opposite residual orientation
+occurs, the shapes are
+\[
+ h:(x,H,x,t),(y,-y-v,v,0),\quad
+ p:(z,z,z+u,0),(w,w',0,\beta)
+\]
+with \(H\ne x, t,v,u,\beta,w+w'\ne0\). Then the
+triple \(r,s,k\) is feasible (determinants proportional
+to \((H-x)u\) and \(v(w+w')\)), contradiction.
+Consequently every such cycle has \(h\) with
+\(A_l=B_k=0,\ B_l\ne0\), and \(p\) with
+\(A_r=A_s=0,\ A_l\ne0,\ B_l=0\).
+In particular a reconstructing \(p_0\) cannot be incoming
+in a cycle. By \eqref{eq:cycle-test} and a fixed cycle
+\(h\) with \(W=0,Z\ne0\), every reconstructing \(p_0\)
+has \(A_l=0\). Its \(u=-x\ne0\) then forces every
+\(L\) to have \(B_k=0\). Every \(L\) with nonzero
+\(B_l\) forms a cycle with the fixed incoming \(p\),
+giving \(A_l=0\). This proves \eqref{eq:32props}.
+
+If no such principal three-cycle exists, strong
+connectivity of the full Gram digraph gives a shortest
+four-cycle \(g\to h\to d\to q\to g\); its determinant
+is the nonzero cycle term, since there are no shorter
+cycles through \(g\) and rank at most four. The middle
+label \(d\) is neutral (an \(L\) or \(R\) would give
+a shortcut). All regular row pairs \((W,Z)\) of \(L\)
+are orthogonal to all regular column pairs \((u,v)\) of
+\(R\), and both families nonzero by this cycle. They
+therefore span perpendicular lines in the regular
+two-plane. For any \(q'\in R\) whose regular column
+is nonzero, the same four-cycle with \(q'\) in place
+of \(q\) has nonzero determinant: the intermediate
+cross entry remains nonzero along that line. In
+particular every reconstructing \(p_0\) (regular column
+\((-x,A_l)\)) is viable with \(g\).
+
+The pair \(g,p_0\) reaches \(\{r,k\},\{s,k\}\).
+In its normalized quotient, the external coordinates
+\(r,s\) have the same type \(E_{12}\), and \(l\) the
+opposite type \(E_{21}\). Write their coefficients
+\(a_r,b_r,a_s,b_s,a_l,b_l\), all nonzero, and the
+remaining external \(k\) factors as \((a,b),(c,d)\).
+The kernel equation of \(g\) at its second quotient
+coordinate forces \(b=0\), hence also \(A_{lp_0}=0\).
+The perpendicular-line conclusion gives \(A_l=0\)
+for all \(R\) and \(B_k=0\) for all \(L\).
+The other kernel equations for \(p_0,g\) give
+\(a_r+a_s=0,\ a=0,\ b_r=b_s,\ d=0\).
+Thus the quotient maps have factors
+\[
+ (a_r(A_r-A_s),a_lA_l),\quad
+ (cB_k+b_lB_l,b_r(B_r+B_s)),
+\]
+and aggregate pure \(E_{21}\). By
+Lemma~\ref{lem:pairquotient}, every bilateral projected
+atom is a pure unit, with no \(E_{12}\).
+For \(L\) with \(B_l\ne0\) (and \(B_k=0\)), purity
+forces \(A_l=0\). This proves \eqref{eq:32props} in
+the remaining case.
+
+Now for all \(L\), \(B_r=-B_s\) and the trace is
+\(t=(A_r-A_s)B_r\). The identity at row \(r-s\),
+column \(r\), gives total \(L\) trace 1; total
+neutral trace is 3. Hence \(N\)'s of both kinds
+exist. For \(h\in L\cap N,n\) neutral \(N\),
+\(b_h a_n=B_{hl}A_{ln}\ne0\), using the mutual
+\(N\) entries. Thus all \(L\cap N\) have
+\(B_l\ne0,A_l=0\), and all neutral \(N\) have \(A_l\ne0\).
+
+There is no \(N\) active at \(k\). Indeed it would
+be neutral, have \(A_l\ne0\), and, since
+\(A_r=A_s\) and dense columns excluded, would have
+\(A_r=A_s=0\). Thus its \(A\) support is \(k,l\);
+it cannot be \(N_2\), so \(B_l=0\). Its pair with
+\(g\) reaches both \(\{r,k\},\{s,k\}\); if viable,
+the same singleton-\(l\) quotient kernel as
+above forces \(A_l=0\), impossible. Apply
+Lemma~\ref{lem:absentpair} to this absent independent
+pair \(g,d\). If the rank-2 side is \(A\), let
+\(U=\langle a_g,a_d\rangle=\langle A_S\rangle\)
+and \(W=\langle B_T\rangle\) rank 3.
+The identity gives \(\ker W\subset U\), and
+\(b_d a_g=0,\ b_d a_d\ne0\) imply \(\ker W=\langle a_g\rangle\).
+Reconstruct \(a_g\) from \(S\) with a contributing
+\(R\) column having an \(S\)-coordinate nonzero
+(here \(S\)-coordinate means one of rows \(r,s\)).
+Write it \(\lambda a_g+\mu a_d\), \(\lambda\ne0\).
+By \eqref{eq:32props}, its \(l\)-entry zero
+requires \(\mu=0\), contradicting \(A_k=0\) for
+a reconstructing \(R\).
+If instead the rank-2 side is \(B\), the annihilator
+of \(\langle A_S\rangle\) is the line \(\langle b_g\rangle\)
+in \(\langle b_g,b_d\rangle\). Reconstruct \(b_g\)
+from \(T\) with a contributing \(L\) row in this
+span. Its \(B_k=0\) and \(B_{dk}\ne0\) force it
+parallel \(b_g\). Such a row has nonzero trace
+because \(A_r-A_s\ne0\), so is \(N\), contradicting
+the necessity \(B_l\ne0\) for \(L\cap N\).
+Both cuts impossible.
+
+An active-at-\(k\) donor \(d\) exists by the
+identity, and must now be \(O\), neutral. If
+\(A_r=A_s=a\ne0\), no dense column implies
+\(A_l=0\); trace zero gives \(A_k=a\), hence
+\(a_d\parallel a_g\). Its second active site is
+one of \(r,s\), whose \(B\) entry is \(-B_k\).
+Any reconstructing \(p_0\), column \((x,x,0,0)\)
+with \(B_{p_0k}\ne0\) and \(B_{p_0r}=B_{p_0s}=0\),
+then has both Gram cross products with \(d\) nonzero,
+contradicting \(T_{dp_0}=0\). Thus \(a=0\).
+To have two actives, \(d\) has \(A\) support \(k,l\)
+and exactly one nonzero \(B\) entry among \(r,s\)
+(nondense row), at say \(j\), equal to \(-B_k\);
+its trace gives \(B_l=-B_k A_k/A_l\).
+
+For every \(h\in L\cap N\), \(b_h a_d=B_{hl}A_{ld}\ne0\),
+so \(b_d a_h=0\), equivalently \(A_{kh}=A_{jh}\).
+Both choices of \(j\) among active-\(k\) donors
+would force \(A_{rh}=A_{sh}\), impossible. Wlog
+\(j=r\). For a fixed reconstructing \(p_0\),
+\(b_d a_{p_0}=-x B_{dk}\ne0\) implies
+\(B_{p_0 k}A_{dk}+B_{p_0 l}A_{dl}=0\).
+Thus all \(A_{dl}/A_{dk}\) equal a nonzero ratio
+\(\rho\); all active-\(k\) atoms are proportional
+and their diagonal sum is 1. There is precisely
+one, with representative
+\[
+ d:(0,0,1,\rho)\otimes(-1,0,1,-1/\rho).
+\]
+All \(h\in L\cap N\) now have shapes
+\[
+ (x,y,x,0),\ (u,-u,0,v),\qquad u,v,x-y\ne0 .
+\]
+If \(x,y\ne0\), this is an \(N_2\) whose pure
+opposite partner at \(A_l,B_k\) has nonzero \(T\)
+with \(d\), impossible. If \(x=0\), pure active
+column forbidden. Thus \(y=0,x\ne0\).
+With any fixed neutral \(N\), the pair equation
+\(xu t_n=(vA_{ln})x(B_{nr}+B_{nk})\) fixes the
+ratio \(v/u\) for all these \(L\cap N\). Their
+atoms proportional, there is exactly one \(h\),
+of actual shape \((1,0,1,0)\otimes(1,-1,0,v)\),
+\(v\ne0\), trace1.
+
+A nonzero \(T_{he}\) partner must exist. If nonreachable,
+both \(e\) factors zero at \(r\), and cross products
+require \(B_{ek}\ne0,\ -A_{es}+vA_{el}\ne0\).
+Inactivity \(A_{ek}=0\). If \(A_{es}\ne0\), then
+\(B_{es}=0\) gives two nonzero cross products with
+\(g\), impossible. Thus \(A_{es}=0,A_{el}\ne0\),
+\(B_{el}=0\), so \(e\) pure \(A_l\). Both cross
+products with \(d\) nonzero, again impossible.
+If reachable, Theorem~\ref{lem:pair} in transpose
+requires \(e\) pure \(B_k\), column nonzero at
+\(r,s,l\). The pair equation with \(g\) gives
+\(A_{er}=A_{es}\ne0\). Thus \(e\) reconstructing
+\(R\), so \(A_l=0\) by \eqref{eq:32props},
+contradiction. No partner exists.
+\end{proof}
+
+\begin{lemma}\label{lem:Osource23}
+An \(O\) source cannot have column support 2 and row support 3.
+\end{lemma}
+\begin{proof}
+Now normalize \(a_g=(1,1,0,0)\), \(b_g=\gamma(1,-1,1,0)\)
+on \(r,s,k,l\); the vector basis
+\((a_g,e_r,e_k-e_r,e_l)\) gives coordinates
+\[
+ (x,y,u,v)=(A_s,A_r-A_s+A_k,A_k,A_l),\qquad
+ (X,Y,W,Z)=(B_r+B_s,B_r,B_k-B_r,B_l).
+\]
+Equation~\eqref{eq:reconstruct} again gives an incoming
+reconstructing \(R\) with nonzero column entry in \(r,s\).
+It cannot have both, since inactivity would make \(X=0\).
+Wlog its shape is
+\((x,0,-x,z),(0,b,0,w)\), with \(xb\ne0,zw=0\).
+
+If such a donor \(p\) is viable with \(g\), its reached
+pairs \(\{r,s\},\{s,k\}\) force external coordinates
+\(r,k\) same type \(E_{12}\), \(l\) opposite \(E_{21}\).
+The center coordinate \(s\) has factors \((a,b),(c,d)\)
+with \(b=c=0\) by the kernel equations of \(g\)
+(both \(g\) entries at \(l\) zero, and both at \(s\)
+nonzero). Hence \(p\) also vanishes at \(l\) in both
+factors, giving \(z=w=0\). The remaining kernel equations
+give \(a_k=a_r,\ a=-a_r,\ d=0,\ b_k=-b_r\)
+in notation of the respective nonzero external coefficients.
+The quotient maps, up to nonzero coordinate scales, are
+\[
+ A'=(y,A_l),\qquad B'=(B_l,B_r-B_k)=(Z,-W),
+\]
+with aggregate pure \(E_{21}\).
+Thus every \(L\) has \(W=0\) (no \(E_{12}\) allowed),
+and if \(Z\ne0\) it has \(A_l=0\).
+Consequently \(t_L=yY\), and total \(L\) trace is 1
+from \((b_g/\gamma)AB e_r=1\), total neutral trace 3.
+For \(L\cap N\) label \(h\) and neutral \(N\) label \(n\),
+their nonzero entry \(b_ha_n\) requires \(Z_h A_{ln}\ne0\).
+Since \(t_h=yY\ne0\), this gives the dense row
+\((Y,-Y,Y,Z)\), contradiction. The mirror reconstruction
+is identical. Thus no reconstructing \(R\) is viable.
+
+Every viable \(R\) is therefore pure \(A_l\) (if \(A_r=A_s=0\)
+then \(y=0\) forces \(A_k=0\)). Take one such \(p\), which
+exists as explained before Lemma~\ref{lem:Osource32}.
+It has \(B_l=0,X_p\ne0\). Any \(L\) donor \(h\) with \(Z\ne0\)
+forms a nonzero principal cycle through \(g,p\), extending
+to an actual endpoint. If \(A_{hr}\ne A_{hs}\), the row
+triple \(r,s,l\) is feasible (determinants proportional to
+their difference and \(Z X_p\)). Pivot \(g\) at \(r\):
+the residual \(h\) row has \(B_s=X_h=0,B_l=Z\);
+\(p\) has pure \(A_l\) and residual \(B_s=X_p\ne0\).
+No serial second step forces \(A_{hl}=0\).
+If \(u=A_{hk}\ne0\), at least one row triple \(r,k,l\)
+or \(s,k,l\) is feasible (the \(B\) determinants proportional
+to \(Z W_p\) and \(Z(W_p+X_p)\)). Pivot \(g\) at \(r\)
+or \(s\) accordingly: residual \(h\) entries are
+\((u,v),(W,Z)\), since \(X_h=0\). No second pivot means
+\(uW=vZ=0\). Because \(y\ne0\), at least one case
+applies. Thus all \(L\) with \(Z\ne0\) have \(v=0,uW=0\)
+and trace \(t=yY\).
+Such an \(L\) cannot be \(N\): if \(t\ne0\), \(Y\ne0\);
+if \(u\ne0\), \(W=0\) gives dense \(B=(Y,-Y,Y,Z)\).
+If \(u=0\), the column is supported on \(r,s\) whose
+row entries \(Y,-Y\) both nonzero. It is pure active,
+or an \(N_2\) with column support 2, impossible.
+
+Fix any reconstructing (nonviable) \(R\) donor \(q\),
+with \(u_q\ne0\). By \eqref{eq:cycle-test},
+\(W_hu_q+Z_hv_q=0\) for every \(h\in L\), else \(q\)
+would be viable. In particular \(Z=0\) implies \(W=0\).
+It follows that all \(L\) have \(t=yY\), including
+those with \(Z=0\). Their trace sum is 1, the
+neutral trace sum 3. Thus both \(L\cap N\) and
+neutral \(N\) occur. An \(L\cap N\) must have \(Z=0\)
+and hence \(W=0\); its adapted row is supported only
+on coordinate \(Y\), so it annihilates every neutral
+column, contradiction.
+\end{proof}
+
+
+\begin{lemma}\label{lem:Osource33}
+An \(O\) source cannot have both supports of size 3.
+\end{lemma}
+\begin{proof}
+The opposite extras are \(k,l\); normalize
+\[
+ a_g=(1,1,1,0),\qquad b_g=\gamma(1,-1,0,1)
+\]
+on rows \(r,s,k,l\). The adapted basis
+\((a_g,e_r,e_k,e_l-e_r)\) gives
+\[
+ (x,y,u,v)=(A_s,A_r-A_s+A_l,A_k-A_s,A_l),\quad
+ (X,Y,W,Z)=(B_r+B_s+B_k,B_r,B_k,B_l-B_r).
+ \tag{5.4}\label{eq:33adapt}
+\]
+As before \(\gamma\ne0\) is the actual atom coefficient,
+not normalized in the identity.
+
+We first record extra consequences of
+Lemma~\ref{lem:pairquotient} for any viable pair \(g,d\).
+All its reachable row pairs have common intersection:
+otherwise all four external axes forbidden, each belonging
+to a legal complementary pair, with pure opposite types.
+A split \(1+3\) makes both factors of each original donor
+zero on the singleton site by the kernel equation; a
+split \(2+2\) gives both or neither entries nonzero for
+each factor in either block. Neither fits \(g\)'s odd
+supports and full union. Two or more reached pairs cannot
+be centered at \(k\): the singleton opposite external
+axis is some \(j\ne k\), and its nonzero row coefficient
+gives a kernel equation \(cB_{gk}+b_j B_{gj}=0\),
+impossible since \(B_{gk}=0\) and \(B_{gj}\ne0\).
+Dually center \(l\) is impossible.
+
+If precisely one reachable pair exists, the second
+donor is inactive, pure either \(A_l\) or \(B_k\).
+Here is the unique-pair calculation also valid when
+the quotient aggregate is singular. Label the reached
+pair \(1,2\), the external complement \(3,4\) as
+opposite monomial types, and remaining coefficients
+as in Theorem~\ref{lem:pair}. The triangular aggregate
+gives \(b_1c_1+b_2c_2+a_4b_4=0\). Thus, wlog
+\(b_1c_1\ne0\), rows \(2,4\) legal but nonreachable,
+hence inactive for both donors. So \(g\) active at
+\(1,3\), and \(b_2c_2=0\) (else row 1 inactive).
+Because row 3 active, its two factor rows are parallel
+to opposite ones among rows 1,2, by independence
+and illegality of pairs \(1,3\) and \(2,3\).
+Say \(A_3\parallel A_1,B_3\parallel B_2\), yielding
+\(a_2=d_1=0,a_1d_2\ne0\) in
+\eqref{eq:skernelA}--\eqref{eq:skernelB}.
+For \(g\), \(y_2\ne0,x_2=0\);
+then \(x_4\ne0,y_4=0\) gives \(c_2\ne0,b_2=0\).
+For the other donor \(x_2\ne0,y_2=0,y_1\ne0\);
+then \(y_4\ne0,x_4=0\) gives \(x_1=0\).
+The remaining equations give \(x_3=y_3=0\).
+Thus it is pure \(A\) at \(g\)'s \(B\)-only
+row 2, inactive. The opposite parallelism is the
+transpose, giving pure \(B\) at \(g\)'s \(A\)-only
+row. This is the asserted restriction.
+
+In particular no donor active at \(l\) is viable
+with the source \(g\). Indeed for such \(d\), every
+pair \(\{l,i\}\) has nonzero \(A\) determinant.
+Its \(B\) determinant vanishes iff
+\(B_{di}=B_{dl}(b_g/\gamma)_i\). Some such pair
+must be reached (otherwise rows proportional);
+there is at most one, since multiple centered at
+\(l\) impossible, and total reached pairs at least
+two (unique would make \(d\) inactive).
+Their common center is \(r\) or \(s\), not \(k,l\).
+Thus \(b_d\) differs from the indicated multiple of
+\(b_g/\gamma\) only at that one \(r\) or \(s\),
+giving \(X_d\ne0\), contrary to source.
+
+\medskip\noindent
+\emph{Eliminating viable \(R\)'s with nonzero \(r,s\)
+column restriction.}
+A viable \(R\) cannot have both \(A_r,A_s\ne0\):
+then \(B_r=B_s=0,B_k\ne0,A_k=0\) by inactivity,
+so \(\{r,k\},\{s,k\}\) both reached, forbidden center \(k\).
+Suppose exactly one, wlog \(A_r=x\ne0\). Since \(y=0\),
+\(A_l=-x,B_r=B_l=0\).
+If \(B_k\ne0\), then \(A_k=0\), \(\{r,k\}\) reached,
+and \(B_s\ne0\) would give disjoint reached \(\{s,l\}\).
+So this possibility gives factors
+\((x,0,0,-x), B_k e_k^{\mathsf T}\), called type \(K\).
+If \(B_k=0\), then \(B_s\ne0\) and the column
+\((x,0,z,-x)\), called type \(S\).
+
+For a viable type \(S\) pair, reached rows are
+\(\{r,s\},\{s,l\}\), so external \(r,l\) have
+type \(E_{12}\), \(k\) opposite \(E_{21}\).
+The quotient kernel equations of \(g,p\) give
+\(z=0,\ a_r=a_l,\ a=-a_r,b=-a_k\) in the
+remaining center \(s\) column \((a,b)\), and its
+row zero (since \(p\) pure \(B_s\)); the \(g\)
+row equation gives \(b_l=-b_r\).
+Consequently quotient factors, up to nonzero scales,
+are
+\[
+ (A_r-A_s+A_l,A_k-A_s),\quad(B_k,B_r-B_l).
+\]
+The aggregate is pure \(E_{21}\) (external \(r,l\)
+cancel). For every \(L\), no \(E_{12}\) forces
+\(B_r=B_l\), and if \(B_k\ne0\), purity gives
+\(A_k=A_s\). With \(X=0\), trace \(t_L=yB_l\).
+Total \(L\) trace equals 1 by \((b_g/\gamma)AB e_l=1\);
+neutral trace 3. For \(L\cap N\) and neutral \(N\),
+their mutual entry is \(B_{hk}(A_{nk}-A_{ns})\ne0\),
+so \(B_{hk}\ne0\). Its trace also needs \(B_l=B_r\ne0\).
+Nondense row forces \(B_s=0,B_k=-B_l\).
+Thus \(A_k=A_s\) and \(B\) proportional \((1,0,-1,1)\).
+If \(A_s=0\), a nonzero-support column on just \(r,l\)
+would give \(N_2\) support2 or pure active, impossible.
+So \(A_s\ne0\); both \(A_r,A_l\ne0\) gives dense column.
+Exactly one nonzero would give \(N_2\), active \(k,r\)
+or \(k,l\), whose pure opposite partner on the remaining
+two sites has nonzero \(T\) with \(g\) (at \(A_l,B_s\)
+or \(A_r,B_s\)), impossible. Thus both zero. Every
+\(L\cap N\) proportional; unique such atom, of trace1,
+is \(h=(0,1,1,0)\otimes(-1,0,1,-1)\).
+
+For any nonzero \(T_{he}\) partner, if nonreachable
+both entries zero at \(k\); cross products require
+\(B_{es}\ne0,A_{er}+A_{el}\ne0\).
+Inactivity \(A_{es}=0\), so \(y_e\ne0\), \(e\in L\).
+Then \(B_r=B_l\), \(X_e=0\) gives \(B_r=-B_s\ne0\),
+hence \(A_r=0,A_l\ne0,B_l=0\), contradiction.
+If reachable, Theorem~\ref{lem:pair} gives \(e\)
+pure \(B_s\), column support \(r,k,l\); \(R\) and
+\(y_e=0\) imply \(A_l=-A_r\). The cycle
+\(g\to h\to e\to g\) is nonzero (the middle entry
+\(A_{ek}\ne0\)), so \(e\) viable, but viable type
+\(S\) was shown to have \(A_k=0\). Contradiction.
+Thus no type \(S\) is viable.
+
+\medskip\noindent
+\emph{Type \(K\).}
+Suppose \(p\) viable with column \((1,0,0,-1)\)
+and row \(c e_k^{\mathsf T}\), \(c\ne0\).
+The quotient of this pair has, upon normalizing
+opposite external \(s,l\), factors
+\[
+ (-u,y-u),\quad(Z,X-W),\qquad\text{aggregate }
+ \begin{pmatrix}0&1\\0&1\end{pmatrix}.                  \tag{5.5}\label{eq:Kquot}
+\]
+Thus all bilateral projected atoms pure units and
+\(E_{21}\) absent. For any \(L\) with \(Z\ne0\),
+purity gives \(u=y\ne0,W=0\). It forms a nonzero
+principal three-cycle \(g\to h\to p\to g\),
+and the triple \(s,k,l\) is feasible: determinants
+proportional to \(u\) and \(Z\). Pivoting \(g\) at
+\(s\) forces \(A_l=0\) for \(h\) (its \(B_l=Z\ne0\)
+would otherwise give a second pivot).
+
+Both mirror orientations of type \(K\) cannot be
+viable. For mirror \(p'\) with column \((0,1,0,1)\),
+row pure \(B_k\), quotient factors are
+\((y-u-v,-u-v),(Z+X-W,X-W)\), up to harmless sign
+of the first row coordinate, with the same aggregate
+and purity restriction. For \(L\), both column
+projections nonzero. If \(W\ne0\), the first
+quotient forces \(Z=0\), but the second then has
+dense row, impossible. Thus \(W=0\) on \(L\).
+If \(Z\ne0\), the first gives \(u=y,v=0\), second
+gives \(u+v=0\), impossible. All \(L\) rows then
+supported only at adapted coordinate \(Y\),
+so cannot have any outgoing edge to a non-\(L\)
+column; every outgoing edge from \(g\) enters \(L\),
+contrary to strong connectivity to \(R\).
+Also no \(R\) pure \(A_k\) exists at all:
+its column in~\eqref{eq:Kquot} is dense and its
+row nonzero (\(X-W=X\ne0\) by inactivity).
+Thus \(p\) is the only viable \(R\), by the
+classification, type \(S\) exclusion and minimality
+(no proportional atoms). It must occur in every
+full endpoint containing \(g\).
+
+We describe a residual cut fact used here and below.
+Whenever all viable \(R\)'s have their columns in
+one residual line, each full residual basis \(J\)
+contains exactly one \(R\), say \(p_*\). If \(q\in R\)
+is not viable, its residual factors are nonzero
+(the column could vanish only for \(a_q\parallel a_g\),
+contrary to inactivity and \(X_q\ne0\)).
+Contract \(q\) in both residual rank-three matroids.
+The intersection min--max theorem and comparison
+with a full residual basis give a partition \(S,T\)
+of the other labels with
+\[
+ r_{A'}(S)+r_{B'}(T)=3,\quad
+ A'_q\in\langle A'_S\rangle,\quad B'_q\in\langle B'_T\rangle.
+ \tag{5.6}\label{eq:Rcut}
+\]
+Both ranks positive; every full residual basis
+saturates both ranks on its respective parts.
+In particular \(p_*\in T\) because \(B'_q\)'s first
+coordinate \(X_q\ne0\). Thus \(A'_q\) cannot be
+parallel to \(A'_{p_*}\).
+If the column-side rank is one, all \(A_S\)
+lie in \(U=\langle a_g,a_q\rangle\).
+Moreover every label \(e\) with \(b_e a_q\ne0\)
+has its column in \(U\): take a nonzero vector
+\(\zeta\in\ker B'_T\). The identity residual
+aggregate \(C_0=\operatorname{diag}(0,1,1)\)
+sends it into \(\langle A'_q\rangle\);
+it cannot be killed because \(p_*\in T\)
+has nonzero \(X\). Scale its regular coordinates
+to \((u_q,v_q)\). The equation \(B'_q\zeta=0\)
+and inactivity \(x_qX_q+u_qW_q+v_qZ_q=0\)
+give \(\zeta_X=x_q\). Lifting to original adapted
+coordinates, \(a_q=(x_q,0,u_q,v_q)\) is killed by
+all \(B_T,b_g\) and itself. Thus only \(S\) can
+contribute \(b_ea_q\ne0\), proving the assertion.
+A full residual basis has exactly one label \(d\)
+in \(S\) if that side has rank one, and then
+\(a_d=\lambda a_g+\mu a_q,\ \mu\ne0\).
+
+Return to the mandatory \(p\) of type \(K\).
+For any \(R\) with \(u\ne0\), \eqref{eq:Kquot}
+gives dense column, forcing \(Z=X-W=0\).
+Thus \(W=X\ne0\), inactivity \(A_k=0\), and
+\(u=A_k-A_s=-A_s\ne0\) forces \(B_s=0\),
+then \(B_r=B_l=0\). In particular \(A_k=0\).
+If \(u=0\), put \(A_k=A_s=x\).
+For \(x=0\), \(y=0\) gives \(a_q\parallel a_p\),
+so \eqref{eq:Rcut} rules out nonviability; hence
+\(q=p\). If \(x\ne0\), inactivity \(B_s=B_k=0\)
+gives \(X=B_r\ne0,A_r=0,A_l=x,B_l=0\).
+Normalize \(q=(0,1,1,1)\otimes e_r^{\mathsf T}\).
+It is not viable, and its residual row is proportional
+to \((1,0,-1)\), not parallel to \(p\)'s \((1,1,0)\).
+Thus \eqref{eq:Rcut} has column rank one, with some
+viable \(d\) of column \((\lambda,\lambda+\mu,
+\lambda+\mu,\mu)\), \(\mu\ne0\).
+It is not \(R\) (mandatory \(p\in T\)), hence neutral,
+and \(B_l=0\) since active-\(l\) donors not viable.
+It cannot have both \(B_r,B_s\ne0\) (both
+\(\{r,l\},\{s,l\}\) reached, forbidden center \(l\)).
+Since \(X=0\), its row is proportional to
+\((b,0,-b,0)\) or \((0,b,-b,0)\), \(b\ne0\).
+The latter gives disjoint reached pairs
+\(\{s,l\},\{r,k\}\), impossible; the former makes
+trace \(-\mu b\ne0\), hence \(N\).
+Nondense column implies \(\lambda=0\) or
+\(\lambda+\mu=0\). If \(\lambda=0\), it is active at
+\(k\) and \(T_{dp}\ne0\) (both \(b_da_p=b\) and
+\(b_pa_d=c\mu\) nonzero). Nonreach is impossible
+as \(B_{pk}\ne0\); reach requires \(p\) pure \(A\)
+for this \(N_1\) type \(3,2\), but \(p\) has column
+support2. If \(\lambda+\mu=0\), its column parallel
+to \(p\) contradicts their joint membership in the
+residual basis. Thus no such \(q\). Every \(R\) now
+has \(A_k=0\), contradicting \eqref{eq:reconstruct}
+at the \(k\)-coordinate of \(g\). This eliminates
+type \(K\).
+
+We have proved that every viable \(R\) is pure
+\(A_k\), and has \(B_k=0\). Such labels exist as
+observed earlier. All nonzero-\((r,s)\) reconstructing
+\(R\)'s are unusable. If any \(R\) had \(A_l=0\),
+its residual column would be pure \(k\)-direction,
+so by \eqref{eq:Rcut} it must be viable. Thus all
+reconstructing \(R\)'s have \(A_l\ne0\).
+
+\medskip\noindent
+\emph{Eliminate \(B_k\ne0\) on \(R\).}
+Suppose \(q\in R\) with \(B_k\ne0\), hence \(A_k=0\).
+Its \(A_l\ne0\) (otherwise viable) and one of \(A_r,A_s\)
+nonzero. In \eqref{eq:Rcut} the row side cannot have
+rank one, because \(B'_q\)'s coordinate \(W=B_k\) is
+nonzero whereas the viable \(p_*\) pure \(A_k\) has
+\(W=0\). Hence column-side rank one.
+
+For the viable \(d\) furnished by \eqref{eq:Rcut},
+write \(a_d=\lambda a_g+\mu a_q,\ \mu\ne0\).
+It is neutral (its \(l\)-entry nonzero, so cannot be
+viable \(R\)), and \(B_l=0\) since active-\(l\)
+not viable. At most one of \(B_r,B_s\) nonzero
+(else two reached pairs centered \(l\)), and \(X=0\)
+requires exactly one and the opposite coefficient
+at \(k\). If \(B_r\ne0\), pair \(\{r,l\}\) reached
+and disjoint \(\{s,k\}\) would reach if
+\(A_{dk}\ne A_{ds}\); hence \(A_{qk}=A_{qs}\).
+Symmetrically for \(B_s\ne0\), \(A_{qk}=A_{qr}\).
+Thus \(q\) cannot have both \(r,s\) entries nonzero.
+Wlog normalize \(q\)'s column \((1,0,0,-1)\)
+and row \((0,b,z,0)\), \(z\ne0,X=b+z\ne0\).
+Then \(d\)'s row \((b',0,-b',0)\) gives trace
+\(\mu b'\ne0\), hence \(N\).
+If \(\lambda\ne0\), it cannot also have
+\(\lambda+\mu\ne0\) (would be \(N_2\) with row
+support2). Thus \(\lambda+\mu=0\), and \(d\)
+is \(N_1\) at \(k\) with support \(3,2\).
+But \(T_{dq}\ne0\) since \(b_qa_d=\lambda X_q\)
+and \(b_da_q=b'\). Nonreach impossible \(B_{qk}\ne0\);
+reach requires \(q\) pure \(A\) but its column
+support2. Hence \(\lambda=0\): \(a_d\parallel a_q\).
+By mutual \(N\) entries, all \(N\) rows evaluate
+nonzero on \(a_q\); \eqref{eq:Rcut} therefore
+puts every \(N\) column in \(\langle a_g,a_q\rangle\).
+For any \(R\) donor \(e\) with \(b_e a_q\ne0\),
+its column is in that same span. Write
+\(\lambda a_g+\mu a_q\); trace zero implies
+\(\lambda\ne0\). Then \(A_s=A_k=\lambda\)
+forces \(B_s=B_k=0\), \(X=B_r\ne0\) forces
+\(A_r=\lambda+\mu=0\), and \(A_l=\lambda\ne0\)
+forces \(B_l=0\). Thus \(e=(0,\lambda,\lambda,\lambda)
+\otimes B_r e_r^{\mathsf T}\). It has nonzero
+\(T\) with \(d\), forbidden at \(d\)'s active
+row \(r\) for nonreach, and \(d\) type \(2,2\)
+forbids reach. Therefore every \(R\) has
+\(b_e a_q=B_r-B_l=0\).
+
+Reconstruction of \(g\) at \(s\) needs some
+\(R\) with \(A_s\ne0\). It has \(A_l\ne0\),
+so \(B_l=B_r=0\), also \(B_s=0\) by inactivity.
+Hence \(B_k=X\ne0,A_k=0\). The preceding
+argument forbids both \(r,s\) nonzero, so column
+proportional to \(q'=(0,1,0,1)\), row pure \(k\).
+By the mirrored cut argument a viable \(N\)
+has column parallel to \(q'\), and all \(N\)
+columns belong to \(\langle a_g,q'\rangle\).
+This contradicts the \(N\) column \(a_d\parallel q\).
+Thus all \(R\) have \(B_k=0\).
+
+\medskip\noindent
+\emph{Final contradiction.}
+Suppose an \(L\) label \(h\) has \(B_k\ne0\).
+For any viable \(R\) label \(p\) pure \(A_k\), the
+cycle \(g\to h\to p\to g\) is nonzero. A feasible
+triple cannot contain both \(r,s\) (dense-triple),
+so is \(r,k,l\) or \(s,k,l\). Its column determinant
+requires \(A_{hl}\ne0\); its row determinant is
+proportional to \(B_{hk}\) times \(B_{pl}-B_{pr}\)
+or \(B_{pl}+B_{ps}\), respectively (one nonzero
+since \(X_p=B_{pr}+B_{ps}\ne0\)).
+Pivot \(g\) at \(r\) or \(s\), respectively: to
+avoid a serial second step, \(h\)'s entries must
+satisfy \(A_{hk}=A_{hr}, B_{hl}=B_{hr}\) or
+\(A_{hk}=A_{hs},B_{hl}=-B_{hs}\), respectively.
+Both feasible would contradict \(X_h=0\) and
+\(B_{hk}\ne0\). Thus all viable \(R\)'s share the
+same orientation (otherwise fixed \(h\) forced both).
+Wlog \(B_{pl}=B_{pr}\), \(B_{pl}+B_{ps}\ne0\);
+their adapted residual rows are pure \(X\).
+
+Every \(L\) with \(B_k\ne0\) now has column
+\((x,a,a,b)\), \(b\ne0\), and row satisfying
+\(B_l=-B_s,\ B_r=B_l-B_k\). Nondense row forces
+\(B_l=B_s=0\) (row \((-w,0,w,0)\)), or \(B_r=0\)
+(row \((0,-w,w,w)\)). The latter gives trace
+\(wb\ne0\), an \(N\) active at \(l\) viable
+with \(g\), impossible. Thus the former and
+trace \(w(a-x)\).
+
+Reconstruct \(g\) at row \(s\) via some \(R\)
+label \(q\). Since \(B_k=0\), \(X=B_r+B_s\ne0\)
+and \(A_s\ne0\) force \(A_r=0,A_l=A_s\),
+\(B_s=B_l=0,B_r\ne0\). Normalize
+\(q=(0,1,z,1)\otimes e_r^{\mathsf T}\),
+not viable. Its residual row \((1,0,-1)\)
+is not parallel to the pure \(X\) rows of viable
+\(R\)'s, so \eqref{eq:Rcut} has column rank one.
+The viable \(d\) there is again neutral with
+\(a_d=\lambda a_g+\mu a_q,\ \mu\ne0,B_l=0\).
+Exactly one \(B_r,B_s\) nonzero with opposite
+\(B_k\), as above. If \(B_r\ne0\), the no-disjoint-pair
+condition forces \(A_{dk}=A_{ds}\), so \(z=1\)
+and trace \(-\mu B_r\ne0\); if \(B_s\ne0\),
+it forces \(A_{dk}=A_{dr}\), so \(z=0\)
+and trace \(\mu B_s\ne0\). Thus \(d\) is \(N\).
+By source \(b_ea_g=0\) and mutual \(N\) entries
+\(b_ea_d\ne0\), every \(N\) label \(e\) satisfies
+\(b_ea_q\ne0\), so \(a_e\in\langle a_g,a_q\rangle\)
+by \eqref{eq:Rcut}. Both spanning columns have
+\(y=0\): there are no \(L\cap N\).
+
+It follows that all \(L\) labels with \(B_k\ne0\)
+have zero trace, hence \(x=a\) in their shapes
+above. Since \(b\ne0\), nondense column forces
+\(x=a=0\), making them pure \(A_l\) with row
+\((-w,0,w,0)\). All such atoms proportional,
+exactly one by our assumption and minimality.
+But \((b_g/\gamma)AB e_k=0\) is
+\(\sum_{h\in L} y_h B_{hk}\), with this sole
+nonzero term, contradiction.
+
+Therefore all \(L\) have \(B_k=0\). A reconstructing
+\(R\) with nonzero \(r\) or \(s\) column has
+\(A_l\ne0\), and is nonviable; consequently
+\eqref{eq:cycle-test} forces \(Z_h=0\) for
+every \(L\). Their adapted rows are supported
+only at \(Y\), so no edge from \(L\) goes
+to a non-\(L\) column. Since all outgoing edges
+of \(g\) go to \(L\), strong connectivity to \(R\)
+is contradicted. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{lem:noO}
+There is no \(O\) label in a minimum counterexample.
+\end{corollary}
+\begin{proof}
+All four ordered support possibilities for two-active
+\(O\)'s, namely \(2,2;\ 3,2;\ 2,3;\ 3,3\),
+are excluded for a source by
+Lemmas~\ref{lem:Osource-two}--\ref{lem:Osource33}.
+Transposition excludes all four for a sink.
+The active digraph after collapsing \(N\) is a
+finite DAG by Lemma~\ref{lem:activedag}. If any
+\(O\) vertex exists, it has a source or sink
+other than the distinguished \(N\) vertex
+(otherwise every vertex is reachable from, and
+can reach, that unique source and unique sink,
+the same vertex). This is impossible.
+\end{proof}
+
+
+\section{The final active rank configurations}\label{sec:final-ranks}
+
+\subsection{The last two-coordinate donors}
+\begin{lemma}\label{lem:n2gone}
+If there are no \(O\)-labels, there is no \(N_2\)-label.
+\end{lemma}
+\begin{proof}
+Suppose \(g\) is of type \(N_2\). Permuting coordinates, conjugating by a nonsingular diagonal matrix and rescaling the two factors of \(g\) reciprocally, write
+\[
+ a_g=(1,1,1,0)^t,\qquad b_g=(s,t,0,1),\qquad st(s+t)\ne0 .
+\]
+By Lemma~\ref{lem:pair} and the extension identity, the pure atom \(p\) proportional to \(e_4 e_3^t\) occurs. Write the factors of a general label as \(a=(x_1,x_2,r,q)^t\) and \(b=(z_1,z_2,f,d)\), and pass to the two-dimensional factors
+\[
+ a'=(x_1-r,x_2-r)^t,\qquad b'=(z_1-sd,z_2-td).
+\]
+Their aggregate is \(I_2\), by direct multiplication of the quotient maps against \(AB=I_4\). They kill \(g,p\). A common full pair of projected labels is precisely an extension of \(g,p\) to a full endpoint.
+
+At each of coordinates \(3,4\) there is an active label, by the diagonal identity. Since there are no \(O\)'s, choose \(N\)-labels \(h,y\) active at \(3,4\), respectively. We claim \(d_h=0\) and \(r_y=0\). Otherwise \(T_{ph}\ne0\), respectively \(T_{py}\ne0\), as \(T_{p\ell}\) is a nonzero fixed multiple of \(-r_\ell d_\ell\). Neither a reachable nor a nonreachable nonzero pair with \(p\) is possible: in the former case the inactive partner in Lemma~\ref{lem:pair} cannot have two pure factors; in the latter both factors of \(p\) would vanish at the active coordinate, which fails at either \(3\) or \(4\).
+
+Both \(h,y\) have a projected active slot. Indeed \(b'_h=(z_1,z_2)\ne0\) since otherwise \(b_h\) is globally pure. Without a projected active slot, \(z_i\ne0\) would give \(x_i=r_h\ne0\). If both \(z_i\) are nonzero, \(h\) has three active slots; if only one is nonzero, it has two but \(b_h\) has support two, contradicting the \(3/3\) support of \(N_2\). Similarly \(a'_y=(x_1,x_2)^t\ne0\). Without projected activity, each nonzero \(x_i\) would give \(z_i=(s,t)_i d_y\ne0\), again either three active slots or two with \(a_y\) supported at just two positions.
+
+Neither \(h\) nor \(y\) belongs to a full projected pair. Otherwise, choose one of its projected active slots \(i\in\{1,2\}\); on the three original rows \(i,3,4\), the triple \(g,p,\ell\) is feasible by expansion in the pure factors of \(p\). For \(\ell=h\), the original pair \(g,h\) on \(i,3\) is feasible because \(a'_i\ne0,\ f_h\ne0\); for \(\ell=y\) take \(i,4\), using \(b'_i\ne0,\ q_y\ne0\). Start at \(g\) on \(i\). A full endpoint from the hypothetical projected pair now finishes a serial four.
+
+For a bilateral label \(c\) not belonging to a full pair in a two-dimensional identity frame,
+\(\operatorname{span}a'_c=\ker b'_c\).
+Indeed every atom has either its column parallel to \(a'_c\) or its row parallel to \(b'_c\), including zero factors when relevant. Applying the identity to \(\ker b'_c\) yields the inclusion, hence equality. Two nonusable bilateral labels have the same line, since otherwise they form a full pair. Consequently \(b'_h a'_y=0\). But \(d_h=r_y=0\) implies \(b'_h a'_y=b_h a_y\), whereas every two \(N\)-labels have nonzero mutual pairing (and \(h\ne y\)). This contradiction proves the lemma.
+\end{proof}
+
+\subsection{The two active factor planes}
+In the remainder all active labels are of type \(N_1\). Let \(U\) be the span of their columns, and \(V\) the span of their rows. The restricted pairing \(V\times U\to K\) has rank one; no individual active factor belongs to its radical. Each coordinate has an active witness. Thus neither span has dimension one: its common direction would have full support, which no active factor has. Since \(\dim(U\cap\operatorname{ann}V)=\dim U-1\), we have \(\dim U+\dim V\le5\). Transposing if necessary, the dimension pair is \((2,2)\) or \((2,3)\).
+
+\begin{lemma}\label{lem:two-two-planes}
+The dimension pair \((2,2)\) is impossible.
+\end{lemma}
+\begin{proof}
+The four coordinate functionals on \(U\) are nonzero. Partition the indices into blocks of proportional coordinate functionals. Every \(N\)-column has as its zero set exactly one block (the column is neither dense nor zero), of size at most two (no pure active factor). The same statements hold on \(V\). A block of size at least three in either partition is impossible: such a block cannot be used as a zero set, leaving at most one allowable zero direction in a space spanned by the active factors. For a donor centered at \(i\), its two zero blocks avoid \(i\) and cover all three remaining indices. It follows that one partition consists of two two-element blocks. Indeed, if neither has two double blocks, each must have a double block: otherwise a center in the sole possible double block has no way to cover the other three sites. The unique double blocks of the two partitions would be disjoint (a center in the intersection rules out both), hence complementary, say \(C,D\). For \(i\in C\) the second block must be \(D\); no first block avoiding \(i\) can then cover its partner in \(C\).
+
+By transpose take the \(U\)-blocks to be \(P=\{1,2\},Q=\{3,4\}\). All active columns lie on one of two directions with these disjoint supports. Scale the two direction representatives and conjugate diagonally so that they are their indicator vectors \(n_P,n_Q\) and every \(b\in V\) satisfies \(b n_P=b n_Q\). This uses precisely rank one of the pairing and the nonzero mutual pairings. Neither \(U\) nor \(V\) contains a pure coordinate vector: otherwise the other three coordinate functionals on that plane would be proportional.
+
+Quotient column space by \(U\) and restrict rows to \(\operatorname{ann} V\). The aggregate is the natural map \(\operatorname{ann}V\to K^4/U\), of rank one. We claim there is a full residual donor pair. Otherwise all nonzero bilateral projected atoms share a column line or all share a row line (Lemma~\ref{lem:ranktwo}). Suppose the former. The common line is the aggregate image \((U+\operatorname{ann}V)/U\). Thus for every donor with column outside \(H=U+\operatorname{ann}V\), its row belongs to \(V\). Choose such a donor \(d\), using \(AB=I\). It is inactive. Let \(v\) generate \(V\cap\operatorname{ann} U\); \(H=\ker v\), so \(v a_d\ne0\). As \(b_d a_d=0\), \(b_d\) is not proportional to \(v\). The support of \(a_d\) lies in one coordinate block of \(V\), the zero set of the nonzero row \(b_d\). For any \(i\) in that support, evaluation at \(a_d\) on \(V\) is therefore a multiple of evaluation at \(i\); it is a nonzero multiple because \(v a_d\ne0\). Take \(h\) centered at \(i\). Then \(b_h a_d\ne0\), and \(b_d a_h\ne0\) since both factors are outside the appropriate radicals. Hence \(T_{hd}\ne0\). The nonreachable alternative of Lemma~\ref{lem:pair} would require \((a_d)_i=0\). The reachable alternative with \((a_d)_i\ne0\) requires a pure \(b_d\) (the other orientation would have pure \(a_d\) supported \emph{away} from \(i\)). Both are impossible. Transposition disposes of a common row line, proving the claim.
+
+In particular any two active donors independent in each factor extend to a full endpoint, with the same residual pair. Suppose a donor \(g\) centered at \(i\in P\) and another \(h\) at \(k\in Q\) both have three-coordinate row support. Their rows are independent (different unique zeros), as are their columns. They reach the disjoint pairs \(\{i,Q\setminus\{k\}\}\) and \(\{P\setminus\{i\},k\}\), where a singleton set inside braces denotes its unique index: each column minor uses opposite blocks, and the row minor is triangular with nonzero diagonal. This violates the common-intersection lemma for full-extendable \(N\)-pairs. Hence on at least one block all centered rows have two-coordinate support. Choose donors centered at the two sites of that block, and normalize so that their row sums on each block are one. Their two rows form a basis of \(V\). They occupy distinct sites of the opposite block, for the restriction of \(V\) there has rank two, witnessed by its own two centers. Thus \(V\) is spanned by two crossing, disjoint pair indicators. Every active row is one of the two directions since it must have a zero. Identify the sites with a \(2\times2\) grid, so the active label at cell \((P,Q)\) has column the indicator of grid row \(P\), row the indicator of grid column \(Q\), up to scalars.
+
+For an inactive \(d\), let \(\alpha_P\) be its \(b_d\)-sum on grid row \(P\), and \(\beta_Q\) its \(a_d\)-sum on grid column \(Q\). Its mixed Gram determinant with the active label at \((P,Q)\) is a nonzero scalar times \(-\alpha_P\beta_Q\). If nonzero this pair cannot be reachable (the active support sizes are \(2/2\)), so both factors of \(d\) vanish at \((P,Q)\). Denote the opposite row and column by \(\bar P,\bar Q\). Then \(b_d\) is nonzero at \((P,\bar Q)\) and \(a_d\) at \((\bar P,Q)\), whence \(\beta_{\bar Q}=\alpha_{\bar P}=0\) by the same rule on those two cells. Disjoint supports imply both factors vanish at \((\bar P,\bar Q)\). Thus the mixed donor is precisely a multiple of \(e_{(\bar P,Q)}e_{(P,\bar Q)}^t\). Every cell has such a partner since \(\sum_d T_{gd}=3t_g\).
+Number the grid \(0,1,2,3\) in row-major order. For the successive target order \(0,3,2,1\), take the centered donors \(N_0,N_3\), followed by the forced partners for cells \(1,2\), with atoms \(e_3e_0^t,e_0e_3^t\), respectively. The prefix determinants are nonzero by expansion in the indicated pure columns and rows (at size two the centered columns and rows use different grid blocks). This is a serial four.
+\end{proof}
+
+
+\subsection{The radical coordinate}
+Assume henceforth \(\dim U=2,\ \dim V=3\). Put \(K w=U\cap\operatorname{ann}V=\operatorname{ann}V\). Every coordinate functional on \(U\) is nonzero, and no active column is proportional to \(w\).
+
+\begin{lemma}\label{lem:radical-dense}
+Every coordinate of \(w\) is nonzero.
+\end{lemma}
+\begin{proof}
+Use indices \(0,1,2,3\). Suppose \(w_0=0\). For a donor centered at \(0\), its off-center row entries lie in the zero block \(C\) of its column; \(w\) is nonzero at every member of \(C\), since the column is not proportional to \(w\). These off-center entries exist (no pure active row) and must sum to zero after weighting by \(w\). Thus \(|C|=2\), as no active column is pure. If \(w\) vanishes at a second site, its two zeros and \(C\) give the entire coordinate partition of \(U\): no active column may vanish on the former block, leaving just one active direction. This contradicts \(\dim U=2\). Write \(C=\{1,2\}\). The coordinate partition is now \(\{0\},C,\{3\}\); a column can use as its zero set only \(C\) or \(\{3\}\), not \(\{0\}\). The columns centered at \(1,2\) vanish at \(3\), those centered at \(3\) vanish on \(C\). The center \(0\) must use the latter choice, as its row could not cancel against \(w\) with just one extra entry at \(3\).
+
+By diagonal conjugation and scaling representatives, take the column directions \(g=(1,1,1,0)^t,\ h=(1,0,0,1)^t\), and \(w=g-h\). Fix centered representatives \(N_i\). Their columns for \(i=1,2\) are \(g\), and for \(i=0,3\) are \(h\), up to scalars. The row directions are
+\[
+ b_1=e_1^t+e_3^t,\quad b_2=e_2^t+e_3^t,\quad
+ b_0=e_0^t+\tau(e_1^t-e_2^t),\quad
+ b_3=e_3^t+c e_1^t+(1-c)e_2^t,
+\]
+where \(\tau\ne0\), by singleton activity and \(b_i w=0\).
+
+Write the factors of an inactive label as \(a=(x,u,v,y)^t,\ b=(W,s,t,z)\). Suppose \(W\ne0\). Then \(x=0\) and its mixed determinant with \(N_0\) must vanish: it does not vanish at center \(0\), but the only reachable partner for the \(2/3\) support of \(N_0\) has row pure at \(3\). Thus \((u-v)(W+z)=0\).
+If \(W+z\ne0\), then \(u=v\). They cannot both be zero: \(a\) would then be pure at \(3\), \(z=0\), and its mixed determinant with \(N_3\) would be nonzero, although it neither vanishes at that center nor has the support required for a reachable partner. Therefore \(u=v\ne0\), implying \(s=t=0\). The mixed determinant with \(N_1\) must vanish since \(a_1\ne0\) but a reachable partner would have column pure at \(3\). Hence \(u+y=0\), and inactivity gives \(z=0\). This yields the atom direction \(D_0=(g-h)e_0^t\).
+If \(W+z=0\), then \(y=0\) and \(a\) is supported on \(1,2\). Both entries cannot be nonzero, for then \(s=t=0\) and the mixed determinant with \(N_1\) is nonzero impossibly. If only \(u\ne0\), then \(s=0\) and vanishing of that mixed determinant gives \(W+t=0\); if only \(v\ne0\) transpose the site labels. The two atom directions are
+\[
+ D_1=e_1(-e_0^t+e_2^t+e_3^t),\qquad
+ D_2=e_2(-e_0^t+e_1^t+e_3^t).
+\]
+All three directions actually occur. The active contribution to column \(0\) of \(I\) is \(h\): only donors centered at \(0\) have a nonzero row entry there, and their common column direction and diagonal contribution give this value. The three displayed inactive directions are the only remaining possibilities. Equating coordinates in column zero forces their three aggregate coefficients each to be \(1\).
+
+Take a mixed nonzero partner \(d\) of \(N_0\). If reachable, its row is pure at \(3\). If nonreachable, then \(x=W=0,\ z\ne0,\ y=0,\ u-v\ne0\). If \(uv\ne0\) inactivity gives \(s=t=0\). When \(u\ne0=v\), inactivity gives \(s=0\) and vanishing of the mixed determinant with \(N_1\) forces \(t=0\); the other case is symmetric. Again \(b\) is pure at \(3\). The mixed determinant with \(N_3\) must vanish since \(b_3\ne0\) here denotes the partner's coordinate at the center \(3\), and such a row cannot occur for a reachable partner of \(N_3\). Hence \(cu+(1-c)v=0\). Also \(u-v\ne0\): in the reachable case both are nonzero by its full complementary column support, so equality would contradict this last relation. Scale the column of \(d\) to \((X,1-c,-c,0)^t\).
+
+Use rows \(0,1,2,3\) and labels \(N_0,D_0,D_1,d\). The order-one, -two and -three minors in both factors are nonzero by direct expansion (in particular \(b_0\) has nonzero coefficient \(\tau\)). The full row-factor determinant is \(\pm\tau\) up to nonzero scales, and the full column-factor determinant is \(\pm(X+c)\). If the latter vanishes, use \(0,2,1,3\) and \(N_0,D_0,D_2,d\) instead; the full column determinant is now \(\pm(X+c-1)\). At least one tableau is serial.
+\end{proof}
+
+Scale coordinates so that \(w=(1,1,1,1)^t\), and write \(U=\langle w,z\rangle\). The coordinate classes are the level sets of the \(z_i\). An active column is a scalar multiple of \(z-z_jw\), vanishing exactly on the class of \(j\), and its row, of sum zero, is supported at its center together with that class. No class of size three occurs (its zero direction would be pure, leaving only a single possible zero direction); all four equal contradicts \(\dim U=2\). Thus the only partitions are \(1+1+1+1,\ 2+2,\ 2+1+1\).
+
+
+\subsection{A rank-two column space with two double classes}
+
+We isolate the part of the absent-pair argument that applies
+to all remaining cases. Suppose all active labels are \(N_1\),
+\(U=\langle A_N\rangle\) has dimension 2 and contains no pure
+coordinate vector, and the pairing of \(U,\langle B_N\rangle\)
+has rank one with nonzero mutual entries. Every coordinate
+has a centered active witness.
+
+\begin{lemma}\label{lem:lowB}
+For an absent independent \(N\) pair \(g,h\) as in
+Lemma~\ref{lem:absentpair}, the rank-two side of its cut must
+be the row side. In that case there is a nonzero row
+\(\phi\in\langle b_g,b_h\rangle\cap U^\perp\) such that
+\[
+ \phi a_d\ne0\quad\Longrightarrow\quad
+ b_d\in\langle b_g,b_h\rangle .
+\]
+Moreover reconstruction of \(\phi\) uses inactive donors
+with nonradical rows in that two-dimensional row space,
+and for each such donor \(b_d a_n\ne0\) for every \(N\)
+label \(n\).
+\end{lemma}
+\begin{proof}
+For a rank-two column side, write \(U=\langle A_S\rangle\),
+\(W=\langle B_T\rangle\) rank 3. Identity \(AB=I\)
+gives \(\ker W\subset U\); since \(b_g\in W\) and the
+\(N\) pairing rank one, this line is the common radical
+of \(U\) for all \(N\) rows. Choose a nonzero \(w\) on
+it. Reconstruct \(w\) as \(\sum_S a_d b_d w\).
+Some \(d\) has \(b_d w\ne0\), hence is inactive
+(all \(N\) rows kill \(w\)). Since \(t_d=0\), \(a_d\)
+is not parallel to \(w\), so \(b_n a_d\ne0\) for
+all \(N\). Choose a coordinate \(i\) with \(B_{di}\ne0\)
+and an \(N\) label \(n\) centered there. Inactivity
+gives \(A_{id}=0\), but \(A_{in}\ne0\); thus their
+columns in \(U\) not proportional. The nonzero
+restriction \(b_d|_U\) kills just \(\langle a_d\rangle\),
+so \(b_d a_n\ne0\). Therefore \(T_{nd}\ne0\).
+Nonreach forbidden by \(B_{di}\ne0\) at \(n\)'s
+center. If reachable, Theorem~\ref{lem:pair} requires
+either \(d\) pure column (impossible in \(U\)) or
+pure row on the \(A\)-only row of \(n\), not its
+center. Both impossible.
+
+For rank-two row side, take a nonzero annihilator
+\(\phi\) of the three-dimensional span of \(A_S\);
+AB gives \(\phi=\sum_T(\phi a_d)b_d\). Hence
+\(\phi\in\langle B_T\rangle=\langle b_g,b_h\rangle\)
+and \(\phi a_d\ne0\) only for labels on that side.
+The column span contains \(U\), so reconstruction
+uses inactive labels. For each contributing \(d\),
+\(t_d=0\) rules out \(b_d\parallel\phi\).
+Since the row-pairing with \(U\) has rank one and
+kernel \(\langle\phi\rangle\) in this two-plane,
+\(b_d|_U\) is nonzero proportional to the common
+restriction and evaluates nonzero on every \(N\)
+column.
+\end{proof}
+
+\begin{lemma}\label{lem:rank23-double-double}
+Suppose all active labels are \(N_1\), the active
+factor ranks are \((2,3)\), the radical of the column
+plane is dense, and the coordinate proportionality
+classes of that plane are two pairs. Then a serial-four
+chain exists.
+\end{lemma}
+\begin{proof}
+Normalize the radical to \((1,1,1,1)\) as above.
+The two classes \(P=\{1,2\},Q=\{3,4\}\) give
+\(U=\langle n_P,n_Q\rangle\), with \(n_P,n_Q\) their
+indicator vectors, and the row space \(V\) is the
+sum-zero hyperplane. Every \(N\) label centered
+in a block has column proportional to that block's
+indicator (the other directions dense), and row
+supported on the center and one or both coordinates
+of the opposite block, with sum zero. Thus its
+column support is 2; its row support is 2 or 3.
+The trace is the atom coefficient in the normalized
+shape with center row entry 1.
+
+We first exclude a row support of size 3.
+Suppose \(g\) centered at \(i\in P\) has such a
+row, and let \(i'\) denote the other \(P\) coordinate,
+\(j,j'\) the \(Q\) coordinates. In that order its row
+shape is \((1,0,-a,-(1-a))\) with \(a,1-a\ne0\).
+If \(h\) centered at \(j\) also has row support3,
+write its row as \((-c,-(1-c),1,0)\) with
+\(c,1-c\ne0\). The pair is independent in both
+factors, with disjoint reached row pairs
+\(\{i,j'\},\{i',j\}\). If viable, all four
+external axes of its quotient would be forbidden,
+each of opposite monomial types (Lemma~\ref{lem:pairquotient}).
+A split 1+3 forces both original factor entries
+zero at the singleton (impossible full union of
+this pair), and 2+2 forces even support sizes,
+contrary to a row of support3. Thus absent.
+By Lemma~\ref{lem:lowB}, reconstruct the radical
+row \(\phi\) using some inactive \(d\) with
+\(b_d=\alpha b_g+\beta b_h,\ \phi a_d\ne0\).
+Such a \(d\) cannot have pure column at \(i_0\):
+choose \(N\) centered there; both mutual entries
+are nonzero by the lemma and the pure column.
+Nonreach forbidden \(A_{i_0d}\ne0\), reach requires
+\(d\)'s row pure (since \(N\) has column support2),
+but \(b_d\) is sumzero. More generally whenever
+\(d\) has nonzero column entry at a center \(i_0\),
+\(b_n a_d=0\) for every \(N\) centered there by
+the same argument. If \(\alpha=0\) or \(\beta=0\),
+the row support3 would force pure column. Otherwise
+its row entries at \(i',j'\) are nonzero, so its
+nonpure column has both \(i,j\) nonzero (and no
+others). This gives \(b_g a_d=b_h a_d=0\),
+contrary to \(\phi a_d\ne0\).
+
+If \(h\) instead has row support2 targeting the
+\emph{other} \(P\) coordinate \(i'\), its shape
+is \((0,-1,1,0)\). Pair \(g,h\) reaches
+\(\{i,j\},\{i',j\}\). If viable, external \(i,i'\)
+are the same monomial type, \(j'\) opposite.
+The \(B\)-kernel equation of \(h\) forces the
+remaining center \(j\)'s corresponding component
+zero, and that of \(g\) then forces \(B_{gj'}=0\),
+impossible. Thus absent again, with reconstruction
+as in Lemma~\ref{lem:lowB}. The row of \(d\) has
+shape \((\alpha,-\beta,-\alpha a+\beta,-\alpha(1-a))\).
+If both coefficients nonzero, three entries
+\(i,i',j'\) nonzero force pure column; \(\beta=0\)
+also does so. Thus \(\alpha=0\), row parallel
+\(h\), nonpure column on \(i,j'\). Its nonzero
+at \(i\) forces \(b_g a_d=0\) as before;
+\(b_h a_d=0\) by inactivity. Again contradict
+reconstruction.
+
+Consequently if there is a row-support3 label
+centered at \(i\in P\), every \(N\) in \(Q\) has
+row support2 and targets \(i\), not \(i'\).
+But two labels in \(Q\) at its distinct centers
+\(j,j'\) targeting the same \(i\) are impossible:
+a nonzero \(T\) partner of the former exists;
+reach forbidden for support \(2,2\), thus entries
+at \(j\) zero. Its cross products require
+\(A_{id}\ne0,B_{dj'}\ne0\), hence \(A_{j'd}=0\).
+Then its cross products with the \(j'\)-centered
+label are both nonzero, but nonreach forbidden by
+\(B_{dj'}\ne0\) and reach impossible. So no row
+support3 label exists.
+
+The same-target argument now forces the two centers
+in each block to target distinct opposite sites.
+Each center can have only one target (if two, one
+would coincide with the other center's target);
+minimality removes proportional duplicates.
+Exactly four \(N\)'s, each actual atom coefficient
+1 because of the diagonal identity at its sole
+active center. The matchings in the two directions
+cannot be reciprocal (then row rank2), so they
+form a crossed four-cycle. Relabel the four shapes
+as
+\[
+ \begin{array}{c|c|c}
+ g_1 & n_P & e_1^{\mathsf T}-e_3^{\mathsf T}\\
+ g_2 & n_P & e_2^{\mathsf T}-e_4^{\mathsf T}\\
+ h_3 & n_Q & e_3^{\mathsf T}-e_2^{\mathsf T}\\
+ h_4 & n_Q & e_4^{\mathsf T}-e_1^{\mathsf T}.
+ \end{array}
+\]
+
+A nonzero \(T\) partner \(d\) of \(g_1\) must be
+nonreachable and zero in both factors at row1.
+Thus \(A_{3d}\ne0,B_{d2}\ne0\), and inactivity
+\(B_{d3}=A_{2d}=0\).
+If \(B_{d4}\ne0\), then \(T_{h_3d}\ne0\),
+forbidden because \(A_{3d}\ne0\) at that center
+and no reachable partner for support \(2,2\).
+Thus \(B_{d4}=0\). If \(A_{4d}\ne0\), then
+\(T_{g_2d}\ne0\), similarly forbidden because
+\(B_{d2}\ne0\). The partner is therefore pure
+\(A_3,B_2\). Minimality and the principal-extension
+sum force its actual coefficient 3:
+\(d_1=3e_3e_2^{\mathsf T}\).
+Rotate the directed cycle to get
+\[
+ d_2=3e_4e_1^{\mathsf T},\quad d_3=3e_2e_4^{\mathsf T},
+ \quad d_4=3e_1e_3^{\mathsf T}.
+\]
+All remaining inactive atoms have zero \(T\) with
+all \(N\), by the just-established unique partner
+classification. For one of these donors put
+\(S_P=B_1+B_2,\ S_Q=B_3+B_4\); it satisfies
+\[
+ (A_1-A_3)S_P=(A_2-A_4)S_P
+ =(A_3-A_2)S_Q=(A_4-A_1)S_Q=0.
+\]
+The active atom sum has rows \(1,2\) equal
+\((1,1,-1,-1)\) and rows \(3,4\) equal
+\((-1,-1,1,1)\). Apply row functional \(e_3-e_2\)
+to column 4 of \(AB=I\): left side 0, active
+contribution 2, mandatory \(d_3\) contribution
+\(-3\), so remaining contribution 1.
+Any remaining contributing donor has
+\((A_3-A_2)B_4\ne0\), hence \(S_Q=0\),
+\(B_3=-B_4\ne0,\ A_3=A_4=0\) by inactivity.
+Then \(A_2\ne0\) implies \(S_P=0\), and
+\(B_2=0\) gives \(B_1=0\). Thus the contributing
+donors have shape
+\(f:(u,v,0,0)\otimes(0,0,w,-w)\). Summing over
+all donors of this shape gives \(\sum v w=1\).
+Similarly row functional \(e_4-e_1\), column 3,
+has active contribution 2 and mandatory
+\(d_4\) contribution \(-3\), forcing
+\(\sum u w=-1\) from the same class.
+Thus there exists such \(f\) with \(u\ne v\)
+(since the scalar \(2\) is nonzero).
+
+Use row order \(1,3,2,4\) and donor order
+\(g_1,h_3,f,d_1\).
+After discarding nonzero scalar factors,
+the first two paired determinants equal 1.
+At size3 the column determinant is \(v-u\),
+and row determinant is 1. At size4 independence
+in each block gives column determinant
+\(\pm(v-u)\); the rows
+\(e_1-e_3,e_3-e_2,e_3-e_4,e_2\) are independent.
+This is the required serial-four chain.
+\end{proof}
+
+
+\subsection{A double class choosing the same singleton}
+\begin{lemma}\label{lem:double-same}
+Suppose \(\dim U=2,\dim V=3\), \(w\) has full support, and the coordinate classes have sizes \(2,1,1\). If two donors centered at the two coordinates of the double class choose the same zero class, there is a serial four.
+\end{lemma}
+\begin{proof}
+Use sites \(1,2,3,4\) with double class \(\{1,2\}\), common chosen zero class \(\{3\}\), \(w=(1,1,1,1)^t\) and \(z=(0,0,1,t)^t,\ t\ne0,1\). The selected donors \(N_1,N_2\) (subscripts here denote centers) have common column direction \(g=z-w\) and respective row directions \(e_i^t-e_3^t\). Write \(i'\) for the other member of \(\{1,2\}\). Factor directions below are up to nonzero scalar; only identities comparing coefficients use the actual scalings.
+
+Every nonzero mixed \(T\)-partner \(D=(a,b)\) of \(N_i\) has one of two forms:
+\[
+ a\parallel e_3,\quad b_4\ne0;\qquad\text{or}\qquad
+ ab\parallel(e_{i'}+e_3)e_4^t.                                      \tag{*}
+\]
+A reachable partner has pure column at \(3\) and row on each of the other three sites. If nonreachable, \(a_i=b_i=0,\ a_3\ne0,\ b_3=0\). Were \(b_{i'}\ne0\), we would have \(a_{i'}=0\) and a nonzero mixed determinant also with \(N_{i'}\) (same \(g\)); this would require the reachable partner with row on all three complementary sites, impossible since \(b_i=0\). Thus \(b\parallel e_4^t\). If \(a_{i'}\ne0\), vanishing of the mixed determinant with \(N_{i'}\) forces \(a_{i'}=a_3\), giving (*).
+
+No donor centered at \(3\) has zero class \(\{1,2\}\). Such a donor would have column \(z\) and row \(e_3^t-p e_1^t-(1-p)e_2^t\). A pure-column partner in (*) has a nonzero mixed determinant with it since \(b_4\ne0,\ b_3=0\). This is impossible at center \(3\), where the partner has nonzero column but not the required full complementary column for a \(2/3\)-supported active donor. (With \(2/2\) support no reachable partner is possible at all.) Hence the two explicitly shaped partners of the second kind in (*) would both occur. Neither can have nonzero mixed determinant with this donor, for again it does not vanish at the center and its column has support two. Applying its row to \(e_1+e_3\) and \(e_2+e_3\) would force \(p=1\) and \(p=0\). Consequently a donor \(N_3\) centered at \(3\) can be chosen with column \(z-tw\) and row \(e_3^t-e_4^t\).
+
+No donor centered at \(4\) can choose singleton \(3\). Otherwise the three centers \(i=1,2,4\) have common column \(g\), with rows \(e_i^t-e_3^t\). Every mixed partner of one has \(a_3\ne0,\ bg\ne0\); choose any \(k\) with \(b_k\ne0\). Inactivity gives \(k\ne3\), \(a_k=0\). The determinant with \(N_k\) is nonzero and cannot be nonreachable since \(b_k\ne0\). It follows that each such partner has pure column at \(3\), so the three labels have exactly the same pool of mixed partners. Divide each identity \(\sum_D T_{N_iD}=3t_{N_i}\) by the actual product of its column and row scaling coefficients, using the displayed representatives. The left sides are identical because the pure-column partner always gives the same cross product, while the right sides are \(3(z_i-1)\), different for \(i=1,4\). Thus choose \(N_4\) with representatives \(z,\ e_4^t-p e_1^t-(1-p)e_2^t\), for some \(p\in K\).
+
+Consider any donor with \(a_1\ne a_2\) and \((b_1,b_2)\ne(0,0)\). It is inactive since \(U\) has equal first two entries. We claim that all four mixed determinants with the chosen \(N_i\) vanish. For \(i=1,2\) use (*). For \(i=3\) a reachable partner has pure column at \(4\). A nonreachable partner would have \(a_3=b_3=0,\ a_4\ne0,\ b_4=0,\ b_1+b_2\ne0\); then \(bg\ne0\) and any nonzero \(a_i\), \(i=1,2\), produces a forbidden partner missing coordinate \(3\) in (*). For \(N_4\), a reachable partner has row pure at \(3\) or is impossible. In the nonreachable case \(a_4=b_4=0,\ b_3\ne0,\ a_3=0\). If \(b_1+b_2\ne0\), the same contradiction with (*) applies, while \(b_1+b_2=0\) and inactivity with \(a_1\ne a_2\) force \(b_1=b_2=0\). This proves the claim.
+
+The two mixed equations for \(i=1,2\) first give \(bg=0\) (subtract after choosing the stated representatives). If \(S=bw\ne0\), then \(b(z-tw)=(1-t)S,\ bz=S\) are nonzero, hence the other two equations give \(a_3=a_4=p a_1+(1-p)a_2\). This common value cannot be nonzero: otherwise \(b_3=b_4=0\), and \(bg=0\) forces \(b_1+b_2=0\), impossible by inactivity. Thus \(a_3=a_4=0,\ p a_1+(1-p)a_2=0\). Such a donor can contribute to \((e_1-e_2)^t I e_1\) only if \(p=1\), and to \((e_1-e_2)^t I e_2\) only if \(p=0\).
+If \(S=0\), the row annihilates \(U\), giving \(b_3=-t b_4,\ b_1+b_2=(t-1)b_4\). By disjoint supports exactly one duplicate \(a_i\) is nonzero and \(b_i=0\). Thus \(b_4\ne0\), and \(a_3=a_4=0\), so the atom has direction
+\[
+ R_i=e_i\big((t-1)e_{i'}^t-t e_3^t+e_4^t\big).
+\]
+Both displayed entries of the identity, \(1\) and \(-1\), must be supplied by donors with \(a_1\ne a_2\) and \((b_1,b_2)\ne(0,0)\). Since the \(S\ne0\) case cannot supply both, some \(R_i\) occurs.
+
+Choose a mixed partner \(D\) of this \(N_i\). In the pure-column case of (*), its mixed determinant with \(N_3\) must vanish (column nonzero at \(3\), not pure at \(4\)), implying \(b_D(z-tw)=0\) and hence \((b_D)_1+(b_D)_2=0\). In the other case \(b_D\) is pure at \(4\). In either case \(b_D w=(b_D)_4\ne0\). Take the rows \(i,i',3,4\) and donors \(N_i,R_i,N_3,D\). Both order-two minors are nonzero (the row-factor determinant is a nonzero multiple of \(t-1\)). In the order-three column determinant expand at \(R_i\) to obtain a nonzero multiple of \(1-t\); the order-three row determinant expands in the pure entry of \(N_3\) at \(3\) on this prefix. For the full column determinant expand at \(R_i\) and then at the unique surviving coordinate \(4\) of \(N_i\); the two remaining columns \(N_3,D\) on \(i',3\) have determinant a nonzero multiple of \(-t\) or \(-1\), respectively. The first three row factors annihilate \(w\) and are independent, while \(b_D w\ne0\). This gives the required serial four.
+\end{proof}
+
+
+\subsection{A directed four-cycle among the singleton classes}
+\begin{lemma}\label{lem:fourcycle-singletons}
+Suppose \(w=(1,1,1,1)^t\) and the four \(z_i\) are distinct. Draw an arrow \(i\to j\) for each active label centered at \(i\) with column vanishing at \(j\). These arrows cannot contain a directed four-cycle.
+\end{lemma}
+\begin{proof}
+Relabel the cycle modulo four. The \(N_i\) for its edges \(i\to j=i+1\) have representatives \(a_i=z-z_j w,\ b_i=e_i^t-e_j^t\). Let \(k=i+2,\ l=i+3\). Each \(N_i\) has an inactive \(T\)-partner by the extension identity. We first determine all possible directions of its atom:
+\[
+\begin{array}{c|ll}
+&\text{column}&\text{row}\\ \hline
+ A_i&e_j&e_k^t\\
+ B_i&e_j+e_k&e_l^t\\
+ C_i&e_j&e_i^t-\dfrac{z_i-z_j}{z_k-z_j}e_k^t
+                   -\dfrac{z_i-z_k}{z_l-z_k}e_l^t .
+\end{array}
+\]
+For a nonreachable partner both factors vanish at \(i\); its column is nonzero at \(j\) since the mixed determinant is nonzero. If its column vanishes at \(k\), the mixed determinant with \(N_j\) must vanish (a pairing at its center with nonzero column there cannot be nonreachable or have the required pure column at \(k\)). Thus the row vanishes at \(l\) and is pure at \(k\). The mixed determinant with \(N_k\) must also vanish: a nonreachable partner cannot have row nonzero at \(k\), and the required pure column at \(l\) contradicts the nonzero \(j\) entry. It follows that the column vanishes at \(l\), giving \(A_i\). If the column does not vanish at \(k\), then the row is pure at \(l\), and vanishing of the mixed determinant with \(N_j\) forces the column entries at \(j,k\) equal. This gives \(B_i\).
+
+For a reachable partner, Lemma~\ref{lem:pair} gives pure column at \(j\) and a row \(b\) supported on \(i,k,l\). Vanishing of its mixed determinant with \(N_j\) gives \(b_i(z_i-z_k)+b_l(z_l-z_k)=0\). The pair lemma also gives cancellation of the paired minors on \(ij\) and \(jv\), for \(v=k\) or \(l\), that is,
+\(b_i(z_i-z_j)+b_v(z_v-z_j)=0\). The choice \(v=l\) would contradict the first relation because the four \(z\)'s are distinct. Taking \(b_i=1\) gives \(C_i\).
+
+Choose any available partner for each \(i\). If one chosen type is \(A\) or \(C\), rotate to put it at \(0\). The possible ordered type pairs at \(0,1\) are \(AA,AB,AC,CA,CB,CC\). With the exception of \(AB\), take rows \(0,1,2,3\) and donors \(N_0,N_1,L_0,L_1\), where \(L_i\) is the chosen type. For \(AB\) take rows \(1,2,3,0\) and donors \(N_1,N_2,A_0,B_1\). Here is an explicit check. Normalize \(z_0=0,z_1=1,z_2=x,z_3=y\); multiply the row of each \(C_i\) representative by \((z_k-z_j)(z_l-z_k)\). Up to sign, the prefix minors (column-factor first) are as follows, with \(X=x-1,\ Y=y-1,\ D=x-y\):
+\[
+\begin{array}{c|cccc}
+ &1&2&3&4\\ \hline
+ AA &(1,1)&(X,1)&(xX,1)&(yX,1)\\
+ AB &(X,1)&(XD,1)&(D^2,1)&(D^2,1)\\
+ AC &(1,1)&(X,1)&(xX,1)&(yX,yX)\\
+ CA &(1,1)&(X,1)&(xX,xD)&(yX,xD)\\
+ CB &(1,1)&(X,1)&(xX,xD)&(XD,xX)\\
+ CC &(1,1)&(X,1)&(xX,xD)&(yX,xXYD)
+\end{array}
+\]
+All entries are nonzero. Hence in a failure every partner at each \(i\) must be \(B_i\).
+
+There are no active arrows other than the chosen four. For an additional arrow \(c\to k'\), compare \(B_{c-1}\), whose column is \(e_c+e_{c+1}\) and row is pure at \(c+2\). Its mixed determinant must vanish: it has column nonzero at \(c\) but is not the required pure column at \(k'\). The two possible vanishing cross factors give \(k'\in\{c+1,c+2\}\). Similarly \(B_{c-2}\) gives \(k'\in\{c-1,c+1\}\), so \(k'=c+1\). Minimum cardinality precludes duplicate proportional atoms. The diagonal identity normalizes every \(N_i\) to trace \(1\). Moreover \(B_i\) interacts only with \(N_i\), by the support classification just proved. All other inactive donors \((a,b)\) have \(T=0\) with each \(N_m\), so
+\[
+ (a_m-a_{m+1})\{b z-z_{m+1}(bw)\}=0,\qquad m=0,1,2,3 .
+\]
+If \(bw\ne0\) the bracket vanishes on at most one edge, forcing equality of all four column entries, which is impossible for an inactive bilateral label. Then also \(bz=0\) (otherwise the same contradiction). Such neutral donors have \(b\) supported on at least three sites since \(b w=b z=0\) and the \(z_i\) are distinct. Their columns are pure and their row supports are exactly the three complementary sites.
+
+Write the coefficient of the displayed atom \(B_i\) as \(y_i\). The mixed sum \(\sum_d T_{N_i d}=3\) and \(I w=w\) give, respectively,
+\[
+ y_i=\frac{3(z_i-z_j)}{z_l-z_j},\qquad y_i+y_{i-1}=1.
+\]
+For \(x_i=z_i-z_{i+1}\) these equations give \((3-y_i)x_i=y_i x_{i-1}\). The \(y_i\) alternate between \(a,b\) with \(a+b=1\). Multiplying the four relations yields \(((3-a)(3-b))^2=(ab)^2\); the positive sign is impossible since \((3-a)(3-b)-ab=6\). Hence \(x_{i+2}=-x_i\). Write \(z_0=0,z_1=1,z_2=u\), whence \(z_3=u-1\), and substituting in \(y_0+y_1=1\) gives \(u^2-5u+3=0\).
+There must be a neutral column at \(0\). Indeed the \((0,1)\)-entry still needed after summing the normalized \(N\)'s and the \(B_i\)'s is
+\(-1/(u-1)-3/(2-u)\), nonzero since its vanishing would require \(2u=1\), contrary to the quadratic. Let \(D\) be such a neutral donor; its row is nonzero at \(3\). The row order \(0,1,2,3\) and donor order \(N_0,N_1,B_1,D\) give a serial four. At size three expand in \(B_1=(e_2+e_3)e_0^t\); in the full column determinant expand in \(e_0\) and use \(z_2-z_3\ne0\); in the full row determinant expand at site \(3\). This excludes the last case.
+\end{proof}
+
+
+\subsection{Four singleton coordinate classes}
+\label{subsec:singleton-classes}
+
+We now assume that \(U=\operatorname{span}\{a_g:g\in N\}\) has dimension
+two, \(V=\operatorname{span}\{b_g:g\in N\}\) has dimension three,
+and all active donors belong to \(N_1\).
+By Lemma~\ref{lem:radical-dense} the radical of the pairing on \(U\)
+is the line through a vector with no zero coordinate; normalize it
+by diagonal conjugation to \(\mathbf 1=(1,1,1,1)^{\mathsf T}\).
+Write \(U=\operatorname{span}(\mathbf 1,z)\).
+Here the four singleton coordinate classes mean the entries \(z_i\)
+are pairwise distinct. Number coordinates \(0,1,2,3\).
+Every active donor centered at \(i\) has first factor proportional to
+\(z-z_j\mathbf 1\) for a unique \(j\ne i\) and second factor proportional
+to \(e_i^{\mathsf T}-e_j^{\mathsf T}\): this is because it vanishes
+at its unique zero coordinate and the row is supported on its center
+and that zero, with sum zero. Draw an edge \(i\to j\) in a digraph
+on these four coordinates for each such donor.
+
+\begin{lemma}\label{lem:singletons}
+The four-singleton class case is impossible.
+\end{lemma}
+\begin{proof}
+Choose one active donor \(N_i\) at each center, giving a function
+\(f(i)\) with \(f(i)\ne i\); for zero tests normalize its factors
+as above with \(j=f(i)\). A loopless function on four elements is,
+up to permutation, one of the following six functions (recording
+the four values in order):
+\[
+ 1230,\quad1200,\quad1000,\quad1001,\quad1002,\quad1032.
+\]
+Indeed there is a directed cycle, whose length is either four,
+three or two. In the last case there is either another two-cycle,
+or the two remaining vertices feed the cycle directly (same or
+different point), or in a chain. The directed four-cycle \(1230\)
+is excluded by Lemma~\ref{lem:fourcycle-singletons}.
+
+\paragraph{Exact partner types.}
+Fix a chosen \(N_i\), write \(j=f(i)\), and let \(k,l\) be the
+other two sites. By Lemma~\ref{lem:principal-extension} some
+inactive donor \(D\) has \(T_{N_i,D}\ne0\).
+Write its factors \(a,b\), and \(\beta_c=b(z-z_c\mathbf 1)\).
+The nonzero-cross-product condition reads
+\((a_i-a_j)\beta_j\ne0\), up to a nonzero scalar.
+If this pair is nonreachable, both factors of \(D\) vanish at \(i\);
+in particular \(a_j\ne0\).
+For any center \(c\) lying in the column support of \(D\),
+\(T_{N_c,D}\) must vanish: a nonreachable nonzero-\(T\) pair
+would require both factors zero there, and a reachable one
+would require \(D\)'s column pure at \(f(c)\ne c\).
+Thus \((a_c-a_{f(c)})\beta_{f(c)}=0\) at such \(c\). If the
+column of \(D\) is not pure, every reachable nonzero-\(T\) pair
+with a chosen \(N_c\) is forbidden, and the same identity holds
+also at centers in the row support.
+
+It follows that every nonreachable partner is one of these
+three types (up to scalars):
+\begin{enumerate}
+\item[\(A^1_{i;k}\)] Column \(e_j\), row \(e_k^{\mathsf T}\),
+where \(k=f(j)\) is one of the two remaining sites and \(f(k)\ne j\).
+\item[\(A^2_{i;k}\)] Column \(e_j\), row
+\((z_l-z_i)e_k^{\mathsf T}+(z_i-z_k)e_l^{\mathsf T}\),
+where \(f(j)=i,\ f(k),f(l)\ne j\), and \(k<l\) are the two
+remaining sites.
+\item[\(B_{i;k}\)] Column \(e_j+\rho e_k\), row \(e_l^{\mathsf T}\),
+where \(f(l)=i,\ f(j)\in\{k,l\},\ f(k)\in\{j,l\}\).
+Here \(\rho=1\) unless \(f(j)=f(k)=l\), in which case
+\(\rho\) may be any nonzero scalar.
+\end{enumerate}
+To check exhaustiveness, if the column is pure at \(j\), the
+condition \(\beta_{f(j)}=0\) forces the displayed row in the first
+or second case. A center at a nonzero row entry targeting \(j\)
+would have nonzero \(T\), forbidden because row support is at
+most two. If the column has two nonzero entries \(j,k\), its
+row is pure \(l\), as both factors omit \(i\) and have disjoint
+supports. The zero-\(T\) conditions at \(j,k,l\) give exactly
+the third case. A column of support three would leave no row.
+
+If the pair is reachable, Lemma~\ref{lem:pair} forces a pure
+column at \(j\), with nonzero row entries at \(i,k,l\), and the
+cancellation
+\[
+ b_i(z_i-z_j)+b_v(z_v-z_j)=0
+\]
+for one of the two choices \(v\in\{k,l\}\).
+Let \(w'\) be the other site and put \(q=f(j)\).
+Since the partner has a nonzero column on \(j\), \(\beta_q=0\).
+If \(q=w'\), inserting the cancellation into this equation
+leaves a nonzero multiple of \((z_i-z_v)(z_q-z_j)\), impossible.
+Thus \(q\in\{i,v\}\).
+Denote this remaining partner type by \(C_{i;v}\), with column
+\(e_j\) and following denominator-cleared row:
+\[
+ \begin{split}
+ b_i&=(z_v-z_j)(z_{w'}-z_q),\\
+ b_v&=-(z_i-z_j)(z_{w'}-z_q),\\
+ b_{w'}&=-\big[(z_v-z_j)(z_i-z_q)
+                   -(z_i-z_j)(z_v-z_q)\big].
+ \end{split}                                             \tag{16}
+\]
+All other entries vanish. These are necessary types; we need
+not assume every type listed is realizable.
+
+\paragraph{Explicit certificates for three functions.}
+For \(1200,1001,1002\) the short tables below suffice.
+Affinely normalize the four distinct \(z\) entries to \(0,1,x,y\)
+in that order. In the tables put \(u=x-1,\ v=y-1,\ w=x-y\);
+these five factors \(x,y,u,v,w\) are all nonzero.
+Each row specifies a serial ordering of donors using the above
+representatives and a coordinate ordering. The entries in
+column \(j\) are the two determinants at the \(j\)-th prefix,
+in the indicated order, calculated by multilinear determinant
+expansion from the explicitly given factors.
+Only partners that actually exist in the family are used.
+If a potential choice of partners referred to the same donor,
+a nonzero determinant would preclude its repeated occurrence.
+Nonzero rescaling of any actual factor is immaterial.
+No division or numerical evaluation at a generic \(x,y\) is
+being used in the certificates.
+
+\medskip\noindent \(f=1200\).
+\begin{center}\small\begin{tabular}{llcccc}\hline
+Donors&Rows&1&2&3&4\\\hline
+\(N_{0},N_{1},A^{1}_{0;2},C_{3;1}\)&0123&\((-1,1)\)&\((u,1)\)&\((-xu,1)\)&\((uw,u)\)\\
+\(N_{0},N_{1},C_{0;2},A^{1}_{3;1}\)&0123&\((-1,1)\)&\((u,1)\)&\((-xu,-xw)\)&\((uw,-xu)\)\\
+\(N_{0},N_{3},C_{0;2},C_{3;1}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,w)\)&\((-w,-xuv)\)\\
+\(N_{0},N_{3},A^{1}_{0;2},A^{1}_{1;0}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-1)\)&\((-y,-1)\)\\
+\(N_{0},N_{1},A^{1}_{0;2},C_{1;0}\)&0123&\((-1,1)\)&\((u,1)\)&\((-xu,1)\)&\((yu,x)\)\\
+\(N_{0},N_{1},A^{1}_{0;2},C_{2;1}\)&0123&\((-1,1)\)&\((u,1)\)&\((-xu,1)\)&\((uw,-u)\)\\
+\(N_{0},N_{3},A^{1}_{0;2},A^{1}_{2;1}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-1)\)&\((-w,-1)\)\\
+\(N_{0},N_{3},A^{1}_{0;2},B_{2;3}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-1)\)&\((y,-1)\)\\
+\end{tabular}\end{center}
+\medskip\noindent \(f=1001\).
+\begin{center}\small\begin{tabular}{llcccc}\hline
+Donors&Rows&1&2&3&4\\\hline
+\(N_{0},N_{2},C_{1;2},C_{3;0}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((-u,-uv)\)&\((w,yu)\)\\
+\(N_{0},N_{2},C_{0;3},C_{2;1}\)&0132&\((-1,1)\)&\((-1,-1)\)&\((y,-x)\)&\((w,yu)\)\\
+\(N_{0},N_{2},C_{0;2},C_{1;3}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-xy)\)&\((-w,-xv)\)\\
+\end{tabular}\end{center}
+\medskip\noindent \(f=1002\).
+\begin{center}\small\begin{tabular}{llcccc}\hline
+Donors&Rows&1&2&3&4\\\hline
+\(N_{0},N_{2},A^{2}_{0;2},B_{2;1}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-y)\)&\((-w,-y)\)\\
+\(N_{0},N_{2},C_{0;2},B_{2;1}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-xy)\)&\((-w,-xy)\)\\
+\(N_{0},N_{2},C_{0;3},C_{1;2}\)&0132&\((-1,1)\)&\((-1,-1)\)&\((y,-x)\)&\((w,-yu)\)\\
+\(N_{0},N_{2},C_{0;3},A^{1}_{3;0}\)&0132&\((-1,1)\)&\((-1,-1)\)&\((y,-x)\)&\((y,-x)\)\\
+\(N_{0},N_{2},C_{0;3},C_{3;0}\)&0132&\((-1,1)\)&\((-1,-1)\)&\((y,-x)\)&\((y,-2xyu)\)\\
+\(N_{0},N_{2},C_{0;2},A^{1}_{3;0}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-xy)\)&\((-y,-x)\)\\
+\(N_{0},N_{2},C_{0;2},C_{3;0}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-xy)\)&\((-y,-xw)\)\\
+\(N_{0},N_{2},A^{2}_{0;2},A^{1}_{3;0}\)&0123&\((-1,1)\)&\((-1,-1)\)&\((x,-y)\)&\((-y,-x)\)\\
+\(N_{0},N_{3},C_{1;2},A^{2}_{0;2}\)&0213&\((-1,1)\)&\((xu,-1)\)&\((-u^2,-xv)\)&\((uw,xvw)\)\\
+\(N_{0},N_{3},C_{1;3},A^{2}_{0;2}\)&0213&\((-1,1)\)&\((xu,-1)\)&\((-u^2,-yu)\)&\((uw,yuw)\)\\
+\hline\end{tabular}\end{center}
+
+For clarity, their coverage is as follows. The necessary partner
+types per center for \(1200\) are
+\[
+ \begin{array}{c|l}
+ 0&A^1_{0;2},C_{0;2}\\
+ 1&A^1_{1;0},B_{1;3},C_{1;0}\\
+ 2&A^1_{2;1},B_{2;3},C_{2;1}\\
+ 3&A^1_{3;1},C_{3;1}
+ \end{array}
+\]
+(\(B_{1;3}\) may have arbitrary nonzero ratio and is never used).
+If \(C_{0;2}\) exists then use either available partner of \(3\);
+otherwise \(A^1_{0;2}\) exists and a partner \(C_{3;1}\) suffices.
+If not, use either \(A^1_{1;0}\) or \(C_{1;0}\) if available;
+otherwise use any partner of \(2\). All cases occur in the table.
+For \(1001\), centers \(0,1\) each have two choices \(C_{i;2}\),
+\(C_{i;3}\), while centers \(2,3\) necessarily have \(C_{2;1}\),
+\(C_{3;0}\), respectively. The three rows cover both choices
+at each of \(0,1\). For \(1002\) the types are, respectively,
+\[
+ (A^2_{0;2},C_{0;2},C_{0;3}),\quad
+ (C_{1;2},C_{1;3}),\quad(B_{2;1},C_{2;1}),\quad
+ (A^1_{3;0},C_{3;0}).
+\]
+If \(C_{0;2}\) or \(C_{0;3}\) exists use an available partner
+of \(3\) in its corresponding row. Otherwise use \(A^2_{0;2}\);
+if \(A^1_{3;0}\) exists use it, and if not either partner of \(1\)
+works in the final two rows. Thus no choices remain.
+
+\paragraph{The function \(1000\).}
+For each of \(N_1,N_2,N_3\), the type list permits only reachable
+partners with a pure column at \(0\), with all other three row
+entries nonzero. Indeed the \(A^2\) case fails for center \(1\)
+because both remaining centers target \(0\); for centers \(2,3\)
+the \(A^1\) case fails because \(f(1)=0\). No \(B\) case satisfies
+\(f(l)=i\). Every such partner of any of these \(N_i\) is a
+nonzero-\(T\) partner of all three, since its pure column at
+\(0\) gives the same nonzero paired cross-products up to their
+factor scales. Thus its row obeys the cancellation condition
+for each of the three centers: among the nonzero scalars
+\(X_i=b_i(z_i-z_0)\), \(i=1,2,3\), each has an opposite value
+at some other site. Two must be equal and one their negative.
+Also \(T_{N_0,D}=0\) because the column is nonzero at its center,
+so \(\beta_1=0\), or
+\[
+ X_2\frac{z_2-z_1}{z_2-z_0}
+ +X_3\frac{z_3-z_1}{z_3-z_0}=0 .
+\]
+If \(X_2,X_3\) are opposite this implies \(z_2=z_3\), by
+injectivity of the displayed fractional linear function.
+Consequently \(X_2=X_3=-X_1\). This determines a single
+proportional atom, a unique possible partner by minimality.
+Normalize its column to \(e_0\), retaining its actual row
+coefficient. For each of \(i=1,2,3\), the identity
+\(\sum_h T_{N_i,h}=3t_{N_i}\), after canceling the two scales
+of \(N_i\), now gives \(\beta_0=3(z_i-z_0)\).
+The three distinct entries contradict this common value.
+
+\paragraph{The function \(1032\).}
+As \(V\) has dimension three, some further active edge crosses
+between the two chosen two-cycles; otherwise all \(N\)-rows lie
+in the span of just their two difference vectors.
+Replace the outgoing chosen edge at the source of such a cross
+edge by that edge. The new actual function is, up to relabeling,
+a two-cycle with a chain of two tails, the already excluded
+\(1002\). This exhausts all six functions.
+\end{proof}
+
+\subsection{Two parallel coordinates: split-target choices}
+
+The sole remaining rank configuration with parallel coordinates
+not already treated by Lemma~\ref{lem:double-same} or the
+two-double-block argument is a partition \(2+1+1\) of the
+coordinate functionals on \(U\).
+Normalize again \(w=\mathbf 1\), and choose
+\(z=(0,0,a,b)^{\mathsf T}\) with distinct nonzero \(a,b\),
+numbering the duplicated coordinates \(1,2\) and the others \(3,4\).
+The two chosen centered donors at \(1,2\) must target their
+singletons (a column vanishing at its center cannot be active).
+If their targets coincide Lemma~\ref{lem:double-same} applies.
+Otherwise, after relabeling, the normalized shapes are
+\[
+ g:\ a_g=z-a\mathbf1,\ b_g=e_1^{\mathsf T}-e_3^{\mathsf T},
+ \qquad
+ h:\ a_h=z-b\mathbf1,\ b_h=e_2^{\mathsf T}-e_4^{\mathsf T}.
+\]
+
+By Lemma~\ref{lem:lowB}, for an absent independent \(N\)-pair the
+rank-two cut must be on the row side (the column plane contains no
+pure coordinate vector because each zero class has size at most two).
+For its two-dimensional row span \(W\), the radical row
+\(\phi\in W\cap U^\perp\) satisfies
+\(\phi a_d\ne0\Rightarrow b_d\in W\), and reconstruction
+of \(\phi\) uses only inactive donors.
+
+\begin{lemma}\label{lem:double-split}
+The split-target choice in the partition \(2+1+1\) is impossible.
+\end{lemma}
+\begin{proof}
+The pair \(g,h\) is independent in both factors and has disjoint
+reachable row pairs \(\{1,4\},\{2,3\}\).
+If it had a full extending endpoint, in the quotient of
+Lemma~\ref{lem:pairquotient} all four external axes would be
+forbidden and nonzero in both factors. Their types must split
+one and three, or two and two. A singleton type forces the two
+original factors of each donor to vanish together at that
+coordinate by the kernel equations. This contradicts the
+union of supports of \(g\) being full. A two-and-two split forces
+both or neither entries on each same-type pair for each factor,
+contradicting column support three. Thus the pair is absent.
+
+Apply the preceding row-rank-two cut with
+\[
+ W=\operatorname{span}(e_1^{\mathsf T}-e_3^{\mathsf T},
+                        e_2^{\mathsf T}-e_4^{\mathsf T}),\qquad
+ \phi=b(e_1^{\mathsf T}-e_3^{\mathsf T})
+             -a(e_2^{\mathsf T}-e_4^{\mathsf T}).
+\]
+All entries of \(\phi\) are nonzero.
+Each inactive donor contributing to reconstruction has its
+row proportional to one of these two difference rows (a
+combination of both is dense, impossible for an inactive row).
+If proportional to the first, then inactivity gives
+\(b_g a_d=0\) and \(\phi a_d\ne0\) implies \(b_h a_d\ne0\).
+Also \(b_d a_h\ne0\) by the mutual \(N\)-pairing. Hence
+\(T_{hd}\ne0\). A reachable pair would require \(d\) of row
+support three, impossible, and a nonreachable pair requires
+both \(d\) factors zero at center \(2\). Thus its column,
+supported on \(2,4\), is pure \(4\). The second row shape dually
+forces a pure column \(3\). Both terms of \(\phi\) must be
+supplied in the reconstruction, so the actual family contains
+the two atoms (up to nonzero scalars)
+\[
+ D=e_4(e_1-e_3)^{\mathsf T},\qquad
+ E=e_3(e_2-e_4)^{\mathsf T}.
+\]
+
+Suppose a center-\(3\) donor \(n\) targets \(4\), with factors
+\(z-b\mathbf1,\ e_3^{\mathsf T}-e_4^{\mathsf T}\).
+The independent pair \(g,n\) has reachable triangle of row
+pairs \(\{1,3\},\{1,4\},\{3,4\}\); again all external axes
+would be forbidden in a full endpoint, contrary to \(g\)'s
+support union and odd column support. Thus the cut applies
+with row span \(W'=\operatorname{span}(e_1-e_3,e_3-e_4)^{\mathsf T}\)
+and radical row
+\(\phi'=(a-b)(e_1-e_3)^{\mathsf T}+a(e_3-e_4)^{\mathsf T}\).
+The latter is nonzero on coordinate \(3\). The atom \(E\)
+would have row in \(W'\), false. The symmetric argument
+rules out center \(4\) targeting \(3\).
+Consequently both \(N_3\) and \(N_4\) here (meaning donors
+centered at the indicated coordinates) have columns proportional
+to \(z\) and normalized row shapes
+\[
+ n_3:\quad(-c,-(1-c),1,0),\qquad
+ n_4:\quad(-d,-(1-d),0,1).
+\]
+
+If \(c\ne1\), the pair \(g,n_3\) reaches both \(\{1,3\},\{2,3\}\).
+In a full endpoint its quotient would make axes \(1,2\) the
+same forbidden type and \(4\) the opposite singleton type.
+The singleton kernel equation for the column of \(g\) is
+impossible: its center-\(3\) entry is zero but entry \(4\) is
+nonzero. Thus the cut supplies a row space of sum-zero rows
+supported on \(1,2,3\), with radical row \(e_1^{\mathsf T}-e_2^{\mathsf T}\).
+Similarly if \(d\ne0\), the pair \(h,n_4\) gives the same
+radical row but row space of sum-zero rows on \(1,2,4\).
+If both such mixing types exist, any donor with \(A_1\ne A_2\)
+has row in the intersection, i.e. proportional to
+\(e_1^{\mathsf T}-e_2^{\mathsf T}\). It is inactive (all \(N\)
+columns have \(A_1=A_2\)), so \(A_1=A_2=0\), contradiction.
+There must be some donor with \(A_1\ne A_2\), by the identity
+sum. Hence one side has no mixing.
+
+Without loss all center-\(3\) rows are proportional to
+\(e_3^{\mathsf T}-e_1^{\mathsf T}\).
+Suppose there is a center-\(4\) donor with nonzero mixing
+coefficient \(d=\theta\). Any atom with \(A_1\ne A_2\) is
+inactive and has row sum zero supported on \(1,2,4\), by its
+cut. Row support three or support \(\{1,2\}\) would force
+\(A_1=A_2=0\). Thus only rows proportional to
+\(e_1^{\mathsf T}-e_4^{\mathsf T}\) or
+\(e_2^{\mathsf T}-e_4^{\mathsf T}\) are possible.
+For the first, \(A_1=A_4=0,\ A_2\ne0\). Its cross products
+with \(h\) are \(A_2\) and \(-b\), both nonzero. A nonreachable
+nonzero-\(T\) pair is impossible at center \(2\), and a
+reachable one would require the column pure at \(4\), also
+impossible. For the second, \(A_2=A_4=0,\ A_1\ne0\).
+Its row product with the column of \(g\) is \(-b\).
+The support theorem similarly forces \(T_{gd}=0\) for this
+atom (here \(d\) denotes the atom, not the mixing scalar).
+Consequently \(A_3=A_1\). Its two cross products with the
+mixing \(n_4\) are now \(-\theta A_1\) and \(-b\), both
+nonzero. A nonreachable pair is impossible at center \(4\)
+because the atom has nonzero row there, and a reachable one
+would require a pure row at the other coordinate \(3\), contrary
+to its actual row support. Thus there is no atom with
+\(A_1\ne A_2\), again contradicting the identity.
+
+Therefore neither side mixes: center-\(3\) rows are
+\(e_3-e_1\), center-\(4\) rows are \(e_4-e_2\), up to scalars.
+If there is a further target choice at center \(1\) or \(2\),
+choose the same-target case already excluded.
+Otherwise every \(N\)-row belongs to the span of \(e_1-e_3\)
+and \(e_2-e_4\), of dimension two, contrary to \(r(V)=3\).
+\end{proof}
+
+\section{Completion of the argument}
+
+The preceding reductions exhaust the minimum counterexample.
+After the source and sink analysis there is no active trace-zero
+donor. Lemma~\ref{lem:n2gone} excludes \(N_2\); hence all active
+donors belong to \(N_1\). Their column and row spans \(U,V\)
+have pairing rank one, so their ranks sum to at most five.
+Neither can have rank one: every coordinate has an active donor,
+so a common column (or row) line would be dense, contradicting
+the dense-factor exclusion. After transposition their ranks
+are \(2,2\) or \(2,3\).
+
+Lemma~\ref{lem:two-two-planes} eliminates \(2,2\).
+In \(2,3\), Lemma~\ref{lem:radical-dense} permits the dense
+radical normalization. The nonzero coordinate functionals on
+\(U\) split into classes by proportionality. A class of size
+three is impossible: no active column can vanish on that class
+and be pure, so all columns would vanish on the other singleton
+class and span a line. A class of size four would force
+\(\dim U=1\). Thus the only partitions are \(1+1+1+1\),
+\(2+2\) and \(2+1+1\). The first was excluded by
+Lemma~\ref{lem:singletons}, the second by Lemma~\ref{lem:rank23-double-double}, and the third by
+Lemmas~\ref{lem:double-same} and~\ref{lem:double-split}.
+There is no minimum counterexample. This proves
+Theorem~\ref{thm:matrix}, and hence Theorem~\ref{thm:main}.
+
+
+\appendix
+\section{A finite support check for four-donor endpoints}\label{app:cycle-certificate}
+This appendix uses only the vanishing of active principal minors of orders two and three, the local matching obstruction (Lemma~\ref{lem:local-three}), and, in the two-\(N\) case, the support conclusions of Lemma~\ref{lem:pair}. The proof enumerates supports, not field elements. In particular it does not infer the vanishing of an entry from sampling matrices.
+
+\begin{lemma}\label{lem:cycle-cert}
+An actual endpoint cannot consist of four active labels among which at most two have nonzero trace.
+\end{lemma}
+\begin{proof}
+For an assumed endpoint \(D\), put \(X=A_D,\ C=B_D X\); both are nonsingular. It is enough to consider the following endpoint matrices, up to simultaneous ordering of labels and independent nonzero rescaling of columns of \(X\) and rows of \(B_D\):
+\[
+ C_0=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\1&0&0&0\end{pmatrix},
+ \qquad C_1=C_0+e_0e_0^t,\qquad
+ C_2=\begin{pmatrix}1&1&1&0\\1&1&0&0\\0&0&0&1\\0&1&0&0\end{pmatrix}.
+\]
+For zero or one \(N\), there are no reciprocal edges on distinct labels. A directed triangle would give a nonzero principal determinant of order three. Invertibility forces a directed four-cycle, and any chord would give a forbidden two- or three-cycle. If present, put the single nonzero diagonal at \(0\). For two \(N\)'s, their block has all entries nonzero and rank one. Each \(O\) interacts with this block in at most one direction (otherwise there is a reciprocal edge or a triangle). Expansion by permutations shows that invertibility requires a cycle \(N_0\to O_2\to O_3\to N_1\to N_0\); all additional arrows touching \(O\)'s are prohibited by the two- and three-cycle conditions. In these three patterns the stated diagonal scalings can make every nonzero matrix entry one. For \(C_2\) the only consistency relation when solving for the scalars is the rank-one condition on the \(2\times2\) block. These independent scalings are used only within the endpoint and preserve the supports of all its minors.
+
+For any ground row \(r\), let \(x\) be row \(r\) of \(X\) and \(v\) column \(r\) of \(X^{-1}\); put \(b=C v,\ u=x C^{-1}\). Forward activity consists of the labels \(j\) for which \(x_j b_j\ne0\); reverse activity consists of those for which \(v_j u_j\ne0\). A reverse activity at \((r,j)\) means precisely that both complementary order-three minors are nonzero (cofactor identity in \(X\) and \(B_D\)). If all remaining labels retain forward activity on this complementary square, Lemma~\ref{lem:local-three} says that these activities form a perfect matching. Otherwise a serial triple inside the given endpoint would finish the argument.
+
+First consider \(C_0\), without enumeration. Write \(S=\operatorname{supp}x,\ T=\operatorname{supp}v\), and \(\sigma j=j+1\bmod4\). The forward and reverse sets are
+\[
+ F=\{j\in S:\sigma j\in T\},\qquad G=\{j\in T:\sigma j\in S\}.
+\]
+Each \(O\) has at least two original active sites and hence retains one in any row triple. Thus if \(j\in G\) matching forces all other labels to be in \(F\). If \(|F|=3\), then both supports have size at least three, giving \(|G|\ge2\), incompatible with this condition. If \(|F|=4\), then \(F=G\) is the whole set. Each other label must have exactly one further active site, and these four sites would be pairwise distinct since every three of them are distinct, impossible on three rows. Hence \(|F|\le2\) and \(G=\varnothing\). Counting at least eight forward slots gives equality on all four rows. Empty \(G\) implies \(|S|+|T|\le4\); thus \(|S|=|T|=2,\ T=\sigma S,\ S\cap\sigma^2 S=\varnothing\). Each \(S_r\) is a consecutive pair on the four-cycle. Off-diagonal orthogonality of \(X X^{-1}\) forbids \(|S_r\cap \sigma S_s|=1\) for \(r\ne s\). Therefore no two rows can have equal or opposite consecutive pairs \(S_r,S_s\); at most two rows could be so assigned, a contradiction.
+
+For completeness, here are the full finite decision rules for \(C_1,C_2\). All sets in the enumeration have ground set \(\{0,1,2,3\}\). Enumerate all two nonempty supports for \(x,v\). Compute the possible supports for \(b,u\) from
+\[
+\begin{array}{c|ll}
+ & b=Cv & u=xC^{-1}\\ \hline
+ C_1 &(v_0+v_1,v_2,v_3,v_0)&(x_1,x_2,x_3,x_0-x_1)\\
+ C_2 &(v_0+v_1+v_2,v_0+v_1,v_3,v_1)&(x_2,x_0-x_2,x_3,x_1-x_0).
+\end{array}
+\]
+For a two-term sum or difference, if both inputs are nonzero allow both zero and nonzero outputs; if exactly one is nonzero require nonzero; otherwise require zero. In the first component for \(C_2\) reuse the computed second component before adding \(v_2\). These rules over-approximate the possible supports and so cannot wrongly discard an actual realization. Discard row types with disjoint \(x,v\) supports or disjoint \(b,u\) supports (the diagonal products of the original matrices with their inverses are one). Record the forward and reverse sets \(F_r,G_r\) for the remaining types. For \(C_1\) discard also a row with \(0\in G_r\) unless \(\{1,2,3\}\subseteq F_r\), by the three surviving \(O\)-labels and matching as above.
+
+Enumerate all multisets of four types, with repetition. For each pair of distinct row \emph{positions} \(r,s\), no support intersection of \(x_r,v_s\) or of \(b_r,u_s\) can be a singleton (off-diagonal orthogonality). Require each \(O\)-label to occur in at least two \(F_r\)'s, each \(N\) at least once. For \(C_2\) additionally require an \(N\) to occur at most twice, each of its \(x,b\) supports on ground rows to have size at least two, and both sizes to be three if it occurs twice. This gives the preliminary counts below. Finally for every \(j\in G_r\) inspect the subarray of forward incidences omitting row \(r\) and donor \(j\). If its three columns are nonempty, every column and every row must have size exactly one. Count the multisets that pass:
+\[
+\begin{array}{c|rrr}
+ &\text{row types}&\text{preliminary multisets}&\text{survivors}\\ \hline
+ C_1&175&63\,946&0\\
+ C_2&523&420\,478&0
+\end{array}
+\]
+The supplied standalone \texttt{cycle\_endpoint\_check.js} implements these tests directly; its only loops range over four-bit masks, choices of zero status, and four row types in nondecreasing order. Testing an unordered multiset loses no realization since all conditions are invariant under permutation of the four ground rows. Every true endpoint passes the necessary tests, but none survives.
+\end{proof}
+
+
+
+\section*{Formal verification and reproducibility}
+The companion Lean development proves four declarations in the
+\texttt{SerialFour} namespace:
+\begin{itemize}[nosep]
+\item \texttt{minimum\_failure\_impossible};
+\item \texttt{rectangular\_serial\_four\_safeChar};
+\item \texttt{serial\_four\_safeChar};
+\item \texttt{actual\_serial\_four\_safeChar}.
+\end{itemize}
+The field hypothesis is supplied by a class with precisely the two scalar nonvanishing conditions, with explicit wrappers for these conditions and for characteristic at least five.
+The independent statement module in namespace
+\texttt{SerialFour.IndependentFinal} additionally proves
+\texttt{literal\_rectangular\_four} and
+\texttt{literal\_ambient\_four}.
+In particular, the latter theorem explicitly takes an arbitrary
+finite ambient dimension, an invertible transition matrix, and an
+arbitrary injection of the four prescribed positions. It returns a
+single permutation and a single injective donor order valid for
+all prefixes simultaneously, and tests the determinants of the
+two full ambient replacement matrices, not only endpoint minors.
+The checked proof is an independent implementation of the
+ordinary argument; it uses some shorter local determinant and
+span arguments in the final rank cases. The verification package
+provides exact module and theorem names, dependency versions,
+source hashes, and replay instructions.
+
+\section*{The characteristic-three boundary}
+The characteristic-three restriction is not merely a technicality of
+the formalization. For a concrete rank-four identity decomposition
+over \(\mathbb F_3\), take \(g=e_0e_0^{\mathsf T}\). On coordinates
+\(1,2,3\), write
+\[
+ I_3=(E_{22}-E_{11})+(E_{33}-E_{11}).
+\]
+For \(i=2,3\), the summand can be further decomposed as
+\[
+ E_{ii}-E_{11}
+ =(e_i+e_1)(e_i-e_1)^{\mathsf T}+E_{i1}-E_{1i}.
+\]
+Each of the six resulting rank-one atoms has trace zero, and both
+factors are supported outside coordinate zero. Together with \(g\)
+they yield an actual pair \(AB=I_4\) with \(t_g=1\), while every
+two-label principal Gram minor involving \(g\) is zero. Also,
+the complementary rank-three projection has field trace zero.
+These facts show that the partner-existence and tight-cut deductions
+in the proof cannot be used without modification in characteristic
+three. The example is not a counterexample to the serial-exchange
+statement: the coordinate-zero block splits off. We leave the
+characteristic-three case unresolved.
+
+\section*{Acknowledgments}
+This study is part of an AI-assisted mathematical research project
+organized by Shaohang Ni. OpenAI's ChatGPT Dot (nicknamed Seed)
+coordinated the research, verification and artifact preparation.
+GPT-6.2 Astra agents developed and independently reviewed the
+proofs and Lean implementation. GPT-6.3 Astra contributed earlier
+research coordination and review. The author organized the experiment
+and accepts responsibility for communicating the result and its
+stated limitations. The machine-checked result is not a substitute
+for independent human peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{regular}
+K.~B\'erczi, B.~M\'atrav\"olgyi and T.~Schwarcz,
+Reconfiguration of basis pairs in regular matroids,
+\emph{J. Combin. Theory Ser. B} \textbf{177} (2026), 105--142,
+\href{https://doi.org/10.1016/j.jctb.2025.10.009}{doi:10.1016/j.jctb.2025.10.009}.
+
+\bibitem{edmonds}
+J.~Edmonds, Matroid intersection,
+\emph{Ann. Discrete Math.} \textbf{4} (1979), 39--49.
+
+\bibitem{farhat1}
+S.~Farhat, \emph{Serial symmetric exchange of prescribed subsets},
+Hexagon 2612.05093v1 (21 December 2026); indexed as
+\href{https://aixiv.online/abs/2612.08043}{aiXiv 2612.08043}.
+Earlier version.
+
+\bibitem{farhat2}
+S.~Farhat, \emph{First and final partners in serial symmetric basis exchange},
+Hexagon 2612.05093v2 (December 2026).
+Version listing: \url{https://hexagonmath.org/list/2612?page=21}.
+
+\bibitem{gabow}
+H.~N.~Gabow, Decomposing symmetric exchanges in matroid bases,
+\emph{Math. Programming} \textbf{10} (1976), 271--276.
+
+\bibitem{kotlar-ziv}
+D.~Kotlar and R.~Ziv,
+On serial symmetric exchanges of matroid bases,
+\emph{J. Graph Theory} \textbf{73} (2013), 296--304,
+\href{https://doi.org/10.1002/jgt.21675}{doi:10.1002/jgt.21675};
+\href{https://arxiv.org/abs/1110.1826}{arXiv:1110.1826}.
+
+\bibitem{mcguinness}
+S.~McGuinness, Serial exchanges in matroids,
+\emph{Discrete Math.} \textbf{345} (2022), 112679,
+\href{https://doi.org/10.1016/j.disc.2021.112679}{doi:10.1016/j.disc.2021.112679}.
+
+\bibitem{mira}
+Mira-Cult, \emph{A prescribed set of four can fail}, online manuscript
+in the repository \texttt{Mira-Cult/math}, revision
+\texttt{e0f9cb2e03045303d44c3dd2002ed0d7418c5465}, accessed 29 December 2026.
+\href{https://github.com/Mira-Cult/math/blob/e0f9cb2/notes/combinatorics/serial-symmetric-exchange/manuscripts/prescribed-four.md}{Prescribed-four manuscript}.
+
+\bibitem{oki-schwarcz}
+T.~Oki and T.~Schwarcz,
+\emph{Generalizing the Multiple Exchange Property for Matroid Bases},
+\href{https://arxiv.org/abs/2511.16021}{arXiv:2511.16021} (v3).
+
+\bibitem{oxley}
+J.~Oxley, \emph{Matroid Theory}, second edition,
+Oxford University Press, 2011.
+
+\end{thebibliography}
+\end{document}

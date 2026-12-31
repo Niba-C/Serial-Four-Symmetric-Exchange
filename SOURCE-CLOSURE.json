@@ -1,0 +1,3440 @@
+[
+  {
+    "module": "ExactExchange.Augment",
+    "path": "ExactExchange/Augment.lean",
+    "sha256": "0d869badd737269e1fc92e24b5125aec1651f0f33f4993ff873276db07901873",
+    "lines": 180
+  },
+  {
+    "module": "ExactExchange.BasisTransition",
+    "path": "ExactExchange/BasisTransition.lean",
+    "sha256": "5d0418f952cc35f1e718c3fa1984101f02d30698c8b4d6f3058b61d6ac5c8e89",
+    "lines": 139
+  },
+  {
+    "module": "ExactExchange.CauchyBinet",
+    "path": "ExactExchange/CauchyBinet.lean",
+    "sha256": "c190cf75b687347c6e46b7d780d0ac250c4dcb7b2ff9e0d1b46c1d8f31a1f164",
+    "lines": 101
+  },
+  {
+    "module": "ExactExchange.CommonMinor",
+    "path": "ExactExchange/CommonMinor.lean",
+    "sha256": "53d3393cc11e051b327cb8db68fd3563dd53aa9b135f6e24a8805db0ce2b6e55",
+    "lines": 40
+  },
+  {
+    "module": "ExactExchange.ExchangeCore",
+    "path": "ExactExchange/ExchangeCore.lean",
+    "sha256": "03adb15a835b0c377ba5700732a962cb28923e63271c83e8f71b4521434bbd09",
+    "lines": 105
+  },
+  {
+    "module": "ExactExchange.KernelBlock",
+    "path": "ExactExchange/KernelBlock.lean",
+    "sha256": "4954637b60742d04d1c50d1b2065a2cd73031f501c6e2d860a3584523a869a6c",
+    "lines": 77
+  },
+  {
+    "module": "ExactExchange.LiftActual",
+    "path": "ExactExchange/LiftActual.lean",
+    "sha256": "b2d2e56fb2293b738249085f82ce45c65bf45cf743cd12a016b37bdd10c1d5b1",
+    "lines": 262
+  },
+  {
+    "module": "ExactExchange.LiftLabels",
+    "path": "ExactExchange/LiftLabels.lean",
+    "sha256": "e218fb9ebb3795d924abae0dada0b1b7f744280631705fce7dc79148646ac6e8",
+    "lines": 155
+  },
+  {
+    "module": "ExactExchange.LiftMatrices",
+    "path": "ExactExchange/LiftMatrices.lean",
+    "sha256": "3c28ad305e72a57b1617ccbf4470d9c6daa00561430581dd390b67cdba586902",
+    "lines": 157
+  },
+  {
+    "module": "ExactExchange.Normalized",
+    "path": "ExactExchange/Normalized.lean",
+    "sha256": "bf78f73be141305f76f8f33130a11e8e55f1b7d24ff8411a4dfc7b213ecf81bc",
+    "lines": 253
+  },
+  {
+    "module": "ExactExchange.NormalizedGap",
+    "path": "ExactExchange/NormalizedGap.lean",
+    "sha256": "88d16127c0fc8f8b5f12944f245e4ecad277d205f1f325e7f75cc8bf700e2524",
+    "lines": 83
+  },
+  {
+    "module": "ExactExchange.Reach",
+    "path": "ExactExchange/Reach.lean",
+    "sha256": "e063727e0615e589c155b5342408fbe76868be4787eb8a88e245f8549d54e4de",
+    "lines": 155
+  },
+  {
+    "module": "ExactExchange.SignatureRank",
+    "path": "ExactExchange/SignatureRank.lean",
+    "sha256": "160750f4d7b0fc3f4ab68b2ee21fe07fbe2a65ae95a6fd788f93c76cfd103a5c",
+    "lines": 128
+  },
+  {
+    "module": "ExactExchange.WitnessNormalize",
+    "path": "ExactExchange/WitnessNormalize.lean",
+    "sha256": "16b8a76e72368f4727df94f3ddb54c4b7a17c4d706202818033d41301af95c4d",
+    "lines": 160
+  },
+  {
+    "module": "SafeSerialFour.ActiveCollapse",
+    "path": "SafeSerialFour/ActiveCollapse.lean",
+    "sha256": "e438c1f01c6e7b0b527032acef38c466125a3c320f1363caa5c07639d0935514",
+    "lines": 137
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCanonical",
+    "path": "SafeSerialFour/ActiveFourCanonical.lean",
+    "sha256": "82cc17bdfeaaecb30afb21a2c4ab093de22ce441df0cf4d19909ad835e2e94c4",
+    "lines": 164
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCert",
+    "path": "SafeSerialFour/ActiveFourCert.lean",
+    "sha256": "651e5b2caeabde36d3da677bb5f660cb38c9c4e750b3b801d3126513b95cd3cb",
+    "lines": 90
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCertBase",
+    "path": "SafeSerialFour/ActiveFourCertBase.lean",
+    "sha256": "d43f18a3e36dd2f1a2573dd077dff8bf4e067375f4c6edd2ef07012030e492ae",
+    "lines": 1119
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck00",
+    "path": "SafeSerialFour/ActiveFourCheck00.lean",
+    "sha256": "edd4d79109c27c854ddffad4447d28c7933cd474cd4b9788a278d7322172ec34",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck01",
+    "path": "SafeSerialFour/ActiveFourCheck01.lean",
+    "sha256": "0e1be1ffeea5dc023ef683aeef69108661586bd4d485bdc180c8c1ff24058767",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck02",
+    "path": "SafeSerialFour/ActiveFourCheck02.lean",
+    "sha256": "a0ac121f3bad7139fdba784762c6cb0150e95b89138e26d0a911ab5b493d541c",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck03",
+    "path": "SafeSerialFour/ActiveFourCheck03.lean",
+    "sha256": "e001f9aeff3b39cb4fa981d2cb0264459732fd42d7e2d71d0762c47df916c6ff",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck10",
+    "path": "SafeSerialFour/ActiveFourCheck10.lean",
+    "sha256": "163eddeda35aa1395fe21dad4e11524bb148480f01decdcc16f03d97ab425b39",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck11",
+    "path": "SafeSerialFour/ActiveFourCheck11.lean",
+    "sha256": "1be69b05b7a029afea96c43801255e998b72cd9b2644be6a42ec289e1b455ec9",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck12",
+    "path": "SafeSerialFour/ActiveFourCheck12.lean",
+    "sha256": "5da8fefae1cdf6b4b16ba8eb513d1c7f539f511023d26d71b8a51af9c5033dfb",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck13",
+    "path": "SafeSerialFour/ActiveFourCheck13.lean",
+    "sha256": "511081ee2af6560b0dc80d54a5c21ece18313fb3d55d7b8dbd5928d37a30d406",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck20",
+    "path": "SafeSerialFour/ActiveFourCheck20.lean",
+    "sha256": "c51285049d72bb54ee5d49e5e66c2ca7cff3d461c5278648e57d40a88e9d30a5",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck21",
+    "path": "SafeSerialFour/ActiveFourCheck21.lean",
+    "sha256": "03a90598289dcb3e8a4de479b6b1ffb113744ca95824fede98c88fb1c328bf0d",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck22",
+    "path": "SafeSerialFour/ActiveFourCheck22.lean",
+    "sha256": "8956cc672b0c4fae861db60f08f1b56c9b4e3ec5a67d4090fb34b5f5ead200de",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourCheck23",
+    "path": "SafeSerialFour/ActiveFourCheck23.lean",
+    "sha256": "1f0e03fb4baaf034f7163a259aa9263e4b9a2c52c53c6ed3b5aeed3fba699da7",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourConditions",
+    "path": "SafeSerialFour/ActiveFourConditions.lean",
+    "sha256": "82c11e5875b8d8997d3b31e958d16f61b1f7b83a5b908b0cc527f28d43335e0c",
+    "lines": 208
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourMain",
+    "path": "SafeSerialFour/ActiveFourMain.lean",
+    "sha256": "a135715be20fc211be011815a13f2ff6f6cb3c5c75cab0d2eea79dbaf030c0f4",
+    "lines": 153
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourMasks",
+    "path": "SafeSerialFour/ActiveFourMasks.lean",
+    "sha256": "a44852969bf08fc3742cfdab1210f091e05e569e4ef8211d4c8a41b74ae3ae3e",
+    "lines": 222
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourMasksTwo",
+    "path": "SafeSerialFour/ActiveFourMasksTwo.lean",
+    "sha256": "b99d45de3840cd1bb75ee089e9bc3c7b4d7db00f2c2e0033242aeb7354f1b478",
+    "lines": 103
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourPrefix",
+    "path": "SafeSerialFour/ActiveFourPrefix.lean",
+    "sha256": "9abe3225ff5e40ab3af2e97ec6bbb54d4275cd11d5c39b3c5ff7cdd3a524243e",
+    "lines": 249
+  },
+  {
+    "module": "SafeSerialFour.ActiveFourShape",
+    "path": "SafeSerialFour/ActiveFourShape.lean",
+    "sha256": "1cbdbca48b2b94db68ce50db1ea32df2a004c20d534eac488abfac8bb3c16077",
+    "lines": 122
+  },
+  {
+    "module": "SafeSerialFour.ActiveLayers",
+    "path": "SafeSerialFour/ActiveLayers.lean",
+    "sha256": "c0d91ddc8188468a0fd25f591caa26d856318e652c9dc5fb257b7006157060cb",
+    "lines": 44
+  },
+  {
+    "module": "SafeSerialFour.ActiveLift",
+    "path": "SafeSerialFour/ActiveLift.lean",
+    "sha256": "fd3b65584e80191e92bcae93e4fd3351ff3b7f3ed0e3e1b104fef7ca5f418411",
+    "lines": 181
+  },
+  {
+    "module": "SafeSerialFour.ActiveLiftSplit",
+    "path": "SafeSerialFour/ActiveLiftSplit.lean",
+    "sha256": "57658e18069cde8adb3c2717943d7b287929402056cc38579a3a9879a1f690c7",
+    "lines": 206
+  },
+  {
+    "module": "SafeSerialFour.ActiveTripleDispatch",
+    "path": "SafeSerialFour/ActiveTripleDispatch.lean",
+    "sha256": "f38eb3095f932bd1ddae4b2c1243b04c3709568fbba613d133a55aea5331764e",
+    "lines": 87
+  },
+  {
+    "module": "SafeSerialFour.ActiveTripleFinal",
+    "path": "SafeSerialFour/ActiveTripleFinal.lean",
+    "sha256": "2a26c4e6fc81a936a50c3a292a1048f069b7c617d8e4de9a0eb9bc4dfa11a4bf",
+    "lines": 95
+  },
+  {
+    "module": "SafeSerialFour.ActiveTripleFrame",
+    "path": "SafeSerialFour/ActiveTripleFrame.lean",
+    "sha256": "916b4d7a04c5655267a7419c402a6d96a5004dabd78c57643fac1423a08fcf14",
+    "lines": 114
+  },
+  {
+    "module": "SafeSerialFour.ActualClassification",
+    "path": "SafeSerialFour/ActualClassification.lean",
+    "sha256": "8a3011feac2bbd6997e6cf38d8071f80602dd7617dd90206a3a7a94596384e4e",
+    "lines": 99
+  },
+  {
+    "module": "SafeSerialFour.ActualNearTight",
+    "path": "SafeSerialFour/ActualNearTight.lean",
+    "sha256": "167e3411824551e49b0893d5fdd92e5730e4abad127946645eec705a000477f7",
+    "lines": 179
+  },
+  {
+    "module": "SafeSerialFour.AdjacentTwo",
+    "path": "SafeSerialFour/AdjacentTwo.lean",
+    "sha256": "87e66bd8221423cbadc730224ad93a6210a2187431c0052ec3cf69b6b10f9734",
+    "lines": 115
+  },
+  {
+    "module": "SafeSerialFour.AllRetain",
+    "path": "SafeSerialFour/AllRetain.lean",
+    "sha256": "d5a126a94c81dbb7fdfd91c713bd45c08e31234d4e29ea32ffb54ae755de2d95",
+    "lines": 87
+  },
+  {
+    "module": "SafeSerialFour.AtomClassification",
+    "path": "SafeSerialFour/AtomClassification.lean",
+    "sha256": "f384da7c9e49b77c745e9d6517fa9a72bf7c05a6c4223306354b82ab39d42a70",
+    "lines": 166
+  },
+  {
+    "module": "SafeSerialFour.BasisPrefix",
+    "path": "SafeSerialFour/BasisPrefix.lean",
+    "sha256": "be245521dcd66147ceb1600905a12e2e971a87bcc13500f78a8906b78cdf0281",
+    "lines": 120
+  },
+  {
+    "module": "SafeSerialFour.BilateralUsable",
+    "path": "SafeSerialFour/BilateralUsable.lean",
+    "sha256": "86685aab73bdf64bdf08e8d69acedda1aeda77bbd1a317590f1fe73d2538c7ed",
+    "lines": 104
+  },
+  {
+    "module": "SafeSerialFour.Cert1001",
+    "path": "SafeSerialFour/Cert1001.lean",
+    "sha256": "64d388b8b2750b49a22a6613698cb91345f94433eb08fcca471ab231e0c67cce",
+    "lines": 136
+  },
+  {
+    "module": "SafeSerialFour.Cert1002",
+    "path": "SafeSerialFour/Cert1002.lean",
+    "sha256": "654c053bc983fd5422f430bfde0d2944499e621674ece14b038ccd777b68b62e",
+    "lines": 430
+  },
+  {
+    "module": "SafeSerialFour.Cert1200",
+    "path": "SafeSerialFour/Cert1200.lean",
+    "sha256": "7e3de004ccbb75c34cb0852b3437d9631f7d1d9c06fd02e6a95dde7646a2f907",
+    "lines": 304
+  },
+  {
+    "module": "SafeSerialFour.Cert1200Sample",
+    "path": "SafeSerialFour/Cert1200Sample.lean",
+    "sha256": "b3bd6f3a01c185c5ec671722d38d472d4e4ea9952ec6468b72b657046ad78024",
+    "lines": 49
+  },
+  {
+    "module": "SafeSerialFour.Cert1230",
+    "path": "SafeSerialFour/Cert1230.lean",
+    "sha256": "df69c3b6b0fc3285817c382dbb1d6252033d50082d3646aee2430c851f1a6e0b",
+    "lines": 262
+  },
+  {
+    "module": "SafeSerialFour.ContractRank",
+    "path": "SafeSerialFour/ContractRank.lean",
+    "sha256": "24de577caca7be94c822626bf0984146309a2a574f7fcb9c283c4536a7b8a036",
+    "lines": 110
+  },
+  {
+    "module": "SafeSerialFour.Core",
+    "path": "SafeSerialFour/Core.lean",
+    "sha256": "37b59927bed34ce023420c8e2d6812befaa22a7923887deea702905f02c1bbac",
+    "lines": 41
+  },
+  {
+    "module": "SafeSerialFour.CutSaturation",
+    "path": "SafeSerialFour/CutSaturation.lean",
+    "sha256": "f44496ee1dd574c54fd2fd35662018092576b928d52b4437836a11924afc787a",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Axes",
+    "path": "SafeSerialFour/DenseO2Axes.lean",
+    "sha256": "da3380459758833b5753a305023128ab26ee93d2b08f084b8277ab2c3296367e",
+    "lines": 192
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Both",
+    "path": "SafeSerialFour/DenseO2Both.lean",
+    "sha256": "1fa3cd91dacbb27998ce6a7e038f38ed1920a33129cf2ed979ea67ccd400727b",
+    "lines": 165
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Cycle",
+    "path": "SafeSerialFour/DenseO2Cycle.lean",
+    "sha256": "dcaeec16c9b8f8dcd24a94dd9245c1e1875ae1e0be620c5a9c4a74f191bde873",
+    "lines": 193
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Extension",
+    "path": "SafeSerialFour/DenseO2Extension.lean",
+    "sha256": "5fbed2cef1f5cdc9309071f7687ed0ffd4a4ad775d443767cd513b12339805a4",
+    "lines": 204
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Finish",
+    "path": "SafeSerialFour/DenseO2Finish.lean",
+    "sha256": "035bec3ffb74e7c43f5a33601c1814bd63da2e2cb49289ecc71465b527027845",
+    "lines": 86
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Left",
+    "path": "SafeSerialFour/DenseO2Left.lean",
+    "sha256": "7980679a9bde35933b7cb3d7c3e6b66a9147fcc5a8367badd45b58585ebe2ad3",
+    "lines": 107
+  },
+  {
+    "module": "SafeSerialFour.DenseO2MissingO",
+    "path": "SafeSerialFour/DenseO2MissingO.lean",
+    "sha256": "09ce66ccdf82160ec4f9c779814aff8a37a489424e41b9675ee882ee8f8a62af",
+    "lines": 165
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Neutral",
+    "path": "SafeSerialFour/DenseO2Neutral.lean",
+    "sha256": "93b844f4f7066deb27f41b2bcd58eb0cc2cdc0368c3321f41f4b98ec8a876eea",
+    "lines": 174
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Patterns",
+    "path": "SafeSerialFour/DenseO2Patterns.lean",
+    "sha256": "e4942f1ac392cc23674afc7d9c7b789d64a4ef7a3aefd60666c7fd365e7b696b",
+    "lines": 211
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Second",
+    "path": "SafeSerialFour/DenseO2Second.lean",
+    "sha256": "03beee1d2da108ffb7a5022fb82a55bb8011c004649ff6642da055220ae3d94d",
+    "lines": 273
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Shape",
+    "path": "SafeSerialFour/DenseO2Shape.lean",
+    "sha256": "9594dc454ab27c2451273d39b01681147d9c9a400b7a5c68f95bc0e0a3200e4b",
+    "lines": 275
+  },
+  {
+    "module": "SafeSerialFour.DenseO2Trace",
+    "path": "SafeSerialFour/DenseO2Trace.lean",
+    "sha256": "7f56c5bdb93779eeb5816560dd1ea85c093f88f292df1f5f5cc08c35fbd5ae3d",
+    "lines": 164
+  },
+  {
+    "module": "SafeSerialFour.DenseTriple",
+    "path": "SafeSerialFour/DenseTriple.lean",
+    "sha256": "8187870098341da140f2e504dc7c4c4e6eb09e34b28f001e01e6dddbb19bd367",
+    "lines": 224
+  },
+  {
+    "module": "SafeSerialFour.DetFour",
+    "path": "SafeSerialFour/DetFour.lean",
+    "sha256": "3d4ed2dc60c8d40f7ccdec7b479f5576db11d07f7ca50cfbc1ef86bb3b76a392",
+    "lines": 94
+  },
+  {
+    "module": "SafeSerialFour.DetTools",
+    "path": "SafeSerialFour/DetTools.lean",
+    "sha256": "ce65630c37ccbfe4e3c9ced9499a8e9a370bd286dd0c3ecd66410589a9b15305",
+    "lines": 132
+  },
+  {
+    "module": "SafeSerialFour.DistinctRetain",
+    "path": "SafeSerialFour/DistinctRetain.lean",
+    "sha256": "03f1b0bfd280866e63ed4328d5922ad7ea0c5eaaa13483e00962c5dd74030c37",
+    "lines": 162
+  },
+  {
+    "module": "SafeSerialFour.DistinctRetainFinish",
+    "path": "SafeSerialFour/DistinctRetainFinish.lean",
+    "sha256": "d4920fe65e79db0c95c40ed72580e3b3b84f58fe3f0c6fcbda45ff5ec849c7e0",
+    "lines": 155
+  },
+  {
+    "module": "SafeSerialFour.DoubleBlockCut",
+    "path": "SafeSerialFour/DoubleBlockCut.lean",
+    "sha256": "6365606a3f1acad24522de832b90b14801f2282301449dbc5cbe44ab82631c1f",
+    "lines": 135
+  },
+  {
+    "module": "SafeSerialFour.DoubleBlockNoThree",
+    "path": "SafeSerialFour/DoubleBlockNoThree.lean",
+    "sha256": "4019b2074d5c6e20975db0170b16fb3f8a807e5b0c81d5c0b7aa222389df7882",
+    "lines": 166
+  },
+  {
+    "module": "SafeSerialFour.DoubleBlockTargets",
+    "path": "SafeSerialFour/DoubleBlockTargets.lean",
+    "sha256": "c552959ea1720670cd9471b2fc36e478731889284f89205d6f091eebb5434131",
+    "lines": 60
+  },
+  {
+    "module": "SafeSerialFour.DoubleBlocksBasic",
+    "path": "SafeSerialFour/DoubleBlocksBasic.lean",
+    "sha256": "6aa99b38582cc0bbf4b480b37904802f905db2fd5b97ce6741a25f807680dece",
+    "lines": 105
+  },
+  {
+    "module": "SafeSerialFour.DoubleCycleFinish",
+    "path": "SafeSerialFour/DoubleCycleFinish.lean",
+    "sha256": "3cc92394e730bc2ae4f3d1232e8168c5825811b41e8999f5459117e7bc15263c",
+    "lines": 156
+  },
+  {
+    "module": "SafeSerialFour.DoubleCyclePartner",
+    "path": "SafeSerialFour/DoubleCyclePartner.lean",
+    "sha256": "16b2e53239e295fd934950a03be306d1d34890c35856671b7d932d835eb15782",
+    "lines": 129
+  },
+  {
+    "module": "SafeSerialFour.DoubleCycleResidual",
+    "path": "SafeSerialFour/DoubleCycleResidual.lean",
+    "sha256": "4cf5ffb8f79fb65024b2ca3d775ee59ed77cf290296eae33c9b49d793713af9e",
+    "lines": 155
+  },
+  {
+    "module": "SafeSerialFour.DoubleDoubleMain",
+    "path": "SafeSerialFour/DoubleDoubleMain.lean",
+    "sha256": "4a2fae2847cd39aee24d88d05b4108da2b28718d725e85248210507baf7141bc",
+    "lines": 158
+  },
+  {
+    "module": "SafeSerialFour.DoublePlaneFinish",
+    "path": "SafeSerialFour/DoublePlaneFinish.lean",
+    "sha256": "da218932896778af9a249d8b62ffd425066bea86ee6796ea208919dd59e61245",
+    "lines": 114
+  },
+  {
+    "module": "SafeSerialFour.DoublePlaneGeometry",
+    "path": "SafeSerialFour/DoublePlaneGeometry.lean",
+    "sha256": "729af96041cf04d5a22ff805c676c49ef81dacb913ce8476fc1c65f8ae957e5a",
+    "lines": 142
+  },
+  {
+    "module": "SafeSerialFour.DoublePlaneGrid",
+    "path": "SafeSerialFour/DoublePlaneGrid.lean",
+    "sha256": "ac31ae0acee4cea471812876f15ccc7872648b84da1ca099386a1933a8965c26",
+    "lines": 166
+  },
+  {
+    "module": "SafeSerialFour.DoublePlanePartition",
+    "path": "SafeSerialFour/DoublePlanePartition.lean",
+    "sha256": "8f6f7674291a72e70ca0748818b798002cdf4d48f5fe56a12b7e203e6449afef",
+    "lines": 120
+  },
+  {
+    "module": "SafeSerialFour.DoublePlanePartner",
+    "path": "SafeSerialFour/DoublePlanePartner.lean",
+    "sha256": "18912393bacadf30802d729d7a976d5cf91e3c91222a12ecafc02befd654af20",
+    "lines": 137
+  },
+  {
+    "module": "SafeSerialFour.DoublePlaneViable",
+    "path": "SafeSerialFour/DoublePlaneViable.lean",
+    "sha256": "394bbeb43d2019693fa18ba90b022be43bff3763a7118e512e2d5a415ec3fa36",
+    "lines": 104
+  },
+  {
+    "module": "SafeSerialFour.DoubleRetain",
+    "path": "SafeSerialFour/DoubleRetain.lean",
+    "sha256": "1cc5206e8bc1febcc2b7072b8e2fb3ceb6bf53c77c1e3d5b704e26161b5d12dd",
+    "lines": 155
+  },
+  {
+    "module": "SafeSerialFour.DoubleRetainFinish",
+    "path": "SafeSerialFour/DoubleRetainFinish.lean",
+    "sha256": "9a84e7d743832438ccb75f78317f52700ab8e98ee0e91f5c59e880ea2ea21782",
+    "lines": 84
+  },
+  {
+    "module": "SafeSerialFour.DoubleSameBase",
+    "path": "SafeSerialFour/DoubleSameBase.lean",
+    "sha256": "3999065b5a45c90502d1da318a5a8b3faea73049a6d5a24190795acd448e0cc1",
+    "lines": 231
+  },
+  {
+    "module": "SafeSerialFour.DoubleSameCenters",
+    "path": "SafeSerialFour/DoubleSameCenters.lean",
+    "sha256": "9267f4a03160f970e6200ea44be0f2092659c4a2af27ba675849d0a26194f5d0",
+    "lines": 263
+  },
+  {
+    "module": "SafeSerialFour.DoubleSameDifferential",
+    "path": "SafeSerialFour/DoubleSameDifferential.lean",
+    "sha256": "9c5118f7b15064facc07017c58f179d01ab7e831cfd6c870b5bc54326d17a589",
+    "lines": 247
+  },
+  {
+    "module": "SafeSerialFour.DoubleSameMain",
+    "path": "SafeSerialFour/DoubleSameMain.lean",
+    "sha256": "e38e878fe8ff21487e2a20be61a6b9a393cd28fc43e9c62aed5b0b0c110cc5fb",
+    "lines": 154
+  },
+  {
+    "module": "SafeSerialFour.DoubleSingleAux",
+    "path": "SafeSerialFour/DoubleSingleAux.lean",
+    "sha256": "21d78515ed607431d1ccb0f3d8043510dad7c89dda1e21a3ec4b59f35ff6e208",
+    "lines": 145
+  },
+  {
+    "module": "SafeSerialFour.DoubleSingleMain",
+    "path": "SafeSerialFour/DoubleSingleMain.lean",
+    "sha256": "787dec001f522a47bea6f6571793d4891ff50fe34f2b2e8d963b45a71944f34b",
+    "lines": 61
+  },
+  {
+    "module": "SafeSerialFour.FinalCertBase",
+    "path": "SafeSerialFour/FinalCertBase.lean",
+    "sha256": "e9006364c72c07c26cfa438d7539a0c80931f8d782b2741a0be806a3c19263f7",
+    "lines": 76
+  },
+  {
+    "module": "SafeSerialFour.FinalDispatch",
+    "path": "SafeSerialFour/FinalDispatch.lean",
+    "sha256": "41f2dba10aa84bfd51620500e3cfc6ec9a963bdfa0e1d4bf3b58bf4adec9b795",
+    "lines": 174
+  },
+  {
+    "module": "SafeSerialFour.FinalMain",
+    "path": "SafeSerialFour/FinalMain.lean",
+    "sha256": "b8e3b1a7384312ef0f9cf619558cba872a5d8827709371078163ae297928f81b",
+    "lines": 109
+  },
+  {
+    "module": "SafeSerialFour.FinalNormalize",
+    "path": "SafeSerialFour/FinalNormalize.lean",
+    "sha256": "75f4a2e7894b1f8baf8027e6614637966e58f0bebe585728c8876bd61cbde23a",
+    "lines": 138
+  },
+  {
+    "module": "SafeSerialFour.FinalPairCuts",
+    "path": "SafeSerialFour/FinalPairCuts.lean",
+    "sha256": "520e1bc7e2845c4c9704ae2401e58d05fca9b27b60f409999cba465f1c7955ef",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.FinalPartner",
+    "path": "SafeSerialFour/FinalPartner.lean",
+    "sha256": "cacb9b285a1576b51a9617dfdf2e06f3ae9a39248348e5393faf43c88ad722f4",
+    "lines": 123
+  },
+  {
+    "module": "SafeSerialFour.FinalPartnerCancel",
+    "path": "SafeSerialFour/FinalPartnerCancel.lean",
+    "sha256": "1bea49037e4a547af92e94962d114d38703db6569fa6ab8b902f739913b6fdb1",
+    "lines": 71
+  },
+  {
+    "module": "SafeSerialFour.FinalPlaneBasis",
+    "path": "SafeSerialFour/FinalPlaneBasis.lean",
+    "sha256": "5aebfda866c5d565b03a5f97d589a1d6392fc6cc72056a42ec4c36a45c8bf9a1",
+    "lines": 206
+  },
+  {
+    "module": "SafeSerialFour.FinalPlanes",
+    "path": "SafeSerialFour/FinalPlanes.lean",
+    "sha256": "1abc9879490c7d84221e375b235267ab4c8594342b5f37eca1cf07fbc62b3c3b",
+    "lines": 140
+  },
+  {
+    "module": "SafeSerialFour.FinalRadical",
+    "path": "SafeSerialFour/FinalRadical.lean",
+    "sha256": "6b7f7f1574d15318b7a400f4c531e3f8688543ccbdd46200d6cdbc7fc4ea2063",
+    "lines": 122
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroCenters",
+    "path": "SafeSerialFour/FinalZeroCenters.lean",
+    "sha256": "b45b8c83ce26672d145a488afcc26918dc2941e55a9c8f1eeae51df1b72287ad",
+    "lines": 156
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroFinish",
+    "path": "SafeSerialFour/FinalZeroFinish.lean",
+    "sha256": "3614fa229062b8d36b61bba7c94634c2628913874b2bbe178086077dce945df1",
+    "lines": 103
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroGeometry",
+    "path": "SafeSerialFour/FinalZeroGeometry.lean",
+    "sha256": "78a7904a6ca85745798690ada6200fe7521ec92abd39df41158c99632a03c383",
+    "lines": 168
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroInactive",
+    "path": "SafeSerialFour/FinalZeroInactive.lean",
+    "sha256": "1708c0cca51686fd839da2a0884401acfb85883f833d16e97bd3ccc7684e693a",
+    "lines": 143
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroNormalize",
+    "path": "SafeSerialFour/FinalZeroNormalize.lean",
+    "sha256": "e484997bdeb833b5538764e1eee401bc7364c8ece7b5bf9e426c81d4f31999a4",
+    "lines": 122
+  },
+  {
+    "module": "SafeSerialFour.FinalZeroPartner",
+    "path": "SafeSerialFour/FinalZeroPartner.lean",
+    "sha256": "6812d0fc68b36ea6c2c51285d4475c286ee53ee1f5416f79339799a91e7186e1",
+    "lines": 178
+  },
+  {
+    "module": "SafeSerialFour.FlagFour",
+    "path": "SafeSerialFour/FlagFour.lean",
+    "sha256": "4a5131a98347982901e30380f5ffb550f32edee7a1c44734dfec305958d46d23",
+    "lines": 222
+  },
+  {
+    "module": "SafeSerialFour.GramConnected",
+    "path": "SafeSerialFour/GramConnected.lean",
+    "sha256": "48f4851de828a382ef49e4d58dbcfa69776712fdf31eea5320c4cd0880252b91",
+    "lines": 100
+  },
+  {
+    "module": "SafeSerialFour.LiftNearTight",
+    "path": "SafeSerialFour/LiftNearTight.lean",
+    "sha256": "9399a9d43f3e3afaa30d04c27735aa27f8b26016a4e8a8d21f2a111fe2975d6e",
+    "lines": 158
+  },
+  {
+    "module": "SafeSerialFour.LocalEndpoint",
+    "path": "SafeSerialFour/LocalEndpoint.lean",
+    "sha256": "6ddadb32acaefaa65fcdf4517a10f1c86806a10a90b937a5caaf9fa12d67a905",
+    "lines": 126
+  },
+  {
+    "module": "SafeSerialFour.LocalMatching",
+    "path": "SafeSerialFour/LocalMatching.lean",
+    "sha256": "16531d47ae5d6de1df8e2f00965493f158d22c4bc6997e94c1126f82f802b274",
+    "lines": 134
+  },
+  {
+    "module": "SafeSerialFour.LocalMono",
+    "path": "SafeSerialFour/LocalMono.lean",
+    "sha256": "f71ba69e61ea1a50a22e5a2dcc23f6d8841500f33a5e53bf70c481e6d5c90862",
+    "lines": 111
+  },
+  {
+    "module": "SafeSerialFour.LocalReciprocal",
+    "path": "SafeSerialFour/LocalReciprocal.lean",
+    "sha256": "cd0ede3d36d6b91fc88d52989546d9bb7cb79c056c59967fa3bc55475845b2f2",
+    "lines": 50
+  },
+  {
+    "module": "SafeSerialFour.LocalSameCenter",
+    "path": "SafeSerialFour/LocalSameCenter.lean",
+    "sha256": "a81a50fed566a6ffa0fb7f3f6c5f923fa3d85544e538027b83618f8d285bcc79",
+    "lines": 177
+  },
+  {
+    "module": "SafeSerialFour.LowBBase",
+    "path": "SafeSerialFour/LowBBase.lean",
+    "sha256": "a9ca8f139ebfe33348ff6b330d5d6cd8fd4c6437c1a914c305fa3dfb46247e76",
+    "lines": 154
+  },
+  {
+    "module": "SafeSerialFour.LowBFinish",
+    "path": "SafeSerialFour/LowBFinish.lean",
+    "sha256": "b3b60f14d550d25e9559326bc94ae4d9e730d3fbde4540ca88abf48fd6e052dc",
+    "lines": 98
+  },
+  {
+    "module": "SafeSerialFour.MinimalAtoms",
+    "path": "SafeSerialFour/MinimalAtoms.lean",
+    "sha256": "48c599cca6c686364d12c839a50b20613a438ec524ec51a929ae98c19421869c",
+    "lines": 197
+  },
+  {
+    "module": "SafeSerialFour.MinimumReduction",
+    "path": "SafeSerialFour/MinimumReduction.lean",
+    "sha256": "3c0f94b1892dc0aea0e199cf37130cdec5eb03afe89a10b692986ea6e429c975",
+    "lines": 72
+  },
+  {
+    "module": "SafeSerialFour.MonoEndpoint",
+    "path": "SafeSerialFour/MonoEndpoint.lean",
+    "sha256": "356b90b692f86058a62d4f7c67ad6f23bf1edd06c7e28b7f414581e6c8433589",
+    "lines": 183
+  },
+  {
+    "module": "SafeSerialFour.MonoEndpointFinish",
+    "path": "SafeSerialFour/MonoEndpointFinish.lean",
+    "sha256": "00f260fe7ee11f6cc08c6f381a3783aeb83f2b859f66097f25262d323c081ce6",
+    "lines": 177
+  },
+  {
+    "module": "SafeSerialFour.N2FinalActive",
+    "path": "SafeSerialFour/N2FinalActive.lean",
+    "sha256": "c287cb568560c52352b67d8e1c2951766362cc30b5b7c619736276c43ac2271a",
+    "lines": 154
+  },
+  {
+    "module": "SafeSerialFour.N2FinalChain",
+    "path": "SafeSerialFour/N2FinalChain.lean",
+    "sha256": "63b3e97b44ff6110688caa8f61537f44f09d8a1b05ebb7f4079080335f76048e",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.N2FinalCoords",
+    "path": "SafeSerialFour/N2FinalCoords.lean",
+    "sha256": "559dd65ed3d0de6e91e64c065b8afc78869997dcd3ab96fd2f096bf46bf8c754",
+    "lines": 110
+  },
+  {
+    "module": "SafeSerialFour.N2FinalMain",
+    "path": "SafeSerialFour/N2FinalMain.lean",
+    "sha256": "8110c594ad2a371011b9749d19016e11b0e9660ea41fb8d099aebcb2a5541346",
+    "lines": 97
+  },
+  {
+    "module": "SafeSerialFour.NoPure",
+    "path": "SafeSerialFour/NoPure.lean",
+    "sha256": "443ae250b3df936ce87816c8cfb0b5a03733e58939e53b4c08c69648ecfdf657",
+    "lines": 78
+  },
+  {
+    "module": "SafeSerialFour.NonusableTwo",
+    "path": "SafeSerialFour/NonusableTwo.lean",
+    "sha256": "3e2672db41c9bbfdc0106cc1f43cd38e4be18a3cc68637cc15fa80956e6fdab3",
+    "lines": 70
+  },
+  {
+    "module": "SafeSerialFour.NormalizedDoubleBlock",
+    "path": "SafeSerialFour/NormalizedDoubleBlock.lean",
+    "sha256": "0f7c7a755b2be39324df85ccb7082eb6d6512699623d867a2040abef7a3f4fd1",
+    "lines": 95
+  },
+  {
+    "module": "SafeSerialFour.NormalizedFullCut",
+    "path": "SafeSerialFour/NormalizedFullCut.lean",
+    "sha256": "33e6564453d40680473d4f123c2ac951a6c6784ef997d0c53d757575c6e948b9",
+    "lines": 111
+  },
+  {
+    "module": "SafeSerialFour.NormalizedLowB",
+    "path": "SafeSerialFour/NormalizedLowB.lean",
+    "sha256": "b4819f3ace6fd6668e856249214254ec757c11aea57558c31e18b38de45d9f79",
+    "lines": 72
+  },
+  {
+    "module": "SafeSerialFour.NormalizedRankCut",
+    "path": "SafeSerialFour/NormalizedRankCut.lean",
+    "sha256": "c92b23c5afc06e9d4a4130d4024cde57b1ccdb8d30ca686b0a7c996189c568ea",
+    "lines": 150
+  },
+  {
+    "module": "SafeSerialFour.NormalizedSeparation",
+    "path": "SafeSerialFour/NormalizedSeparation.lean",
+    "sha256": "3c62ffd9d48169f88722c1ca14df35df4c34397a991dc3b02efde6cf13cbb6f5",
+    "lines": 140
+  },
+  {
+    "module": "SafeSerialFour.OMissingChart",
+    "path": "SafeSerialFour/OMissingChart.lean",
+    "sha256": "515442dfd3448ef33a1eefefce9f316a51b620caed2da62f8921d9f9b0d25ed8",
+    "lines": 184
+  },
+  {
+    "module": "SafeSerialFour.OMissingFinish",
+    "path": "SafeSerialFour/OMissingFinish.lean",
+    "sha256": "3055a15816ad954dbaf8426f2fea5d093de51da35d3e942208646674247c2bdd",
+    "lines": 256
+  },
+  {
+    "module": "SafeSerialFour.OMissingSpan",
+    "path": "SafeSerialFour/OMissingSpan.lean",
+    "sha256": "334788e7e52f6f8518c4e3ebf81a7702e1a4832b5b487ab5c205ca96dde5d766",
+    "lines": 86
+  },
+  {
+    "module": "SafeSerialFour.OMissingViable",
+    "path": "SafeSerialFour/OMissingViable.lean",
+    "sha256": "f67e0d9865bf51914d78997bfe2e2741801fb2cbccdc110f9b51e741a187524b",
+    "lines": 108
+  },
+  {
+    "module": "SafeSerialFour.OSourceComplete",
+    "path": "SafeSerialFour/OSourceComplete.lean",
+    "sha256": "06270855ca25497adf6dd7806c127962af31f5104244b621a9e414770273672c",
+    "lines": 93
+  },
+  {
+    "module": "SafeSerialFour.OSourceSink",
+    "path": "SafeSerialFour/OSourceSink.lean",
+    "sha256": "76b268099a3d6636264f78ecea40fe18c993e98ad3cc2e233ef81f582141a679",
+    "lines": 105
+  },
+  {
+    "module": "SafeSerialFour.OUnionActual",
+    "path": "SafeSerialFour/OUnionActual.lean",
+    "sha256": "0fcce3949a4e48f801d2eef26e925f1395678a3e808f9bebf6a78421dfd8f6d3",
+    "lines": 78
+  },
+  {
+    "module": "SafeSerialFour.OUnionLinear",
+    "path": "SafeSerialFour/OUnionLinear.lean",
+    "sha256": "58006e39176430dc693454769e6aeec76c9095c2798af6c8c46709aba6eea965",
+    "lines": 209
+  },
+  {
+    "module": "SafeSerialFour.OmittedGram",
+    "path": "SafeSerialFour/OmittedGram.lean",
+    "sha256": "a9a4e518ff050d6c1598b30c805757219beb2de4ff87f6603fc2779e390b8370",
+    "lines": 85
+  },
+  {
+    "module": "SafeSerialFour.OmittedOneFinish",
+    "path": "SafeSerialFour/OmittedOneFinish.lean",
+    "sha256": "25341c3925304e2689e8069a33321f30f1d050ce669c31f520a287682877541c",
+    "lines": 151
+  },
+  {
+    "module": "SafeSerialFour.OmittedPivotShape",
+    "path": "SafeSerialFour/OmittedPivotShape.lean",
+    "sha256": "ad971543b4d06e1f8fe844a3c27cc16d84c1c5be398afbd93dab431858f41fb1",
+    "lines": 116
+  },
+  {
+    "module": "SafeSerialFour.OmittedSpan",
+    "path": "SafeSerialFour/OmittedSpan.lean",
+    "sha256": "7513bfd95cdfa0ce9ce43dcd1f53c91618ddd6b47ce2d65d2a3d48f1771b5182",
+    "lines": 164
+  },
+  {
+    "module": "SafeSerialFour.OmittedTwoActive",
+    "path": "SafeSerialFour/OmittedTwoActive.lean",
+    "sha256": "a7afbb8ddc8958764d015a88f428b3f26266962d9968532599459a135fe347ab",
+    "lines": 101
+  },
+  {
+    "module": "SafeSerialFour.OppositePartner",
+    "path": "SafeSerialFour/OppositePartner.lean",
+    "sha256": "57b43fd28c947f70f41a1489e016317f2eadaa088481e0cb8ae6faccbf5c808f",
+    "lines": 142
+  },
+  {
+    "module": "SafeSerialFour.OrderedLocal",
+    "path": "SafeSerialFour/OrderedLocal.lean",
+    "sha256": "9398ed8c32570ddbdf6a04962a875874941e7756a5005f8034211400b4f99846",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.OverlapCut",
+    "path": "SafeSerialFour/OverlapCut.lean",
+    "sha256": "e3831467d5b957bf36fb4e5a10689e1ac5d3d37efbf52bf52e2d1dcfbc89078c",
+    "lines": 107
+  },
+  {
+    "module": "SafeSerialFour.OverlapRange",
+    "path": "SafeSerialFour/OverlapRange.lean",
+    "sha256": "4c3dd018a62c8cb3a0ae7466e250a83c41dc01d7a513d4bd49a9e6f14aa5d386",
+    "lines": 120
+  },
+  {
+    "module": "SafeSerialFour.PairArithmetic",
+    "path": "SafeSerialFour/PairArithmetic.lean",
+    "sha256": "406765d93a198fd9db6570251172127463bdb07727a88951689afbee20b7e4f1",
+    "lines": 250
+  },
+  {
+    "module": "SafeSerialFour.PairChartSymmetry",
+    "path": "SafeSerialFour/PairChartSymmetry.lean",
+    "sha256": "7e4e80751ae7909dc5a06071d01cd19b00d713f94d8a32bffd5741260225d646",
+    "lines": 229
+  },
+  {
+    "module": "SafeSerialFour.PairEndpoint",
+    "path": "SafeSerialFour/PairEndpoint.lean",
+    "sha256": "2ea70106669de2b1b876c18d03cdeae7483f979f766ba4efabed8e97d8359d55",
+    "lines": 194
+  },
+  {
+    "module": "SafeSerialFour.PairEndpointDet",
+    "path": "SafeSerialFour/PairEndpointDet.lean",
+    "sha256": "fe22d6d6f88a5425c94bb5f4552afd88c0d53f20dcc6342d0f7ee61407a339a4",
+    "lines": 190
+  },
+  {
+    "module": "SafeSerialFour.PairKernel",
+    "path": "SafeSerialFour/PairKernel.lean",
+    "sha256": "ce3d229c47ca2a3497b94ca01f0ca197766440026e87b3dd4d14bd61baadbce0",
+    "lines": 317
+  },
+  {
+    "module": "SafeSerialFour.PairMulti",
+    "path": "SafeSerialFour/PairMulti.lean",
+    "sha256": "d2e6157b4c7e77ff0c4cd7fef18bba0b914210c806eca63f9cda3c42b613a07b",
+    "lines": 178
+  },
+  {
+    "module": "SafeSerialFour.PairObstruction",
+    "path": "SafeSerialFour/PairObstruction.lean",
+    "sha256": "90bc0f8f29ac1e493930275b9e39f4e2a8af7edf3421e2b747778dea4a989b10",
+    "lines": 152
+  },
+  {
+    "module": "SafeSerialFour.PairPlane",
+    "path": "SafeSerialFour/PairPlane.lean",
+    "sha256": "a0bf4e796af4215d102c1222b3b272fc1873ac1e5ccea1c23fa965fad7942ae2",
+    "lines": 159
+  },
+  {
+    "module": "SafeSerialFour.PairQuotient",
+    "path": "SafeSerialFour/PairQuotient.lean",
+    "sha256": "64bff1c91b7ad91d73e04b5306908fbf5b09eba76378514bf8b28854208689c4",
+    "lines": 178
+  },
+  {
+    "module": "SafeSerialFour.PairStrong",
+    "path": "SafeSerialFour/PairStrong.lean",
+    "sha256": "50a8dbfdda8b8514b1b3a13825d91c94fa73000a7817bc04c175833524c0a7e6",
+    "lines": 200
+  },
+  {
+    "module": "SafeSerialFour.PairViable",
+    "path": "SafeSerialFour/PairViable.lean",
+    "sha256": "771bb71ff2cc66a2cbf98706e658b9a1e491f90b6839781c162748ddf315acc7",
+    "lines": 81
+  },
+  {
+    "module": "SafeSerialFour.PermSupport",
+    "path": "SafeSerialFour/PermSupport.lean",
+    "sha256": "3f544608524db0861751fc388892cf6654f33ac625ed6317abc13c7d687a890e",
+    "lines": 110
+  },
+  {
+    "module": "SafeSerialFour.PermSupportDet",
+    "path": "SafeSerialFour/PermSupportDet.lean",
+    "sha256": "3420850f1976d19796e46983f17717a5407488f0eda2e6809a988ca2087f33f7",
+    "lines": 104
+  },
+  {
+    "module": "SafeSerialFour.Pivot",
+    "path": "SafeSerialFour/Pivot.lean",
+    "sha256": "3e5ca2d8d4a9237918dcd814d33db42367c829156a8c92c06f745eb1dc3a9e03",
+    "lines": 143
+  },
+  {
+    "module": "SafeSerialFour.PrincipalCycle",
+    "path": "SafeSerialFour/PrincipalCycle.lean",
+    "sha256": "b3e3dc201922bf49e7d9d1f83502f4507241fd1d99bfead2164a68c00276de0e",
+    "lines": 155
+  },
+  {
+    "module": "SafeSerialFour.ProjectionActual",
+    "path": "SafeSerialFour/ProjectionActual.lean",
+    "sha256": "1bba49269b1fe46c17393c478f802ab15e8e29df8385eeb0e97d7cfb94e28f01",
+    "lines": 196
+  },
+  {
+    "module": "SafeSerialFour.ProjectionBorder",
+    "path": "SafeSerialFour/ProjectionBorder.lean",
+    "sha256": "34605f7996a22dbbb0e6f20eedf901bcfa23e296e8d144d672a821aae173c261",
+    "lines": 94
+  },
+  {
+    "module": "SafeSerialFour.ProjectionPair",
+    "path": "SafeSerialFour/ProjectionPair.lean",
+    "sha256": "030d9f0ac13f304e724022606661d3bf1ac7cc01a86c31260374a04e754f4e3d",
+    "lines": 71
+  },
+  {
+    "module": "SafeSerialFour.RankThree",
+    "path": "SafeSerialFour/RankThree.lean",
+    "sha256": "2b87c06a2d87bdcfec9a019ad53976644da662827803d1ec693765e18ddb2257",
+    "lines": 185
+  },
+  {
+    "module": "SafeSerialFour.RankThreeFlag",
+    "path": "SafeSerialFour/RankThreeFlag.lean",
+    "sha256": "e6b3648a4d57f5250ca58985113a55d7e8afe07f068500f1dd5ff2753ab95166",
+    "lines": 159
+  },
+  {
+    "module": "SafeSerialFour.RankTwo",
+    "path": "SafeSerialFour/RankTwo.lean",
+    "sha256": "cc8b70730c96878e04daa83e9d8c13c6fbdbc511a08496dbca28a9927158b678",
+    "lines": 189
+  },
+  {
+    "module": "SafeSerialFour.RawNearTight",
+    "path": "SafeSerialFour/RawNearTight.lean",
+    "sha256": "f2f3f528495c69aa1dd3dd29b6fa2bb513f1d3fcf05fdc614e050d95932e489f",
+    "lines": 188
+  },
+  {
+    "module": "SafeSerialFour.RawRankCut",
+    "path": "SafeSerialFour/RawRankCut.lean",
+    "sha256": "ef6874caa156f974ac4ca76bdba4fc2fab38c5be1448e70d8ad165ffdf0cca7a",
+    "lines": 153
+  },
+  {
+    "module": "SafeSerialFour.RowChart",
+    "path": "SafeSerialFour/RowChart.lean",
+    "sha256": "e3b9c0ae507a9c34bbe788e22a1d935a4cffa10300e7407bf6ba475454eadcff",
+    "lines": 140
+  },
+  {
+    "module": "SafeSerialFour.SafeCharFour",
+    "path": "SafeSerialFour/SafeCharFour.lean",
+    "sha256": "cf1885ced6baa33c03df35d55321c1fc8246b2ed43a83b1e077e1651188cfa22",
+    "lines": 79
+  },
+  {
+    "module": "SafeSerialFour.SafeCharP",
+    "path": "SafeSerialFour/SafeCharP.lean",
+    "sha256": "fa7913ca64adbb0324b347a2f1e6bb0053e0182dfb145e30f94e6f112e2c18e0",
+    "lines": 22
+  },
+  {
+    "module": "SafeSerialFour.SameCenterMain",
+    "path": "SafeSerialFour/SameCenterMain.lean",
+    "sha256": "bfa1be061a4b7af7ffdf51650139afab7cd19a6809896fb19888c18f81f04ffc",
+    "lines": 150
+  },
+  {
+    "module": "SafeSerialFour.SameContribBase",
+    "path": "SafeSerialFour/SameContribBase.lean",
+    "sha256": "09a3723b6c24123c1f0a4ab180af3c96e782d3d4525b914875d3ed597188b167",
+    "lines": 318
+  },
+  {
+    "module": "SafeSerialFour.SameContribMix",
+    "path": "SafeSerialFour/SameContribMix.lean",
+    "sha256": "af64d2caa0027cd77bbccbecac32954538cb5604a96ebe1f6396da6adee0609c",
+    "lines": 227
+  },
+  {
+    "module": "SafeSerialFour.SameContribO",
+    "path": "SafeSerialFour/SameContribO.lean",
+    "sha256": "5d8c3de8aa45602cb423bb5e3878a81a1323c7bc1c9d0e3c13dec74068a9cfb0",
+    "lines": 217
+  },
+  {
+    "module": "SafeSerialFour.SameDual",
+    "path": "SafeSerialFour/SameDual.lean",
+    "sha256": "0b6d63342a454487c5e7bda15305f6396111799605e5c813a235220f36a53e00",
+    "lines": 198
+  },
+  {
+    "module": "SafeSerialFour.SameFrame",
+    "path": "SafeSerialFour/SameFrame.lean",
+    "sha256": "b387dc7fd65b2bacac8c10fae664922a0663e2af95c72d141a1549638675b431",
+    "lines": 196
+  },
+  {
+    "module": "SafeSerialFour.SamePureReduce",
+    "path": "SafeSerialFour/SamePureReduce.lean",
+    "sha256": "13779a2ad6d9d5abd78863e913a033e0e3b40f814b468758f2bab9c4a522120d",
+    "lines": 211
+  },
+  {
+    "module": "SafeSerialFour.SameScale",
+    "path": "SafeSerialFour/SameScale.lean",
+    "sha256": "ca985f8b8309a73c976dae5a528d08e0c9d6d53c9ec927087c17e4967cb83f66",
+    "lines": 211
+  },
+  {
+    "module": "SafeSerialFour.SameTests",
+    "path": "SafeSerialFour/SameTests.lean",
+    "sha256": "848daae272ce87dab3859b79a0edfbf5cf8713dd2f60796e8c5f9dd78c6eff0e",
+    "lines": 101
+  },
+  {
+    "module": "SafeSerialFour.SchurLift",
+    "path": "SafeSerialFour/SchurLift.lean",
+    "sha256": "e44f0b775a1b728717085fb1b5aac72ae55f76cb89ef23ac3d0e7534885250dc",
+    "lines": 171
+  },
+  {
+    "module": "SafeSerialFour.Singleton1000",
+    "path": "SafeSerialFour/Singleton1000.lean",
+    "sha256": "8f7f75c5e134012beaa07966aefaee63bcb3ebd51b48bb9fbcc8a4426b953218",
+    "lines": 127
+  },
+  {
+    "module": "SafeSerialFour.SingletonA",
+    "path": "SafeSerialFour/SingletonA.lean",
+    "sha256": "8982a96b60d724057f1765da0c70ab7cb1cd1b3b4954abface4d531a754f0932",
+    "lines": 110
+  },
+  {
+    "module": "SafeSerialFour.SingletonB",
+    "path": "SafeSerialFour/SingletonB.lean",
+    "sha256": "0299c1f93c2849fcc2c673b84b4dc476813aa1a5c9edfb0d190154825a66c69d",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.SingletonC",
+    "path": "SafeSerialFour/SingletonC.lean",
+    "sha256": "817155700ca61e9a130a67739900318bfa73128ad0a9099e46880352e6e9745b",
+    "lines": 128
+  },
+  {
+    "module": "SafeSerialFour.SingletonChart",
+    "path": "SafeSerialFour/SingletonChart.lean",
+    "sha256": "36c0af3ce3a423f2706451cff4a77c4a741e6f98149da388a418fb28a8e2adcd",
+    "lines": 133
+  },
+  {
+    "module": "SafeSerialFour.SingletonCycleArrows",
+    "path": "SafeSerialFour/SingletonCycleArrows.lean",
+    "sha256": "03f2bdaa7858185aba1968ec4e895e7167660e7b2e597e615d8a3a9abbbe278b",
+    "lines": 89
+  },
+  {
+    "module": "SafeSerialFour.SingletonCycleFinish",
+    "path": "SafeSerialFour/SingletonCycleFinish.lean",
+    "sha256": "1eb72130afd53585df90a7739a4156e511362bbc1b83d40b0192f0cbe8938488",
+    "lines": 116
+  },
+  {
+    "module": "SafeSerialFour.SingletonCycleNeutral",
+    "path": "SafeSerialFour/SingletonCycleNeutral.lean",
+    "sha256": "9f2124de1744f45779c7e1a68e4ea8ad62b2489dfe34cc66b4a8ff0e3086347c",
+    "lines": 103
+  },
+  {
+    "module": "SafeSerialFour.SingletonCycleTypes",
+    "path": "SafeSerialFour/SingletonCycleTypes.lean",
+    "sha256": "80a0e8b93b966cfd2d85b29d82f2359f8cd1301ced4f2f12671836b313b14181",
+    "lines": 94
+  },
+  {
+    "module": "SafeSerialFour.SingletonMain",
+    "path": "SafeSerialFour/SingletonMain.lean",
+    "sha256": "2567b128a59cf216b58109f8b694974933f3b1a9e8470ad7cf8973bff620e9eb",
+    "lines": 91
+  },
+  {
+    "module": "SafeSerialFour.SingletonPlane",
+    "path": "SafeSerialFour/SingletonPlane.lean",
+    "sha256": "ca1d1c6de73eb5cbd12767c73435d8c078738790c1665bf0dc5839d63008caa8",
+    "lines": 97
+  },
+  {
+    "module": "SafeSerialFour.SingletonRep",
+    "path": "SafeSerialFour/SingletonRep.lean",
+    "sha256": "b94fd9ea270a5f32b661d3d08163e7e05209f11744531aa002911f62a27cf277",
+    "lines": 67
+  },
+  {
+    "module": "SafeSerialFour.SingletonRules",
+    "path": "SafeSerialFour/SingletonRules.lean",
+    "sha256": "1a5de91448c9c27c1ae6326718534dbfd024a70158e1b3b073485d6406eaa635",
+    "lines": 133
+  },
+  {
+    "module": "SafeSerialFour.SingletonSupport",
+    "path": "SafeSerialFour/SingletonSupport.lean",
+    "sha256": "a9d2663983ba090eead449218be85ee3bcef9089d0876f8a78149df7b38e1366",
+    "lines": 94
+  },
+  {
+    "module": "SafeSerialFour.SingletonThreeFunctions",
+    "path": "SafeSerialFour/SingletonThreeFunctions.lean",
+    "sha256": "6a8fdc0b4bb27d00d54968d66127ac714c1fc607b130364dff290ff6ee74419d",
+    "lines": 121
+  },
+  {
+    "module": "SafeSerialFour.SingletonTypeLists",
+    "path": "SafeSerialFour/SingletonTypeLists.lean",
+    "sha256": "eaf52ce7f6ff2e07edb2628e481ec53940de9a4fbd721952d38af726fbf52b4e",
+    "lines": 193
+  },
+  {
+    "module": "SafeSerialFour.SingletonTypes",
+    "path": "SafeSerialFour/SingletonTypes.lean",
+    "sha256": "61f24c4f2592fc2b78edff9676e1e7b06b58ad9ae5ac422068797185fdabf3ee",
+    "lines": 59
+  },
+  {
+    "module": "SafeSerialFour.Source23Coordinates",
+    "path": "SafeSerialFour/Source23Coordinates.lean",
+    "sha256": "ba36aabd358dcae7cbcfae90da56c5929b373c03ebfded107760357c5ccb8db4",
+    "lines": 172
+  },
+  {
+    "module": "SafeSerialFour.Source23Cycles",
+    "path": "SafeSerialFour/Source23Cycles.lean",
+    "sha256": "ef5bdb81a1dcf326feea01ce0f6a96bcec3906b43c7a6d0bbfb37be36a53ce79",
+    "lines": 209
+  },
+  {
+    "module": "SafeSerialFour.Source23Main",
+    "path": "SafeSerialFour/Source23Main.lean",
+    "sha256": "cd7ac0f173e62b09d2d0de0177c68cf040ee60f0242fe11d38063f783c791d2c",
+    "lines": 110
+  },
+  {
+    "module": "SafeSerialFour.Source23PureR",
+    "path": "SafeSerialFour/Source23PureR.lean",
+    "sha256": "f73611305bb5cfb1a0e2e684cdf5a19782befc645f3b8cd1b16fcfabe050e688",
+    "lines": 140
+  },
+  {
+    "module": "SafeSerialFour.Source23Quotient",
+    "path": "SafeSerialFour/Source23Quotient.lean",
+    "sha256": "2e91c0061127cae5cc6f7fb931508bf3ce846e450920028abb37950259bd4c08",
+    "lines": 183
+  },
+  {
+    "module": "SafeSerialFour.Source23Trace",
+    "path": "SafeSerialFour/Source23Trace.lean",
+    "sha256": "eb4172239ed434126193206cef91bfdc9c4bc3ce51c50eed45d37bace039f71f",
+    "lines": 147
+  },
+  {
+    "module": "SafeSerialFour.Source23Viable",
+    "path": "SafeSerialFour/Source23Viable.lean",
+    "sha256": "0d995f27ec626ad83fcff9f9494dd83729758236a02d35c251bed49156b541c3",
+    "lines": 109
+  },
+  {
+    "module": "SafeSerialFour.Source32Bridge",
+    "path": "SafeSerialFour/Source32Bridge.lean",
+    "sha256": "de01a97666232e320ae0bc427ebc3935afa8bf495327af974c93900acb9d9c67",
+    "lines": 248
+  },
+  {
+    "module": "SafeSerialFour.Source32Centered",
+    "path": "SafeSerialFour/Source32Centered.lean",
+    "sha256": "6b5b8cad5fc590c18c89791431445d90ead266461a253190ae4ffca358e85a89",
+    "lines": 242
+  },
+  {
+    "module": "SafeSerialFour.Source32Coordinates",
+    "path": "SafeSerialFour/Source32Coordinates.lean",
+    "sha256": "3586301acd5565b006b8f23fca076af0d36587f46793a695a658aeced02cf1cf",
+    "lines": 202
+  },
+  {
+    "module": "SafeSerialFour.Source32Cycle",
+    "path": "SafeSerialFour/Source32Cycle.lean",
+    "sha256": "b75688a90f53b1384f1d327379e655384051947fa789e21fc6d009a1e9575c8d",
+    "lines": 227
+  },
+  {
+    "module": "SafeSerialFour.Source32Finish",
+    "path": "SafeSerialFour/Source32Finish.lean",
+    "sha256": "33c350c39a93a1302f09e0fab55dcc174b4dede7721115c39baeec8946e6b7e1",
+    "lines": 205
+  },
+  {
+    "module": "SafeSerialFour.Source32Main",
+    "path": "SafeSerialFour/Source32Main.lean",
+    "sha256": "57a9c50a9ef4d6cd287704fec64497c7308b782bbbf62ee2e28a0688b3f782e1",
+    "lines": 99
+  },
+  {
+    "module": "SafeSerialFour.Source32NoCycle",
+    "path": "SafeSerialFour/Source32NoCycle.lean",
+    "sha256": "cec67640105789835e4e5878ccbffc2185f34e33fbe8e390ce8cbe06f0962bba",
+    "lines": 152
+  },
+  {
+    "module": "SafeSerialFour.Source32NoN",
+    "path": "SafeSerialFour/Source32NoN.lean",
+    "sha256": "39565edd4dd833fc1ff2c9286b23a3d8ddbfb5bcd1e823e8fa8d545720bfdd4f",
+    "lines": 205
+  },
+  {
+    "module": "SafeSerialFour.Source32PropertiesCycle",
+    "path": "SafeSerialFour/Source32PropertiesCycle.lean",
+    "sha256": "9616e66a38b88e07b1edecd4f8872d2ad5b0e01a900192cad0e67d6226062d48",
+    "lines": 57
+  },
+  {
+    "module": "SafeSerialFour.Source32TracedK",
+    "path": "SafeSerialFour/Source32TracedK.lean",
+    "sha256": "7c381e20e2f068fcf946f5731ff08c8c1098b1347d9e4ebdd2f5c6e671743d3b",
+    "lines": 142
+  },
+  {
+    "module": "SafeSerialFour.Source33Active",
+    "path": "SafeSerialFour/Source33Active.lean",
+    "sha256": "b9b07849412a7c60a9f39f46ec8beca1ebc93ad2e49e067bd790a365a4fc5c0b",
+    "lines": 98
+  },
+  {
+    "module": "SafeSerialFour.Source33BadR",
+    "path": "SafeSerialFour/Source33BadR.lean",
+    "sha256": "cc525bc0c7430b9515e32e0436b7efdc7e858eb85187b2e1c0b2e0bf2954bdf8",
+    "lines": 89
+  },
+  {
+    "module": "SafeSerialFour.Source33BadRWitness",
+    "path": "SafeSerialFour/Source33BadRWitness.lean",
+    "sha256": "6e14b9cd9f001e1669a3fcf22822a268e483304ca8faf28ab8d98ba8b175d010",
+    "lines": 100
+  },
+  {
+    "module": "SafeSerialFour.Source33Coordinates",
+    "path": "SafeSerialFour/Source33Coordinates.lean",
+    "sha256": "eba44361caf06e234b5a091ef6cb9e0384971fd03167bea70437ff8fc96b8de6",
+    "lines": 109
+  },
+  {
+    "module": "SafeSerialFour.Source33CutSaturation",
+    "path": "SafeSerialFour/Source33CutSaturation.lean",
+    "sha256": "fd61e748dda2f48b903e58ddec732cce7b01169c1184ecf386891f0fe48bb440",
+    "lines": 119
+  },
+  {
+    "module": "SafeSerialFour.Source33Finish",
+    "path": "SafeSerialFour/Source33Finish.lean",
+    "sha256": "1e7f52f5ab2cde7b04de8ffccd0103a76c4d1f12438615e9400432bc21abf393",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.Source33KindK",
+    "path": "SafeSerialFour/Source33KindK.lean",
+    "sha256": "5bc78e16b79a25ed8d1c8007821b0ab9a312ca04999bd7906d0796fda1db9c08",
+    "lines": 151
+  },
+  {
+    "module": "SafeSerialFour.Source33KindKCycle",
+    "path": "SafeSerialFour/Source33KindKCycle.lean",
+    "sha256": "76de65a3cfe6ce9f49222705c342b086e6600d2543b8880eef17182a2c65ff4c",
+    "lines": 81
+  },
+  {
+    "module": "SafeSerialFour.Source33KindKFinish",
+    "path": "SafeSerialFour/Source33KindKFinish.lean",
+    "sha256": "56a7cf057a668bb1736652b4f0e9caa3959272381c63b2786fb9e20a307f3d94",
+    "lines": 129
+  },
+  {
+    "module": "SafeSerialFour.Source33KindS",
+    "path": "SafeSerialFour/Source33KindS.lean",
+    "sha256": "2e20d64cf6b35147ff2b4afe82b53c54e1c2c99b56e5d2a208b49336bed8a4c5",
+    "lines": 154
+  },
+  {
+    "module": "SafeSerialFour.Source33KindSFinish",
+    "path": "SafeSerialFour/Source33KindSFinish.lean",
+    "sha256": "c475554d3872dce0f41f52d5134707b7d65853b0644f25fc0421aa2c365164a0",
+    "lines": 195
+  },
+  {
+    "module": "SafeSerialFour.Source33KindSTrace",
+    "path": "SafeSerialFour/Source33KindSTrace.lean",
+    "sha256": "0bf05d7cf2c02341112a6beebf6b0c8d56fee9d0d43ea796c8aa06bfa25602d5",
+    "lines": 153
+  },
+  {
+    "module": "SafeSerialFour.Source33LClosure",
+    "path": "SafeSerialFour/Source33LClosure.lean",
+    "sha256": "2187479831c3f4e680996ba462426b2d7280b0eed4d42875aba6c097e1eb4a64",
+    "lines": 168
+  },
+  {
+    "module": "SafeSerialFour.Source33Main",
+    "path": "SafeSerialFour/Source33Main.lean",
+    "sha256": "56f2fd8b2cfb2acf21ba7d681ae39e7f26e155a14dd107a3d6eac60131435edd",
+    "lines": 59
+  },
+  {
+    "module": "SafeSerialFour.Source33Mandatory",
+    "path": "SafeSerialFour/Source33Mandatory.lean",
+    "sha256": "d96151f39e3b30da7f9b66f7811cf121b0c54d899484e2a453c1a34974d87b98",
+    "lines": 103
+  },
+  {
+    "module": "SafeSerialFour.Source33Mirror",
+    "path": "SafeSerialFour/Source33Mirror.lean",
+    "sha256": "ffca4d68ff5430945869dc0cd4d1128e9770fa6736d64256a34ed7eff5c3e04c",
+    "lines": 138
+  },
+  {
+    "module": "SafeSerialFour.Source33NeutralGeometry",
+    "path": "SafeSerialFour/Source33NeutralGeometry.lean",
+    "sha256": "0ba0dccb38f3bcbc4eb151256c8695eb67f9b2ed78b4a9e02ef84c0f37d5a84c",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.Source33NoRB2",
+    "path": "SafeSerialFour/Source33NoRB2.lean",
+    "sha256": "d4fd566fbc0210729996af66f9af8bc6b97a061522c285b9554a304613f4befa",
+    "lines": 135
+  },
+  {
+    "module": "SafeSerialFour.Source33PureCycle",
+    "path": "SafeSerialFour/Source33PureCycle.lean",
+    "sha256": "245199c8c94bf1be431c89600327aabb9dd1e2f40478eaade6754152da4045c9",
+    "lines": 135
+  },
+  {
+    "module": "SafeSerialFour.Source33PureR",
+    "path": "SafeSerialFour/Source33PureR.lean",
+    "sha256": "e1b8986130445c8c53bb1d24bd7dcc3b8e9559bb071c960ce0e2d546bddc2c29",
+    "lines": 114
+  },
+  {
+    "module": "SafeSerialFour.Source33RCut",
+    "path": "SafeSerialFour/Source33RCut.lean",
+    "sha256": "0c367f6a9382ba9d97e3298782c3213fe27410e32796e81ab2edc6864bdc84d5",
+    "lines": 232
+  },
+  {
+    "module": "SafeSerialFour.Source33RCutPick",
+    "path": "SafeSerialFour/Source33RCutPick.lean",
+    "sha256": "6ef3b15cc2a2d4c03a59e8bb30ec92dac2fb27a5b6e975ca7e56d4826cb2d7e2",
+    "lines": 111
+  },
+  {
+    "module": "SafeSerialFour.Source33Star",
+    "path": "SafeSerialFour/Source33Star.lean",
+    "sha256": "93ece40afaed89b64b39c99b04c7ddf8a890326271d936184d4efe2712a822b1",
+    "lines": 148
+  },
+  {
+    "module": "SafeSerialFour.Source33Types",
+    "path": "SafeSerialFour/Source33Types.lean",
+    "sha256": "ebfcd3c1772421a530a2eab9243f8b0ec42bb023ad4f2b0adb402dde31cbcb89",
+    "lines": 105
+  },
+  {
+    "module": "SafeSerialFour.SourceO22",
+    "path": "SafeSerialFour/SourceO22.lean",
+    "sha256": "2a082015e10df3aeaa7af81adedea62fdf6c07b364718cfefbbb22e6395d8cc7",
+    "lines": 76
+  },
+  {
+    "module": "SafeSerialFour.SplitCut",
+    "path": "SafeSerialFour/SplitCut.lean",
+    "sha256": "d48de7c6047c1fa567ccb649abd4c4732074487ae649c5735f9f3ff6376f5585",
+    "lines": 157
+  },
+  {
+    "module": "SafeSerialFour.SplitFrame",
+    "path": "SafeSerialFour/SplitFrame.lean",
+    "sha256": "bbe113082f865fbd1107d0da677314f6c3e8ba3769c89453bb1cdf661db99c9b",
+    "lines": 122
+  },
+  {
+    "module": "SafeSerialFour.SplitMain",
+    "path": "SafeSerialFour/SplitMain.lean",
+    "sha256": "99d8eab5ed2c981c6584519c077f23669b97c9ec375d25f5f3e33ff1abc8c626",
+    "lines": 93
+  },
+  {
+    "module": "SafeSerialFour.SplitMix",
+    "path": "SafeSerialFour/SplitMix.lean",
+    "sha256": "f1136130fd5af2d4f2c23d97d874ec4da3ba3b0a121091b41550d8be8bdc2399",
+    "lines": 97
+  },
+  {
+    "module": "SafeSerialFour.SplitNoMix",
+    "path": "SafeSerialFour/SplitNoMix.lean",
+    "sha256": "60df0e701533cc928cf2b6e801a6f9c045785a9df692b2a51f0d07f79a5c9f03",
+    "lines": 85
+  },
+  {
+    "module": "SafeSerialFour.SplitSingleton",
+    "path": "SafeSerialFour/SplitSingleton.lean",
+    "sha256": "fa30e5e799bfdb08b18e1707604fa39bb38864c002bf34efb2525fb408a2da29",
+    "lines": 113
+  },
+  {
+    "module": "SafeSerialFour.TightGram",
+    "path": "SafeSerialFour/TightGram.lean",
+    "sha256": "2d66eeacd5b3500e724def116283b412d45eba8aa91e4c7facbbeabb500aa3e8",
+    "lines": 114
+  },
+  {
+    "module": "SafeSerialFour.TightProjection",
+    "path": "SafeSerialFour/TightProjection.lean",
+    "sha256": "f9ef4ac9a2688a41f798129a0e622e20b2257daf6293affc9b3088c1614ee1e5",
+    "lines": 133
+  },
+  {
+    "module": "SafeSerialFour.TracedRank",
+    "path": "SafeSerialFour/TracedRank.lean",
+    "sha256": "2f6a4c951fdf74fc664101f41472bc90c2a4399f08e2ab38135212c82bde6912",
+    "lines": 135
+  },
+  {
+    "module": "SafeSerialFour.TripleEndpoint",
+    "path": "SafeSerialFour/TripleEndpoint.lean",
+    "sha256": "72f45f45d06be6a07b00b2dbea745a40de17de3c78edfc1c6f56807c77a0a339",
+    "lines": 117
+  },
+  {
+    "module": "SafeSerialFour.TripleResidual",
+    "path": "SafeSerialFour/TripleResidual.lean",
+    "sha256": "6acb0734310d5e72ff43c3a1ccd0760b88cf2bac23c23266dd70383689f828b9",
+    "lines": 157
+  },
+  {
+    "module": "SafeSerialFour.TripleRows",
+    "path": "SafeSerialFour/TripleRows.lean",
+    "sha256": "d5eda839cc4a1aac77c42a5bb9fc0e621d0372f1970b1d401892370591d53310",
+    "lines": 67
+  },
+  {
+    "module": "SafeSerialFour.TwoOmitted",
+    "path": "SafeSerialFour/TwoOmitted.lean",
+    "sha256": "6881d6c565b27ace64146edadde74cbba720fd99118c9075f8663a8ed8d974f3",
+    "lines": 169
+  },
+  {
+    "module": "SafeSerialFour.TwoOmittedUnique",
+    "path": "SafeSerialFour/TwoOmittedUnique.lean",
+    "sha256": "b6897abd32059c68fb2c24c7ebc549ec763b30791c3d7bad02656dcf3a4e2c8c",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.ActiveCollapse",
+    "path": "SerialFour/ActiveCollapse.lean",
+    "sha256": "772fcf642be819902576867c8ec07003fa90f88c5cb10957dba2392224cf2851",
+    "lines": 143
+  },
+  {
+    "module": "SerialFour.ActiveFourCanonical",
+    "path": "SerialFour/ActiveFourCanonical.lean",
+    "sha256": "be7c65c73b2659dcb896401077f8c49760e17ab6f871dd7b98fec6633385fea4",
+    "lines": 164
+  },
+  {
+    "module": "SerialFour.ActiveFourCert",
+    "path": "SerialFour/ActiveFourCert.lean",
+    "sha256": "1676739cd000b9340e953431b2dc94e7a31141ed5a6955b1cedda5fc8572da05",
+    "lines": 90
+  },
+  {
+    "module": "SerialFour.ActiveFourCertBase",
+    "path": "SerialFour/ActiveFourCertBase.lean",
+    "sha256": "de8b3e8b806f9842d919597aa435ffff0cec2f3cafd7265d49850cec9e031d8f",
+    "lines": 1119
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck00",
+    "path": "SerialFour/ActiveFourCheck00.lean",
+    "sha256": "dabfa057d3de6ad49097d757de150a71454124dbc28634c649657ffb16d0f60a",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck01",
+    "path": "SerialFour/ActiveFourCheck01.lean",
+    "sha256": "d31076683a6904cdf16dabeec60093cd734edb54b7fc9bbc0c03cee7430a9dea",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck02",
+    "path": "SerialFour/ActiveFourCheck02.lean",
+    "sha256": "6ffd1dde07e570625e436ec5325f8fc0a75266fc11031a504c9e6a6566363f71",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck03",
+    "path": "SerialFour/ActiveFourCheck03.lean",
+    "sha256": "86046942462e0439553d0875fc226a00e04e07ce59d02479b7f304de076b5324",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck10",
+    "path": "SerialFour/ActiveFourCheck10.lean",
+    "sha256": "77bf9ee289d287082bd04bb10b45c1ad39d76674bc28f63da36332d8a1e35b16",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck11",
+    "path": "SerialFour/ActiveFourCheck11.lean",
+    "sha256": "371d1db7e192a8f21e3f9544f2d638ee9e183ae4ec192e7460179b633f1682a5",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck12",
+    "path": "SerialFour/ActiveFourCheck12.lean",
+    "sha256": "55aad9b2819f2395ed95cbbd8e74ebfdf3fd76e4be41cfec8ae24e41eb4d0664",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck13",
+    "path": "SerialFour/ActiveFourCheck13.lean",
+    "sha256": "83b246a4ddf6dd2626cc2f5c3370851a761a4ef3fea468c3de56c1d1a996849a",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck20",
+    "path": "SerialFour/ActiveFourCheck20.lean",
+    "sha256": "454d4e958fd4180473238fe56967dd93b19c04cd73daa783606159c02eb787d9",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck21",
+    "path": "SerialFour/ActiveFourCheck21.lean",
+    "sha256": "5e03e12f8a3047355cf0e2646d8db2fb0294fa27a1366b68a1bc3c07b0dd3470",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck22",
+    "path": "SerialFour/ActiveFourCheck22.lean",
+    "sha256": "4f0547b8e6a3f4cc2f4f8b75d1297e230b7025b60b10b018c7aab829d31764d8",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourCheck23",
+    "path": "SerialFour/ActiveFourCheck23.lean",
+    "sha256": "03f9ce507b08bf38e63309c3cc3c104bd993d3406eab015544348c8dbe204b84",
+    "lines": 22
+  },
+  {
+    "module": "SerialFour.ActiveFourConditions",
+    "path": "SerialFour/ActiveFourConditions.lean",
+    "sha256": "7c732b465634370ad01adb7e31c4d5096d6005160bbc3cdb3be20df5b4ce4d5c",
+    "lines": 67
+  },
+  {
+    "module": "SerialFour.ActiveFourMasks",
+    "path": "SerialFour/ActiveFourMasks.lean",
+    "sha256": "7f691960301efb77bd37a66e77e99bef918b77651bc5a2d23757b481174c4d68",
+    "lines": 222
+  },
+  {
+    "module": "SerialFour.ActiveFourMasksTwo",
+    "path": "SerialFour/ActiveFourMasksTwo.lean",
+    "sha256": "5fc94e2dc5fcb6b6f47f221c55ba53a7f79da43eb99938710bfe045bcd3196b1",
+    "lines": 103
+  },
+  {
+    "module": "SerialFour.ActiveFourPrefix",
+    "path": "SerialFour/ActiveFourPrefix.lean",
+    "sha256": "ba0a0d46b0cdc20142cbff84367acb76ac2cd077e53d5064fb80a64d43f2d22f",
+    "lines": 247
+  },
+  {
+    "module": "SerialFour.ActiveFourShape",
+    "path": "SerialFour/ActiveFourShape.lean",
+    "sha256": "b60789dd9f6a962b8c5b368cfd0d5d6e928f52a889912b59b651fe4ae00bd555",
+    "lines": 122
+  },
+  {
+    "module": "SerialFour.ActiveLayers",
+    "path": "SerialFour/ActiveLayers.lean",
+    "sha256": "0f7a3c3e93c7fc501bcb22e8d6eba8cdbf3651eb17c3fabf5a81d4c98eb2d769",
+    "lines": 45
+  },
+  {
+    "module": "SerialFour.ActiveLift",
+    "path": "SerialFour/ActiveLift.lean",
+    "sha256": "f206302275b80125c253f3bb705c69108902a63b10929951a1dc2e52ac72ceb6",
+    "lines": 181
+  },
+  {
+    "module": "SerialFour.ActiveLiftSplit",
+    "path": "SerialFour/ActiveLiftSplit.lean",
+    "sha256": "115c998b42f335d0ab53f299bfbee43200302269139afddc76ae41d04ca9f4b9",
+    "lines": 209
+  },
+  {
+    "module": "SerialFour.ActiveTripleDispatch",
+    "path": "SerialFour/ActiveTripleDispatch.lean",
+    "sha256": "85e771be105190a01825a4756e7b04d45e809c17f04418d61e0d1033d06019b2",
+    "lines": 87
+  },
+  {
+    "module": "SerialFour.ActiveTripleFinal",
+    "path": "SerialFour/ActiveTripleFinal.lean",
+    "sha256": "8f8443a6caa06f7183cee80bb7ffa9cc2a3a9fc82e19abe6524b66a8356f8212",
+    "lines": 95
+  },
+  {
+    "module": "SerialFour.ActiveTripleFrame",
+    "path": "SerialFour/ActiveTripleFrame.lean",
+    "sha256": "4276f5257e9c163523ea8b6118ffef3e9146244d490cd0453792061ef520ac0e",
+    "lines": 114
+  },
+  {
+    "module": "SerialFour.ActualClassification",
+    "path": "SerialFour/ActualClassification.lean",
+    "sha256": "88e1619439dc5ca0cd2e46cf215cfee944080b16df80c93bd225223b94f66c83",
+    "lines": 57
+  },
+  {
+    "module": "SerialFour.ActualNearTight",
+    "path": "SerialFour/ActualNearTight.lean",
+    "sha256": "a9b68b57873fa7d8c6e05fc4e98f98203619580f997b862477cfa4179ca93885",
+    "lines": 179
+  },
+  {
+    "module": "SerialFour.AdjacentTwo",
+    "path": "SerialFour/AdjacentTwo.lean",
+    "sha256": "9a87fc851cf9897058479028658be02d53abb806bb307887e13ab76c87ecbf91",
+    "lines": 116
+  },
+  {
+    "module": "SerialFour.AllRetain",
+    "path": "SerialFour/AllRetain.lean",
+    "sha256": "905260a31ad3da893935e86dcbd498cf373d1685bdafc869901daf22ca72c1c6",
+    "lines": 87
+  },
+  {
+    "module": "SerialFour.AtomClassification",
+    "path": "SerialFour/AtomClassification.lean",
+    "sha256": "495eacbe641c3c8432d21512aa048d52c1176e742bfc876ffba1e77d51f5a7f4",
+    "lines": 133
+  },
+  {
+    "module": "SerialFour.BasisPrefix",
+    "path": "SerialFour/BasisPrefix.lean",
+    "sha256": "9133a6a3bc7587dc4e5698e3605445ff60d521f475cb8080461ba781794e17c5",
+    "lines": 120
+  },
+  {
+    "module": "SerialFour.BilateralUsable",
+    "path": "SerialFour/BilateralUsable.lean",
+    "sha256": "6225465364615dd6dbe7dc7247f41c42c60f2a79941229881ec5aed3c5bc4490",
+    "lines": 104
+  },
+  {
+    "module": "SerialFour.BinaryAmbient",
+    "path": "SerialFour/BinaryAmbient.lean",
+    "sha256": "12b56728faabd5d399f6fb360c614137771bbed9066e5e58a2eb753262031543",
+    "lines": 113
+  },
+  {
+    "module": "SerialFour.BinarySharpness",
+    "path": "SerialFour/BinarySharpness.lean",
+    "sha256": "5d577b71409f6132d34280d1172372ab98533df9f560bc88c760d496666c241d",
+    "lines": 250
+  },
+  {
+    "module": "SerialFour.CharThree.ActiveFour",
+    "path": "SerialFour/CharThree/ActiveFour.lean",
+    "sha256": "b8656947bbbdeb273330ee334d2312333a7273227f0b702fa924f27bb337eb58",
+    "lines": 140
+  },
+  {
+    "module": "SerialFour.CharThree.ActiveFourBridge",
+    "path": "SerialFour/CharThree/ActiveFourBridge.lean",
+    "sha256": "3e493ad9bfe846060d4d392a6c78647bad3310b9bfc510c586bbf31d0ff7ac60",
+    "lines": 56
+  },
+  {
+    "module": "SerialFour.CharThree.ActiveFourConditions",
+    "path": "SerialFour/CharThree/ActiveFourConditions.lean",
+    "sha256": "f50358600f308cb1a257811d850430b7bf9d0ca0f474cf73dbfc7b7a153303fd",
+    "lines": 80
+  },
+  {
+    "module": "SerialFour.CharThree.ActiveFourMatching",
+    "path": "SerialFour/CharThree/ActiveFourMatching.lean",
+    "sha256": "4b6eb186fa4d1f1b2804705534ad553857b0f63ebeabdb43f448aed0647f6448",
+    "lines": 64
+  },
+  {
+    "module": "SerialFour.CharThree.ActiveFourSupport",
+    "path": "SerialFour/CharThree/ActiveFourSupport.lean",
+    "sha256": "641ed7e6fbb650cde313a58d4b0cffabaa4c889641a3e54aaada7b0bc5f2429e",
+    "lines": 70
+  },
+  {
+    "module": "SerialFour.CharThree.Cert1001",
+    "path": "SerialFour/CharThree/Cert1001.lean",
+    "sha256": "a0d81e350dbc23382127ba5540ce53268f5ac8edad1989451ce7c09d0b1a30ee",
+    "lines": 137
+  },
+  {
+    "module": "SerialFour.CharThree.Cert1002",
+    "path": "SerialFour/CharThree/Cert1002.lean",
+    "sha256": "ea51cbfadb2633732209da4937978acbb6676d6a3f41e5b006f13b98f4d09f05",
+    "lines": 431
+  },
+  {
+    "module": "SerialFour.CharThree.Cert1200",
+    "path": "SerialFour/CharThree/Cert1200.lean",
+    "sha256": "c2c3ba64ffaffbed9aefb73f49141563cb432087b1065db2b57104c794b04309",
+    "lines": 345
+  },
+  {
+    "module": "SerialFour.CharThree.Cert1230",
+    "path": "SerialFour/CharThree/Cert1230.lean",
+    "sha256": "86efb8862f2373d0ff914044811ae61d7f89390de36a2673aa3cad2f471042b2",
+    "lines": 263
+  },
+  {
+    "module": "SerialFour.CharThree.FinalMain",
+    "path": "SerialFour/CharThree/FinalMain.lean",
+    "sha256": "ac8c8f0acda9fba7cd4f3efbe0ca8369f03c51066bcb9c9c2a4e84b315532e1a",
+    "lines": 48
+  },
+  {
+    "module": "SerialFour.CharThree.FinalUnique",
+    "path": "SerialFour/CharThree/FinalUnique.lean",
+    "sha256": "6f45f6bab552b85fc90aceacf840ba42841839a6ec9f3c961cbf7fedbbf02de5",
+    "lines": 114
+  },
+  {
+    "module": "SerialFour.CharThree.PairSum",
+    "path": "SerialFour/CharThree/PairSum.lean",
+    "sha256": "99f07f1e94be8628e530ea964ac5d86e72a23788cf3507c6ad15d29ab44b6790",
+    "lines": 23
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonCertificate",
+    "path": "SerialFour/CharThree/SingletonCertificate.lean",
+    "sha256": "2bebea054d38b10f144429b6c6dc24e0e7ed482361eb467b2b2d3c9f8b6c55b8",
+    "lines": 64
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonFacts",
+    "path": "SerialFour/CharThree/SingletonFacts.lean",
+    "sha256": "81a902d9ba416f9fd107c3435f8b05bb887100fadfa980d3f5467c0aaf0f3119",
+    "lines": 116
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonFiveCases",
+    "path": "SerialFour/CharThree/SingletonFiveCases.lean",
+    "sha256": "f6fdd83f9674bb9ef46cb13e1be60c4f662087b062cc85fee2221b859eb9c183",
+    "lines": 167
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonMain",
+    "path": "SerialFour/CharThree/SingletonMain.lean",
+    "sha256": "c5cf709f3c38a9e549e03b00e61a7a7987c62fcc41cc56b0d5fa5ab344843f8f",
+    "lines": 145
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonPartnerTypes",
+    "path": "SerialFour/CharThree/SingletonPartnerTypes.lean",
+    "sha256": "e8a66c701c8b3228b60c9faaeda6685f419d403ae25b12eddb6a0cf0708e1753",
+    "lines": 362
+  },
+  {
+    "module": "SerialFour.CharThree.SingletonSenior",
+    "path": "SerialFour/CharThree/SingletonSenior.lean",
+    "sha256": "e3f00307d47bb56e09a6f76d5cb33b2b328157ef4f3dbec81d7590c5a393e273",
+    "lines": 43
+  },
+  {
+    "module": "SerialFour.CharThreeActualClassificationFinal",
+    "path": "SerialFour/CharThreeActualClassificationFinal.lean",
+    "sha256": "e5bd94c617f778a8e952c9252aaa49040493935fcd3b9409627162b27de625e1",
+    "lines": 90
+  },
+  {
+    "module": "SerialFour.CharThreeActualPartnerConsequences",
+    "path": "SerialFour/CharThreeActualPartnerConsequences.lean",
+    "sha256": "8c4b6bbadd2773dfd655cedd333453c824aef83e034c3561bf6665b50685a103",
+    "lines": 84
+  },
+  {
+    "module": "SerialFour.CharThreeChart3",
+    "path": "SerialFour/CharThreeChart3.lean",
+    "sha256": "3aad260e0d4d0a3b158d43437574e204e2681b82b9588c4cecc544e92ecb24ad",
+    "lines": 212
+  },
+  {
+    "module": "SerialFour.CharThreeDoubleSameCommon",
+    "path": "SerialFour/CharThreeDoubleSameCommon.lean",
+    "sha256": "0984ae32b1c95ee25e841f176f95825731feb95a6474bcf0a6cf85e6cd6b13a2",
+    "lines": 255
+  },
+  {
+    "module": "SerialFour.CharThreeFinalMain",
+    "path": "SerialFour/CharThreeFinalMain.lean",
+    "sha256": "7ac186adfbc552b228b17cdea2251b2bc7db6d3adce003e1fa1c77310cc11389",
+    "lines": 52
+  },
+  {
+    "module": "SerialFour.CharThreeGlobalConsequences",
+    "path": "SerialFour/CharThreeGlobalConsequences.lean",
+    "sha256": "efabfd826333064bac1170bf962046aeb7a1d9decac1afb75210c09f3a13af73",
+    "lines": 207
+  },
+  {
+    "module": "SerialFour.CharThreeGlobalCut",
+    "path": "SerialFour/CharThreeGlobalCut.lean",
+    "sha256": "0bc3f14f97be9360fd23bdf0ae206a1806248f6521af8bd3f6c29c653544eccd",
+    "lines": 251
+  },
+  {
+    "module": "SerialFour.CharThreeInverseContradiction",
+    "path": "SerialFour/CharThreeInverseContradiction.lean",
+    "sha256": "6cd575c43bb51d2c362fda5fe98f3eec37571192b5b313a522057bfdb728ed65",
+    "lines": 94
+  },
+  {
+    "module": "SerialFour.CharThreeInverseSupportLinear",
+    "path": "SerialFour/CharThreeInverseSupportLinear.lean",
+    "sha256": "bf5903c45bb0d2e9a32e2266a633841b4261ec33cb988c9e287fd8f4b26a45fc",
+    "lines": 231
+  },
+  {
+    "module": "SerialFour.CharThreeInverseUnion",
+    "path": "SerialFour/CharThreeInverseUnion.lean",
+    "sha256": "0f454cde7fad138e5513d9f77ab7d87570336ffe74ecc3b5f2f90b140c344089",
+    "lines": 49
+  },
+  {
+    "module": "SerialFour.CharThreeMissingChart",
+    "path": "SerialFour/CharThreeMissingChart.lean",
+    "sha256": "87064c28f14f490e1ff3c19ae9c8978050cde204a1d573ef08a3ad7bb1690dea",
+    "lines": 71
+  },
+  {
+    "module": "SerialFour.CharThreeNThree",
+    "path": "SerialFour/CharThreeNThree.lean",
+    "sha256": "6119ed166c32f0a35dbcd5a5a200b34ecd9ea69ae7862e6d442fb8eab932245d",
+    "lines": 211
+  },
+  {
+    "module": "SerialFour.CharThreeNearTight",
+    "path": "SerialFour/CharThreeNearTight.lean",
+    "sha256": "86e3ea582ab509e2412c4b78b10c21e3ccdb5f1af11b48fad6c5175ff22d3ae9",
+    "lines": 136
+  },
+  {
+    "module": "SerialFour.CharThreeNoPureFinal",
+    "path": "SerialFour/CharThreeNoPureFinal.lean",
+    "sha256": "c71748c04f3969fab81c388fa1ac6ddc54abdcabe34892bf1bde1f7898d1d839",
+    "lines": 51
+  },
+  {
+    "module": "SerialFour.CharThreeRankOneDispatch",
+    "path": "SerialFour/CharThreeRankOneDispatch.lean",
+    "sha256": "1ab567dce5216cfbed8816ff379b6b0e52dedf2c21431a75d451078175364d89",
+    "lines": 91
+  },
+  {
+    "module": "SerialFour.CharThreeRankOnePure",
+    "path": "SerialFour/CharThreeRankOnePure.lean",
+    "sha256": "9dda16b44052328552e7bc7e61149a622dc79f1ac660ba658fa0686cda8ff688",
+    "lines": 109
+  },
+  {
+    "module": "SerialFour.CharThreeRankOneTri",
+    "path": "SerialFour/CharThreeRankOneTri.lean",
+    "sha256": "5123c1cedb8a83af97853fe00c231712471c8360fa5588d10c28eb9a5c271ecf",
+    "lines": 112
+  },
+  {
+    "module": "SerialFour.CharThreeResidualCore",
+    "path": "SerialFour/CharThreeResidualCore.lean",
+    "sha256": "e8e12cb57f729cd3c13270163d376d7db0f3858abeba5ca1385ad8dcd3b9370e",
+    "lines": 174
+  },
+  {
+    "module": "SerialFour.CharThreeResidualDense",
+    "path": "SerialFour/CharThreeResidualDense.lean",
+    "sha256": "3a0a1c40a583fd33c42aaae87e7270229823b2bf47011afe220feae2818302dd",
+    "lines": 138
+  },
+  {
+    "module": "SerialFour.CharThreeResidualGram",
+    "path": "SerialFour/CharThreeResidualGram.lean",
+    "sha256": "4d6932247f8c982010f7ac20f78f3f1c9a47107cfd44adc6d206c391ff779c4a",
+    "lines": 174
+  },
+  {
+    "module": "SerialFour.CharThreeResidualProjection",
+    "path": "SerialFour/CharThreeResidualProjection.lean",
+    "sha256": "45fb4119ecdc5642ff5865cf5b38a3fcbd01df6478d8acca867b891fbf46b75e",
+    "lines": 119
+  },
+  {
+    "module": "SerialFour.CharThreeScalar",
+    "path": "SerialFour/CharThreeScalar.lean",
+    "sha256": "505be26b9f72c29c0d80168f87c8d2b2a45350b67fe2cca460c414cff7517b2d",
+    "lines": 59
+  },
+  {
+    "module": "SerialFour.CharThreeShearBase",
+    "path": "SerialFour/CharThreeShearBase.lean",
+    "sha256": "a473ab2fd7d77c5ebc576e2ae7cecf79eeff3fbd0910a6a236df7b18c5eb2264",
+    "lines": 154
+  },
+  {
+    "module": "SerialFour.CharThreeShearBoth",
+    "path": "SerialFour/CharThreeShearBoth.lean",
+    "sha256": "30e7f2f60c9220896d1e69da7668d0de77e2b766ff12a0b14cd1baee93b4f495",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.CharThreeShearFinal",
+    "path": "SerialFour/CharThreeShearFinal.lean",
+    "sha256": "35d1ea68ebff02ac330af8acc6edc48bbc91304e53eb5e5ca701972f03392870",
+    "lines": 261
+  },
+  {
+    "module": "SerialFour.CharThreeShearInactive",
+    "path": "SerialFour/CharThreeShearInactive.lean",
+    "sha256": "5976b48a611aea092e143803c9250bb4b3107628a7b073c56f71df8b6618616c",
+    "lines": 138
+  },
+  {
+    "module": "SerialFour.CharThreeShearShapes",
+    "path": "SerialFour/CharThreeShearShapes.lean",
+    "sha256": "e3573c0e19a14baa47126b166ca30c05d392933577d22fb6e91c63928b954044",
+    "lines": 124
+  },
+  {
+    "module": "SerialFour.CharThreeShearSix",
+    "path": "SerialFour/CharThreeShearSix.lean",
+    "sha256": "8f842a2ba25e13642af608a575c0869f01e2e9cdfaea86d3ca6ecd7b8c2852de",
+    "lines": 88
+  },
+  {
+    "module": "SerialFour.CharThreeShearTranspose",
+    "path": "SerialFour/CharThreeShearTranspose.lean",
+    "sha256": "e4a9e51d230ec3eded227512e2c77be15890c13a0250b0bcaebb080967d5ff11",
+    "lines": 111
+  },
+  {
+    "module": "SerialFour.CharThreeShearWeights",
+    "path": "SerialFour/CharThreeShearWeights.lean",
+    "sha256": "ddff8784c668e2efe6c5166c2706dfb2c9955d627b9b6fa954ca486a0d266442",
+    "lines": 219
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Actual",
+    "path": "SerialFour/CharThreeSource23Actual.lean",
+    "sha256": "82ef39f95c7dc05ad87e53a492d4531560dc4553209ec7e9222ef30521680747",
+    "lines": 30
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Base",
+    "path": "SerialFour/CharThreeSource23Base.lean",
+    "sha256": "92d7efb3f2131c4cc4c29d7ce253d7322105879246365e379060d0153c3692e7",
+    "lines": 206
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Endpoint",
+    "path": "SerialFour/CharThreeSource23Endpoint.lean",
+    "sha256": "f27de34d80b686ff8af2912d239dddddef6205c1a2c0556c64e958ce5e735178",
+    "lines": 208
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Finish",
+    "path": "SerialFour/CharThreeSource23Finish.lean",
+    "sha256": "b14541211b089602b22990577601606400c4a1d476d41d011f4989becc51e0bb",
+    "lines": 212
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Inactive",
+    "path": "SerialFour/CharThreeSource23Inactive.lean",
+    "sha256": "ce514075b204f2189a68b3f5c0adb404c99ec01a8bc6d363eb4dea10b642392c",
+    "lines": 154
+  },
+  {
+    "module": "SerialFour.CharThreeSource23Inputs",
+    "path": "SerialFour/CharThreeSource23Inputs.lean",
+    "sha256": "770985bbbbe0e499260e85dc1844489f98828ed019544876de5b86b60b51b22f",
+    "lines": 28
+  },
+  {
+    "module": "SerialFour.CharThreeSource33KindSTraceConditional",
+    "path": "SerialFour/CharThreeSource33KindSTraceConditional.lean",
+    "sha256": "789e3fca1c610bec138a465b23d77ed634e7452708825b2c1216368651de1ff8",
+    "lines": 357
+  },
+  {
+    "module": "SerialFour.CharThreeSparseSupports",
+    "path": "SerialFour/CharThreeSparseSupports.lean",
+    "sha256": "0e3a09d9d3173efa9ee6c945cbe74f0662f7ac8d81bd29c557c3e6f9726de981",
+    "lines": 147
+  },
+  {
+    "module": "SerialFour.CharThreeTracedMain",
+    "path": "SerialFour/CharThreeTracedMain.lean",
+    "sha256": "3060f2c5ac176d1aad607b8a37dd2705f4d4e33bc1b14fddc5b81ae24e7a953c",
+    "lines": 82
+  },
+  {
+    "module": "SerialFour.CharThreeTranspose",
+    "path": "SerialFour/CharThreeTranspose.lean",
+    "sha256": "c247512c623f77b4d292a47782708542a444ba198634cd6f6ed70f58d9e5d8a6",
+    "lines": 46
+  },
+  {
+    "module": "SerialFour.CharThreeTriFinal",
+    "path": "SerialFour/CharThreeTriFinal.lean",
+    "sha256": "f956315a1f1b04b44e246e3a58a93363f62d7f1fd6ab0e873b80fec11b428c11",
+    "lines": 170
+  },
+  {
+    "module": "SerialFour.CharThreeTriFrame",
+    "path": "SerialFour/CharThreeTriFrame.lean",
+    "sha256": "6399e47d0fd96b54207577e5d6349e8aba5af79b1d330e6abed93b2ca09ea99a",
+    "lines": 210
+  },
+  {
+    "module": "SerialFour.CharThreeTriOracle",
+    "path": "SerialFour/CharThreeTriOracle.lean",
+    "sha256": "907f3c73724779f62e3d05b2516afd5c4117bbb46f35bddc7fdcf7769ef03f61",
+    "lines": 145
+  },
+  {
+    "module": "SerialFour.CharThreeTriScalar",
+    "path": "SerialFour/CharThreeTriScalar.lean",
+    "sha256": "04844560c6dea8bee4c0f54c902cf891837ad710e9bafdb7d7a0a08b87dfe5fa",
+    "lines": 89
+  },
+  {
+    "module": "SerialFour.CharThreeTriTable",
+    "path": "SerialFour/CharThreeTriTable.lean",
+    "sha256": "5579d71ff040b4ab693bc169dfb0340977e3e17c7b19400e87587f46beac75e1",
+    "lines": 124
+  },
+  {
+    "module": "SerialFour.ContractRank",
+    "path": "SerialFour/ContractRank.lean",
+    "sha256": "592f7c16cc7053d3ec786137f7bd72684595f806326ce57f9b4d47950b0c3df0",
+    "lines": 110
+  },
+  {
+    "module": "SerialFour.Core",
+    "path": "SerialFour/Core.lean",
+    "sha256": "3e1cdccac1db00c1fed79e6ce25b9de7755a5d5c6707916165fe50a65c2131bf",
+    "lines": 41
+  },
+  {
+    "module": "SerialFour.CutSaturation",
+    "path": "SerialFour/CutSaturation.lean",
+    "sha256": "e0780f3d5717ff5cd70a7b2fe75ee8ab247cf22c5ef79e3f45e0ceb1761c9c7c",
+    "lines": 117
+  },
+  {
+    "module": "SerialFour.DenseO2Axes",
+    "path": "SerialFour/DenseO2Axes.lean",
+    "sha256": "70b0025d930f636d71dbee9c919b5b6c22c04d6772f498bf1c2f464ff1b37bde",
+    "lines": 193
+  },
+  {
+    "module": "SerialFour.DenseO2Both",
+    "path": "SerialFour/DenseO2Both.lean",
+    "sha256": "215e81398d13e093e25777fa7c86809a134831afa99ba965edfcfd9c7277d87f",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.DenseO2Cycle",
+    "path": "SerialFour/DenseO2Cycle.lean",
+    "sha256": "d7e04475102a91ee32631a69f95ae35f252d2822aa17c76a29794c615851dfb3",
+    "lines": 194
+  },
+  {
+    "module": "SerialFour.DenseO2Extension",
+    "path": "SerialFour/DenseO2Extension.lean",
+    "sha256": "b56997773880e7bcb7b425a65723c57f1f23252c5ecd02cefa8629079daf0072",
+    "lines": 206
+  },
+  {
+    "module": "SerialFour.DenseO2Finish",
+    "path": "SerialFour/DenseO2Finish.lean",
+    "sha256": "ac8e2f3e269018b81960f2d7733e90dfa561329a4703b857105a105c94779916",
+    "lines": 87
+  },
+  {
+    "module": "SerialFour.DenseO2Left",
+    "path": "SerialFour/DenseO2Left.lean",
+    "sha256": "4154f444f1c25ac0bd43506d8dc17a668f2ee9300bb8b1ce493fea4ded70ef3e",
+    "lines": 108
+  },
+  {
+    "module": "SerialFour.DenseO2MissingO",
+    "path": "SerialFour/DenseO2MissingO.lean",
+    "sha256": "c6cee71cc8bee07c20f39d7c33e53870e8028d92b97a5c21c47311954be37b97",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.DenseO2Neutral",
+    "path": "SerialFour/DenseO2Neutral.lean",
+    "sha256": "2d246be2486d4aa3cfd68dec3599b01c48f1119a61137e2aa9420c5990634141",
+    "lines": 175
+  },
+  {
+    "module": "SerialFour.DenseO2Patterns",
+    "path": "SerialFour/DenseO2Patterns.lean",
+    "sha256": "567975750b608f8b4474b052c79f72b92517ac9f16adae1dbd8900a47b7be50e",
+    "lines": 212
+  },
+  {
+    "module": "SerialFour.DenseO2Second",
+    "path": "SerialFour/DenseO2Second.lean",
+    "sha256": "e46bd686edd138e69d8353e9ef2f8a804b2a981943ed738dab9bfee180dcfa67",
+    "lines": 274
+  },
+  {
+    "module": "SerialFour.DenseO2Shape",
+    "path": "SerialFour/DenseO2Shape.lean",
+    "sha256": "8d68ef0b2c7dbf4f449491c0aa4c11c20f3812e25c9fbbdda5463a250c0d66ee",
+    "lines": 276
+  },
+  {
+    "module": "SerialFour.DenseO2Trace",
+    "path": "SerialFour/DenseO2Trace.lean",
+    "sha256": "5bf75ba0d0980450b833694fb99d4c481007f5ddba269c68a819a2b38b109c73",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.DenseTriple",
+    "path": "SerialFour/DenseTriple.lean",
+    "sha256": "3f08a76fb6166009ece9dd9dc9ad227ef67810019814144b7d4fb01cb3577bbe",
+    "lines": 224
+  },
+  {
+    "module": "SerialFour.DetFour",
+    "path": "SerialFour/DetFour.lean",
+    "sha256": "eb54080b6d1688f3972f70f3df6f1631ebac74f2799591d9ec31e3fdd63219a7",
+    "lines": 95
+  },
+  {
+    "module": "SerialFour.DetTools",
+    "path": "SerialFour/DetTools.lean",
+    "sha256": "97f7bfa7c4e7254eb296ba39e7ab3638fef22dd496c37f1c317dc35fbe3e5279",
+    "lines": 133
+  },
+  {
+    "module": "SerialFour.DistinctRetain",
+    "path": "SerialFour/DistinctRetain.lean",
+    "sha256": "bc97ff914dfaabc772bcb0b02fe094f5122a9496f81763e47a9213078c9cd530",
+    "lines": 163
+  },
+  {
+    "module": "SerialFour.DistinctRetainFinish",
+    "path": "SerialFour/DistinctRetainFinish.lean",
+    "sha256": "d266eda977107919e548f8440aabfb125465e71184aa34c803b39f3386a5b461",
+    "lines": 151
+  },
+  {
+    "module": "SerialFour.DoubleBlockCut",
+    "path": "SerialFour/DoubleBlockCut.lean",
+    "sha256": "998ce4615142239ddd126cfb966d46a3c4459ced1b6e448b49cbf9fff42feccd",
+    "lines": 135
+  },
+  {
+    "module": "SerialFour.DoubleBlockNoThree",
+    "path": "SerialFour/DoubleBlockNoThree.lean",
+    "sha256": "fb53b86d1c3d601cc9a92a4944a00c8ea6cc48996d7e10671b3cdee023810606",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.DoubleBlockTargets",
+    "path": "SerialFour/DoubleBlockTargets.lean",
+    "sha256": "b10fb9d0aa9551e35775febef51687f6592eeef84a4d82e61f391d4842462f60",
+    "lines": 60
+  },
+  {
+    "module": "SerialFour.DoubleBlocksBasic",
+    "path": "SerialFour/DoubleBlocksBasic.lean",
+    "sha256": "5f1232dc25cea12b92f61390473b84ee69e3513655f5a76a2085830e7b9dbd7d",
+    "lines": 106
+  },
+  {
+    "module": "SerialFour.DoubleCycleFinish",
+    "path": "SerialFour/DoubleCycleFinish.lean",
+    "sha256": "a0dfd4082e4a2e776113866029a1e4cfaa7ad419e0f4996ed1506a84c85f8083",
+    "lines": 51
+  },
+  {
+    "module": "SerialFour.DoubleCyclePartner",
+    "path": "SerialFour/DoubleCyclePartner.lean",
+    "sha256": "e3d1583f6e8cd8c4efeeb32784d89a300e22bb66a548a4382a5d44244a136fd4",
+    "lines": 118
+  },
+  {
+    "module": "SerialFour.DoubleCycleResidual",
+    "path": "SerialFour/DoubleCycleResidual.lean",
+    "sha256": "923eba619d028c4312a18d756a982197872432a9fc9663cf082cf488eb960a32",
+    "lines": 155
+  },
+  {
+    "module": "SerialFour.DoubleDoubleMain",
+    "path": "SerialFour/DoubleDoubleMain.lean",
+    "sha256": "37af5da517ef9db14a73ffd74e0055dce7d2f82508d150b0aa43980f6aabf2f0",
+    "lines": 156
+  },
+  {
+    "module": "SerialFour.DoublePlaneFinish",
+    "path": "SerialFour/DoublePlaneFinish.lean",
+    "sha256": "cbb244cca4416419667d7f1ae1792b2c879f4a54f6cf165b04e530ab62a21c61",
+    "lines": 114
+  },
+  {
+    "module": "SerialFour.DoublePlaneGeometry",
+    "path": "SerialFour/DoublePlaneGeometry.lean",
+    "sha256": "1c04623d70d0e31beaf78ecf6a1c5bd3f4f5c1229a3cc727e7aa6832f9b87bee",
+    "lines": 142
+  },
+  {
+    "module": "SerialFour.DoublePlaneGrid",
+    "path": "SerialFour/DoublePlaneGrid.lean",
+    "sha256": "6c1c96ea27a8ddf48b9c08488fd2cbbd4a001ef555bc9cec87b8a16c542e4f34",
+    "lines": 166
+  },
+  {
+    "module": "SerialFour.DoublePlanePartition",
+    "path": "SerialFour/DoublePlanePartition.lean",
+    "sha256": "8412a2c9650253fe177813a7cc8ec62451a0de71531215664449d77444db26d1",
+    "lines": 121
+  },
+  {
+    "module": "SerialFour.DoublePlanePartner",
+    "path": "SerialFour/DoublePlanePartner.lean",
+    "sha256": "695295f86081cdbcd6edf36c5ba2b6424495f35ce5b514c2b515805c69f3aafc",
+    "lines": 132
+  },
+  {
+    "module": "SerialFour.DoublePlaneViable",
+    "path": "SerialFour/DoublePlaneViable.lean",
+    "sha256": "4e92f81f2e9ce61fc52e07c8cd857d9bf1270b33f87d1fbf7af3e475aa938d71",
+    "lines": 104
+  },
+  {
+    "module": "SerialFour.DoubleRetain",
+    "path": "SerialFour/DoubleRetain.lean",
+    "sha256": "93c300101c8f1710d6df01ed2e6aaf153176815207e20c76f3024be078607b06",
+    "lines": 150
+  },
+  {
+    "module": "SerialFour.DoubleRetainFinish",
+    "path": "SerialFour/DoubleRetainFinish.lean",
+    "sha256": "95f513bc1225bd97643b0ca622db3f98e787da93c409482ad2bdc4088e1e72af",
+    "lines": 85
+  },
+  {
+    "module": "SerialFour.DoubleSameBase",
+    "path": "SerialFour/DoubleSameBase.lean",
+    "sha256": "f23ed1939c84148ac45b6d9301c1ae0d173eeaa72671bc0fe85e89f70e7dd74b",
+    "lines": 233
+  },
+  {
+    "module": "SerialFour.DoubleSameCenters",
+    "path": "SerialFour/DoubleSameCenters.lean",
+    "sha256": "1b974d55198952244d000f06568dd16e972bca5173ab95c10bb9bbcfc9eafb0a",
+    "lines": 34
+  },
+  {
+    "module": "SerialFour.DoubleSameCentersBase",
+    "path": "SerialFour/DoubleSameCentersBase.lean",
+    "sha256": "56f13d8696802e3897b39439da0616097c03c8d2c3125b2995f8b629a6f883cb",
+    "lines": 213
+  },
+  {
+    "module": "SerialFour.DoubleSameDifferential",
+    "path": "SerialFour/DoubleSameDifferential.lean",
+    "sha256": "e9be4eb6bf26c60c2da5a523b24161ebcf48b62ec7e2bf148d4a9ce0abd756fd",
+    "lines": 248
+  },
+  {
+    "module": "SerialFour.DoubleSameMain",
+    "path": "SerialFour/DoubleSameMain.lean",
+    "sha256": "344e69bb1894251b4e032c3b91d989a747491141c3493674d8774e8edccdb628",
+    "lines": 155
+  },
+  {
+    "module": "SerialFour.DoubleSingleAux",
+    "path": "SerialFour/DoubleSingleAux.lean",
+    "sha256": "3a59f2fa56d6605bce2e876e63dc8b5eb81565aa7855aee5ed35ade0fe6129cc",
+    "lines": 145
+  },
+  {
+    "module": "SerialFour.DoubleSingleMain",
+    "path": "SerialFour/DoubleSingleMain.lean",
+    "sha256": "30357f3bcce94036c429c3bde2f479faae5e179e3a4a00b2da59be87292f967d",
+    "lines": 61
+  },
+  {
+    "module": "SerialFour.FinalCertBase",
+    "path": "SerialFour/FinalCertBase.lean",
+    "sha256": "faa3b9ddd266461f7652d52777468d10a494420e96cbc6832cde4fe515ff35f3",
+    "lines": 76
+  },
+  {
+    "module": "SerialFour.FinalDispatch",
+    "path": "SerialFour/FinalDispatch.lean",
+    "sha256": "cbb7cdf35f6743001642f6a518fdeb7d2ea508b7c2a658c821436eb4bb939c77",
+    "lines": 175
+  },
+  {
+    "module": "SerialFour.FinalNormalize",
+    "path": "SerialFour/FinalNormalize.lean",
+    "sha256": "999b90244df267326236f6e9a760a4b98461ee34d612b4f2af332c29996cb5d0",
+    "lines": 139
+  },
+  {
+    "module": "SerialFour.FinalPairCuts",
+    "path": "SerialFour/FinalPairCuts.lean",
+    "sha256": "2f2e72851a2325b8a76b1993c6f571b5b8606434c46c4be9c3a0392808571ce8",
+    "lines": 119
+  },
+  {
+    "module": "SerialFour.FinalPartner",
+    "path": "SerialFour/FinalPartner.lean",
+    "sha256": "94702bc3af94707063155e737c11c957413f41dafa873d9227cc3e39176762ef",
+    "lines": 124
+  },
+  {
+    "module": "SerialFour.FinalPartnerCancel",
+    "path": "SerialFour/FinalPartnerCancel.lean",
+    "sha256": "78c5d2c04918cfbd9158af2198274473b8984efe7fa1c8159479c52cdcb0e2b0",
+    "lines": 72
+  },
+  {
+    "module": "SerialFour.FinalPlaneBasis",
+    "path": "SerialFour/FinalPlaneBasis.lean",
+    "sha256": "1fe22f5eb45b40d309617c01a7919a148924029bc4471f5cee27c1aaa052109d",
+    "lines": 206
+  },
+  {
+    "module": "SerialFour.FinalPlanes",
+    "path": "SerialFour/FinalPlanes.lean",
+    "sha256": "c94652be9e6a4e53cc1e3217943d516ef051bd7969475a00723086c6784b5a6a",
+    "lines": 146
+  },
+  {
+    "module": "SerialFour.FinalRadical",
+    "path": "SerialFour/FinalRadical.lean",
+    "sha256": "67af3c4b014eb69b3e5995e31babd4579c4952b0fb859c7af842cd5237285bd5",
+    "lines": 122
+  },
+  {
+    "module": "SerialFour.FinalZeroCenters",
+    "path": "SerialFour/FinalZeroCenters.lean",
+    "sha256": "ab9dfaa4874f52e1acb744e7c84320e2967c1a5269610d5b21fba75976aff90f",
+    "lines": 156
+  },
+  {
+    "module": "SerialFour.FinalZeroFinish",
+    "path": "SerialFour/FinalZeroFinish.lean",
+    "sha256": "78305b9f4bde668d4b577f71ad23d8b636f0d8a33b409e5076bd06c3bf6d339e",
+    "lines": 112
+  },
+  {
+    "module": "SerialFour.FinalZeroGeometry",
+    "path": "SerialFour/FinalZeroGeometry.lean",
+    "sha256": "50e306f316c96bbdb363678d3de24f60ccc98527d38d3cbceb47c962a2711109",
+    "lines": 168
+  },
+  {
+    "module": "SerialFour.FinalZeroInactive",
+    "path": "SerialFour/FinalZeroInactive.lean",
+    "sha256": "e23af96dc55c6faa9fb40e7908faf7be5b586f831546cf0a07e718bab4cd6713",
+    "lines": 143
+  },
+  {
+    "module": "SerialFour.FinalZeroNormalize",
+    "path": "SerialFour/FinalZeroNormalize.lean",
+    "sha256": "0f5ab8b7a64a42af0f99199ddea004456f9fa80c711ab343a32861bbe58807dc",
+    "lines": 122
+  },
+  {
+    "module": "SerialFour.FinalZeroPartner",
+    "path": "SerialFour/FinalZeroPartner.lean",
+    "sha256": "9d85eb2ca2482a130398ff138d9cb72c185270e10ac045f7e7af242ce380173a",
+    "lines": 179
+  },
+  {
+    "module": "SerialFour.FlagFour",
+    "path": "SerialFour/FlagFour.lean",
+    "sha256": "a040898446740b4dbd9095fc788fe8ca9a3ec05294bc95e429523ab123a872bf",
+    "lines": 223
+  },
+  {
+    "module": "SerialFour.GramConnected",
+    "path": "SerialFour/GramConnected.lean",
+    "sha256": "ad232a805cece7163513be52b5586e033abf418bc8b91cb4fa0089648413eece",
+    "lines": 100
+  },
+  {
+    "module": "SerialFour.LiftNearTight",
+    "path": "SerialFour/LiftNearTight.lean",
+    "sha256": "6d6e3a554e3c1fa5dfebb4297175d0d962ab2423e414e62a385afd306a0b416b",
+    "lines": 158
+  },
+  {
+    "module": "SerialFour.LocalEndpoint",
+    "path": "SerialFour/LocalEndpoint.lean",
+    "sha256": "a0591e79e34fea6e737bd4d0aebc77b6faa55db5748edc7fd16f4f98bccda73e",
+    "lines": 126
+  },
+  {
+    "module": "SerialFour.LocalMatching",
+    "path": "SerialFour/LocalMatching.lean",
+    "sha256": "f66215329dddcc9ae9fa2bca68cdd47527a16b303ecd17a7fe1df4d4a58c9c3c",
+    "lines": 134
+  },
+  {
+    "module": "SerialFour.LocalMono",
+    "path": "SerialFour/LocalMono.lean",
+    "sha256": "0fe4d82f531ea6ba79a570691bd1499cec92db395866aa6de4f2fe72ca69fa81",
+    "lines": 111
+  },
+  {
+    "module": "SerialFour.LocalReciprocal",
+    "path": "SerialFour/LocalReciprocal.lean",
+    "sha256": "f62ff295b013b71d9ca9bc06dd8898af11683880c78332c70918f8b2cd7481cc",
+    "lines": 50
+  },
+  {
+    "module": "SerialFour.LocalSameCenter",
+    "path": "SerialFour/LocalSameCenter.lean",
+    "sha256": "aa8ae656d6f047aea70ec81ea1023f9fa496fd313fd6e38ddd08a6d56785cc86",
+    "lines": 177
+  },
+  {
+    "module": "SerialFour.LowBBase",
+    "path": "SerialFour/LowBBase.lean",
+    "sha256": "dcb9812ea5822bbb5d2baa358e285e06fc53e53169bc64c24558c778dafeb643",
+    "lines": 154
+  },
+  {
+    "module": "SerialFour.LowBFinish",
+    "path": "SerialFour/LowBFinish.lean",
+    "sha256": "6f63c72bdcaec1d6ee24190a3ec82ad9b5e2d858ba477c09e31e93a9319f70ea",
+    "lines": 99
+  },
+  {
+    "module": "SerialFour.MinimalAtoms",
+    "path": "SerialFour/MinimalAtoms.lean",
+    "sha256": "7bd5429cec8fb828d67da359c8953848b6312996d0a6fb9e54b0a3715a13e1d0",
+    "lines": 197
+  },
+  {
+    "module": "SerialFour.MinimumReduction",
+    "path": "SerialFour/MinimumReduction.lean",
+    "sha256": "f5d5476f7109dc1135e5e08b6bd0111a8e4d17c3b13da4648463acd37c42df5e",
+    "lines": 72
+  },
+  {
+    "module": "SerialFour.MonoEndpoint",
+    "path": "SerialFour/MonoEndpoint.lean",
+    "sha256": "777506dbb5155aa9c084171f4051bec96e00418306156ddcd7089c24607f67a3",
+    "lines": 192
+  },
+  {
+    "module": "SerialFour.MonoEndpointFinish",
+    "path": "SerialFour/MonoEndpointFinish.lean",
+    "sha256": "dbd65b117ff59013f7f91715ea5dc7f424ddbd907cf08be87775ef3727d784d2",
+    "lines": 177
+  },
+  {
+    "module": "SerialFour.N2FinalMain",
+    "path": "SerialFour/N2FinalMain.lean",
+    "sha256": "f7f20726f407cac45f1e714d9b99f20e11c490897e263b11abee4cd416cec193",
+    "lines": 47
+  },
+  {
+    "module": "SerialFour.NoPure",
+    "path": "SerialFour/NoPure.lean",
+    "sha256": "d6d913ac29902c4464585862a481ec9ceb3743a4e37f7ab44f7659ae76a132e6",
+    "lines": 34
+  },
+  {
+    "module": "SerialFour.NoPureSingleton",
+    "path": "SerialFour/NoPureSingleton.lean",
+    "sha256": "915aaca1ad1bde8d2652fd73c5be455f6501692799d76b08276e02066ca006fd",
+    "lines": 27
+  },
+  {
+    "module": "SerialFour.NormalizedDoubleBlock",
+    "path": "SerialFour/NormalizedDoubleBlock.lean",
+    "sha256": "17202b5a56ebe6a6055bc1940e43a231ce2b951210c32910620f17ddcd410f25",
+    "lines": 95
+  },
+  {
+    "module": "SerialFour.NormalizedFullCut",
+    "path": "SerialFour/NormalizedFullCut.lean",
+    "sha256": "50372cd8e2fb66bb819895ad15f78d2eb70ac9971e2722c8cfc72d1d6fa6a0cf",
+    "lines": 111
+  },
+  {
+    "module": "SerialFour.NormalizedLowB",
+    "path": "SerialFour/NormalizedLowB.lean",
+    "sha256": "46d0d65fd2aff55406339452bc8c633dc9f593e034adf43610afacbb913620a2",
+    "lines": 72
+  },
+  {
+    "module": "SerialFour.NormalizedRankCut",
+    "path": "SerialFour/NormalizedRankCut.lean",
+    "sha256": "fa33e85276a70e17bd30d5efc6dba795d59c50c3570e96f6a0e211cf5c1c56a9",
+    "lines": 150
+  },
+  {
+    "module": "SerialFour.NormalizedSeparation",
+    "path": "SerialFour/NormalizedSeparation.lean",
+    "sha256": "064ebe31eb73f7172ce6bd6a81d64573b4b9f62acc0e4ff5ab2d504e53135741",
+    "lines": 140
+  },
+  {
+    "module": "SerialFour.OMissingChart",
+    "path": "SerialFour/OMissingChart.lean",
+    "sha256": "5b14652029a193b60416e289f6fb7a0745a85f621362666bd32f7dbc89ebe815",
+    "lines": 184
+  },
+  {
+    "module": "SerialFour.OMissingFinish",
+    "path": "SerialFour/OMissingFinish.lean",
+    "sha256": "d7e2595a07d0d4e37e75bccf898bff6f0116ca3387126796843389390f4ebf8d",
+    "lines": 259
+  },
+  {
+    "module": "SerialFour.OMissingSpan",
+    "path": "SerialFour/OMissingSpan.lean",
+    "sha256": "938f2a816d2c8e3de9fbce148c4edbe4560dafbe020d7ae0733ad6de4abaf169",
+    "lines": 88
+  },
+  {
+    "module": "SerialFour.OMissingViable",
+    "path": "SerialFour/OMissingViable.lean",
+    "sha256": "1391add44b5f57728f9af5cfbee1d361df2ff43618c4fc38a29760b9a28ab198",
+    "lines": 109
+  },
+  {
+    "module": "SerialFour.OSourceComplete",
+    "path": "SerialFour/OSourceComplete.lean",
+    "sha256": "d8c3086d7a73b097c5d5994f4f567b911475232836e330a85c18e1c0ad20c73a",
+    "lines": 97
+  },
+  {
+    "module": "SerialFour.OSourceSink",
+    "path": "SerialFour/OSourceSink.lean",
+    "sha256": "d97802516655e220cfbd6fec0e037406f620e24188519ae03e4fb5961efdd81a",
+    "lines": 70
+  },
+  {
+    "module": "SerialFour.OUnionActual",
+    "path": "SerialFour/OUnionActual.lean",
+    "sha256": "4e5cf1b6dbc13417a8287fa93032ac4db75373eff8ffad9242d1f7e6a9bff541",
+    "lines": 80
+  },
+  {
+    "module": "SerialFour.OUnionLinear",
+    "path": "SerialFour/OUnionLinear.lean",
+    "sha256": "2efd10036cbf8e8c224a5f455eef01e8b5e3746a9e9a39acad98d7cc5a00bece",
+    "lines": 209
+  },
+  {
+    "module": "SerialFour.OmittedGram",
+    "path": "SerialFour/OmittedGram.lean",
+    "sha256": "e24b54eb402c81383c8716f2eca742a3cbd655096de56a12c7133aa6e9552c4a",
+    "lines": 85
+  },
+  {
+    "module": "SerialFour.OmittedOneFinish",
+    "path": "SerialFour/OmittedOneFinish.lean",
+    "sha256": "d95a10448cd857986042a7119b80af33911e4fcd2f45cf3af9b32b6c7860520e",
+    "lines": 151
+  },
+  {
+    "module": "SerialFour.OmittedPivotShape",
+    "path": "SerialFour/OmittedPivotShape.lean",
+    "sha256": "37f3847e0010943c7a66407a1e29c2ca45321869824fe53b7f7fdb11d794fae1",
+    "lines": 116
+  },
+  {
+    "module": "SerialFour.OmittedSpan",
+    "path": "SerialFour/OmittedSpan.lean",
+    "sha256": "1f1ab0f5b18eef6ae3872952af30901893b89436c35133a7cb4c17444e56cddd",
+    "lines": 164
+  },
+  {
+    "module": "SerialFour.OmittedTwoActive",
+    "path": "SerialFour/OmittedTwoActive.lean",
+    "sha256": "b4744a83dfed42a33481193e2979fd65096e8346139082d18f768d07c409770c",
+    "lines": 101
+  },
+  {
+    "module": "SerialFour.OppositePartner",
+    "path": "SerialFour/OppositePartner.lean",
+    "sha256": "132079d83df124077a59ffbb5f113acdc1c0a1ed20aa263ddd0c005fa7142592",
+    "lines": 143
+  },
+  {
+    "module": "SerialFour.OrderedLocal",
+    "path": "SerialFour/OrderedLocal.lean",
+    "sha256": "996f3418a2a9edc5a4c34c60ff4a93a0a5dc13eca7b6ac6f69752abfdfbb3f24",
+    "lines": 117
+  },
+  {
+    "module": "SerialFour.OverlapCut",
+    "path": "SerialFour/OverlapCut.lean",
+    "sha256": "a6404455109c9d2d71ab1bd35ec9a6e09a52463e5769c200a55276a400e326a2",
+    "lines": 107
+  },
+  {
+    "module": "SerialFour.OverlapRange",
+    "path": "SerialFour/OverlapRange.lean",
+    "sha256": "b9beb7d947afae5dcf62760876c98ddcaabbac24e339bf575cba2c7c695b8382",
+    "lines": 120
+  },
+  {
+    "module": "SerialFour.PairArithmetic",
+    "path": "SerialFour/PairArithmetic.lean",
+    "sha256": "abd037e1a5080e50ad469c67fc235cb1daba3db2286523ab1f8a6dca1311fe73",
+    "lines": 251
+  },
+  {
+    "module": "SerialFour.PairChartSymmetry",
+    "path": "SerialFour/PairChartSymmetry.lean",
+    "sha256": "4c2d935b89ea4c175288b082462889beec831889c642da93bdcfd2122570fb47",
+    "lines": 229
+  },
+  {
+    "module": "SerialFour.PairEndpoint",
+    "path": "SerialFour/PairEndpoint.lean",
+    "sha256": "5a8e6046814ac5795fc60e9f323748048a5cab188d4a16bc5ebd362df57d41f9",
+    "lines": 196
+  },
+  {
+    "module": "SerialFour.PairEndpointDet",
+    "path": "SerialFour/PairEndpointDet.lean",
+    "sha256": "32d2ec8a2a3fe08fdc88bd7381e89dde6e55b4db11fd161c632764cf4e653d4f",
+    "lines": 191
+  },
+  {
+    "module": "SerialFour.PairKernel",
+    "path": "SerialFour/PairKernel.lean",
+    "sha256": "8deeeb623bb2addb72bae0c1998a4501741df769cba9454ad58d6b1c2a5dd574",
+    "lines": 317
+  },
+  {
+    "module": "SerialFour.PairMulti",
+    "path": "SerialFour/PairMulti.lean",
+    "sha256": "2c0061105e2a4c4da3118e50dedc383a84dc2acbdd636d38a9d369d95fc74aa9",
+    "lines": 178
+  },
+  {
+    "module": "SerialFour.PairObstruction",
+    "path": "SerialFour/PairObstruction.lean",
+    "sha256": "97858876320b6a4f4d61cf71a3c140e85fcc1f3d8af63fe72c439cbe2b2cfebf",
+    "lines": 153
+  },
+  {
+    "module": "SerialFour.PairPlane",
+    "path": "SerialFour/PairPlane.lean",
+    "sha256": "e4a28bae88e83d859a0d2d8884185f1d206d792d3688beeecb35989e1b3f9080",
+    "lines": 159
+  },
+  {
+    "module": "SerialFour.PairQuotient",
+    "path": "SerialFour/PairQuotient.lean",
+    "sha256": "4d5e3e302ff560bee25ae83b2913c8ffe3d0abaed024169b6a361d0848aee2a4",
+    "lines": 179
+  },
+  {
+    "module": "SerialFour.PairStrong",
+    "path": "SerialFour/PairStrong.lean",
+    "sha256": "4ad3838850e3360c78c50a8ddf6d3c2cee2b4add5d22d1cf42956ae30898b776",
+    "lines": 201
+  },
+  {
+    "module": "SerialFour.PairViable",
+    "path": "SerialFour/PairViable.lean",
+    "sha256": "17dba1123896c764048f0055121208887d1810255fdc786613103fa459c88502",
+    "lines": 82
+  },
+  {
+    "module": "SerialFour.PermSupport",
+    "path": "SerialFour/PermSupport.lean",
+    "sha256": "a82347f4ed24475572e4ba1bb09f7aefaeaaa16f3e2bb9de4fcb9889e69371c1",
+    "lines": 110
+  },
+  {
+    "module": "SerialFour.PermSupportDet",
+    "path": "SerialFour/PermSupportDet.lean",
+    "sha256": "e77228488ab37569cd9cc9a9cc8e4ba5ff5165a5d0d34e0db005dfe0cfec7ca5",
+    "lines": 104
+  },
+  {
+    "module": "SerialFour.Pivot",
+    "path": "SerialFour/Pivot.lean",
+    "sha256": "4a4ebe98691ab40ef9ef9861d262542cbf8ddcba3efc840be371c2abdebd24ba",
+    "lines": 143
+  },
+  {
+    "module": "SerialFour.PrincipalCycle",
+    "path": "SerialFour/PrincipalCycle.lean",
+    "sha256": "813095e2f565c746e1c29bc44e8d37879f47ffee9267e99fb0a3a87713cc7a03",
+    "lines": 155
+  },
+  {
+    "module": "SerialFour.ProjectionActual",
+    "path": "SerialFour/ProjectionActual.lean",
+    "sha256": "85b7ebee95cc3c107c3ad00310bb7fdb7c53a62d4a94560a86623dc984d065a3",
+    "lines": 196
+  },
+  {
+    "module": "SerialFour.ProjectionBorder",
+    "path": "SerialFour/ProjectionBorder.lean",
+    "sha256": "49dcb143940e9dd541713cb3528bd3445305ed11f90fee018d2e6067bac2ae8a",
+    "lines": 94
+  },
+  {
+    "module": "SerialFour.ProjectionCharThree",
+    "path": "SerialFour/ProjectionCharThree.lean",
+    "sha256": "f130c02653228074842bbc5608bcdb9b5e9882b1e78c495d729c29fccc2fd9f2",
+    "lines": 115
+  },
+  {
+    "module": "SerialFour.ProjectionPair",
+    "path": "SerialFour/ProjectionPair.lean",
+    "sha256": "45a1c29e3221c3d7c8a9fda9604aa396b0c9ebd864b4839f64c206dda77a2ab5",
+    "lines": 71
+  },
+  {
+    "module": "SerialFour.RankThree",
+    "path": "SerialFour/RankThree.lean",
+    "sha256": "16828fbef3b1186151926b5361187aa152e5f729c18c56809e144d8d9adf244f",
+    "lines": 185
+  },
+  {
+    "module": "SerialFour.RankThreeAllField",
+    "path": "SerialFour/RankThreeAllField.lean",
+    "sha256": "764f90e356f237bdd378e97eebd5366945a7d12b97603a6412855d37ab54a8ca",
+    "lines": 65
+  },
+  {
+    "module": "SerialFour.RankThreeDense",
+    "path": "SerialFour/RankThreeDense.lean",
+    "sha256": "3ffda618c8f0f0b6905d649eb35d61319d49b5e0c60e03b2b5ed5d03678bc077",
+    "lines": 121
+  },
+  {
+    "module": "SerialFour.RankThreeDenseFinish",
+    "path": "SerialFour/RankThreeDenseFinish.lean",
+    "sha256": "f776bcd05f653e615c5316470d18f5756d48b66a05a5cd126861627940df4cfb",
+    "lines": 122
+  },
+  {
+    "module": "SerialFour.RankThreeFlag",
+    "path": "SerialFour/RankThreeFlag.lean",
+    "sha256": "bd2f9b411a1c10fc53b6eaf427cc68992b17a4bcf665447fde3b3ed50afd6bf4",
+    "lines": 159
+  },
+  {
+    "module": "SerialFour.RankThreePairShape",
+    "path": "SerialFour/RankThreePairShape.lean",
+    "sha256": "4f34eff937d3b2ce4f5ec3822ab7ed66569b2ea80d99088a8230084ee842b1e9",
+    "lines": 136
+  },
+  {
+    "module": "SerialFour.RankThreeResidualAlgebra",
+    "path": "SerialFour/RankThreeResidualAlgebra.lean",
+    "sha256": "45985e53ce14e0747593b3fe3e315941c4bece57ac18b0b19c6342a75ed322dd",
+    "lines": 101
+  },
+  {
+    "module": "SerialFour.RankThreeTraceZero",
+    "path": "SerialFour/RankThreeTraceZero.lean",
+    "sha256": "8a29860862189ffaac2e4ac6985a7c90a2f872dbc9a2d95a6528e9d7d10f8d6e",
+    "lines": 169
+  },
+  {
+    "module": "SerialFour.RankThreeTracefreeCompatible",
+    "path": "SerialFour/RankThreeTracefreeCompatible.lean",
+    "sha256": "2a4747ba9d3f246079e669523cf0560106a2c96107fe82bab8f977f1227db98f",
+    "lines": 105
+  },
+  {
+    "module": "SerialFour.RankTwo",
+    "path": "SerialFour/RankTwo.lean",
+    "sha256": "b68a69d6b5a19be657f68d07f7c1b310e31b8830b7d5d921ccae8e544beb5274",
+    "lines": 189
+  },
+  {
+    "module": "SerialFour.RankTwoNoCompatible",
+    "path": "SerialFour/RankTwoNoCompatible.lean",
+    "sha256": "610da769f431e62cbcf78a7af819614c4fd21fa7cea3cca09cc31499f4865244",
+    "lines": 164
+  },
+  {
+    "module": "SerialFour.RawNearTight",
+    "path": "SerialFour/RawNearTight.lean",
+    "sha256": "5b2289eb62395cd2072719d0da4b2a46f9145292964c098b98b50ff1bce0f265",
+    "lines": 188
+  },
+  {
+    "module": "SerialFour.RawRankCut",
+    "path": "SerialFour/RawRankCut.lean",
+    "sha256": "2183377e009daa7245353ad1dab466f7711050b841858a762fe940200adf4d84",
+    "lines": 153
+  },
+  {
+    "module": "SerialFour.RowChart",
+    "path": "SerialFour/RowChart.lean",
+    "sha256": "2708e4bb98d2c4e2a339acf82c4c0756b970361dc76bdc0159132a8352c61dc5",
+    "lines": 141
+  },
+  {
+    "module": "SerialFour.SafeCharFour",
+    "path": "SerialFour/SafeCharFour.lean",
+    "sha256": "35c1e0cbc7fbba57b4b9e6b0c05388ed69a9502f58b6878f6ad01e083eb7c4b1",
+    "lines": 79
+  },
+  {
+    "module": "SerialFour.SameCenterMain",
+    "path": "SerialFour/SameCenterMain.lean",
+    "sha256": "fdf159a63cbd08ca3f3ac90e003fc55c7d9b29157a18a562e7c15dde4ad7e824",
+    "lines": 151
+  },
+  {
+    "module": "SerialFour.SameContribBase",
+    "path": "SerialFour/SameContribBase.lean",
+    "sha256": "41f7a037ba438925a64928e55fcd5058448e938c6d30e107b01a3c3f8bbfc04d",
+    "lines": 319
+  },
+  {
+    "module": "SerialFour.SameContribMix",
+    "path": "SerialFour/SameContribMix.lean",
+    "sha256": "ff4eb05529088d16d4dc81f2f5230be2c0f43913df48bb83c56f58cd233e52ac",
+    "lines": 228
+  },
+  {
+    "module": "SerialFour.SameContribO",
+    "path": "SerialFour/SameContribO.lean",
+    "sha256": "674d70d89d5b4df597c5efa35a3607267cda8dd68258d1a37d3796c261499665",
+    "lines": 218
+  },
+  {
+    "module": "SerialFour.SameDual",
+    "path": "SerialFour/SameDual.lean",
+    "sha256": "11af903ead2e0784748b8f507b4b784c55d291d7c3cd2bee80e3b2a9b0cc1f15",
+    "lines": 199
+  },
+  {
+    "module": "SerialFour.SameFrame",
+    "path": "SerialFour/SameFrame.lean",
+    "sha256": "2bdbdcbe4aee441399ebf5ee2c6a38a304a223b26550b068b075a6ae6e097d78",
+    "lines": 197
+  },
+  {
+    "module": "SerialFour.SamePureReduce",
+    "path": "SerialFour/SamePureReduce.lean",
+    "sha256": "68b3f65c4d8c5977e26124c0faa50ee2332354d6c76e5b205c9b095d8b8610a1",
+    "lines": 212
+  },
+  {
+    "module": "SerialFour.SameScale",
+    "path": "SerialFour/SameScale.lean",
+    "sha256": "c98983e52fc9eef75fa7055a9f1db406e4ce0e95de5000387a1e9b4bf2a16ec7",
+    "lines": 212
+  },
+  {
+    "module": "SerialFour.SameTests",
+    "path": "SerialFour/SameTests.lean",
+    "sha256": "2ed335c8f9ae618b2a807a21254a0fd770f720c169425ef4d6601ec06e6bab93",
+    "lines": 96
+  },
+  {
+    "module": "SerialFour.SchurLift",
+    "path": "SerialFour/SchurLift.lean",
+    "sha256": "1306114e5305310749ef5f6967d34b915dad4899430175e9bf6cd14257cbf826",
+    "lines": 172
+  },
+  {
+    "module": "SerialFour.SharpFields",
+    "path": "SerialFour/SharpFields.lean",
+    "sha256": "92c406cf0d9086b40a07485e8c2d39b25d99f40d28a645546066f18c8719ce21",
+    "lines": 174
+  },
+  {
+    "module": "SerialFour.SingletonChart",
+    "path": "SerialFour/SingletonChart.lean",
+    "sha256": "962b97b95334febf7c5c01787116896c7a5215f2cb884d076589e1c214de8317",
+    "lines": 132
+  },
+  {
+    "module": "SerialFour.SingletonCycleTypes",
+    "path": "SerialFour/SingletonCycleTypes.lean",
+    "sha256": "eb93e15fc7c2daa74a2a27f1999621021197a815263a7ae3f0401b237c5642fb",
+    "lines": 24
+  },
+  {
+    "module": "SerialFour.SingletonMain",
+    "path": "SerialFour/SingletonMain.lean",
+    "sha256": "5c9a695974482a6bc8879edd19bf300dcc063784dfae436b5ac50272555043c1",
+    "lines": 49
+  },
+  {
+    "module": "SerialFour.SingletonPlane",
+    "path": "SerialFour/SingletonPlane.lean",
+    "sha256": "d908dcf5a847cb70659949c6ee2875cb12df2ad6d00b7d392c20a071140daf6f",
+    "lines": 97
+  },
+  {
+    "module": "SerialFour.SingletonRep",
+    "path": "SerialFour/SingletonRep.lean",
+    "sha256": "a0c1a0a619dc7c389041933613c752c800189dcda8172bdec1540123bc006ad2",
+    "lines": 49
+  },
+  {
+    "module": "SerialFour.SingletonRules",
+    "path": "SerialFour/SingletonRules.lean",
+    "sha256": "428e4f2576ff35e946e50a0856d336c2155721c480f6c02f36f89971f06bee30",
+    "lines": 94
+  },
+  {
+    "module": "SerialFour.SingletonSupport",
+    "path": "SerialFour/SingletonSupport.lean",
+    "sha256": "9f6c1f1e5dcc1c18d39ae6ee17392dcefc5dbef9003ac639f7ec59aa0d5ed85e",
+    "lines": 50
+  },
+  {
+    "module": "SerialFour.SingletonThreeFunctions",
+    "path": "SerialFour/SingletonThreeFunctions.lean",
+    "sha256": "1b31a4e9067cf09a29a0048e1422a4d756c308721ed875197306e24d9fb41395",
+    "lines": 24
+  },
+  {
+    "module": "SerialFour.SingletonTypeLists",
+    "path": "SerialFour/SingletonTypeLists.lean",
+    "sha256": "bd13afd13fc5af6734ded7a3bbcddf8ae9a69635875200ab161910feeaa914d4",
+    "lines": 193
+  },
+  {
+    "module": "SerialFour.SingletonTypes",
+    "path": "SerialFour/SingletonTypes.lean",
+    "sha256": "85cb4813a8b9f070a14fbc70f1b8fecfd7450bc959be31c543aff21b0c02de25",
+    "lines": 26
+  },
+  {
+    "module": "SerialFour.Source23Coordinates",
+    "path": "SerialFour/Source23Coordinates.lean",
+    "sha256": "90cccaa52559313fc8bc906abe112f1ced556c8d64c38cb129c83be1a70d9062",
+    "lines": 137
+  },
+  {
+    "module": "SerialFour.Source23Cycles",
+    "path": "SerialFour/Source23Cycles.lean",
+    "sha256": "f00049a8881d26220b9fe7e471ed50c41b70f866054b8ba8c02c424091303883",
+    "lines": 210
+  },
+  {
+    "module": "SerialFour.Source23Main",
+    "path": "SerialFour/Source23Main.lean",
+    "sha256": "b09d238ab00e6b4366ecfae47c7cf4e5e89ddcc1f957a1545f0c217d4aae9f50",
+    "lines": 105
+  },
+  {
+    "module": "SerialFour.Source23PureR",
+    "path": "SerialFour/Source23PureR.lean",
+    "sha256": "6378a9c000df7bd3aefbb997321c20c27d86a944839819bba4fea12feb3806b3",
+    "lines": 142
+  },
+  {
+    "module": "SerialFour.Source23Quotient",
+    "path": "SerialFour/Source23Quotient.lean",
+    "sha256": "19d3ec49080f7da290da977ade38094af2d8bce7275315435212beb6c839b287",
+    "lines": 183
+  },
+  {
+    "module": "SerialFour.Source23Viable",
+    "path": "SerialFour/Source23Viable.lean",
+    "sha256": "655bf8471ed1ae3d287ebe421be11a487b0acef6447bb9bbfcd7d21766da378f",
+    "lines": 2
+  },
+  {
+    "module": "SerialFour.Source32Bridge",
+    "path": "SerialFour/Source32Bridge.lean",
+    "sha256": "cc452bf0903482bbdec83f113f3b82675aea451cd4ee629cc500eeaa6a478ab2",
+    "lines": 205
+  },
+  {
+    "module": "SerialFour.Source32Centered",
+    "path": "SerialFour/Source32Centered.lean",
+    "sha256": "83d8dba84cdeab5ab7cba0ed07991a4072fcdf379051a101bc5bc0f65da33a0d",
+    "lines": 245
+  },
+  {
+    "module": "SerialFour.Source32CharThreeMass",
+    "path": "SerialFour/Source32CharThreeMass.lean",
+    "sha256": "775e88bf031c3f8d86db46a462a741dae2e5760636d7851292c3e46d7f4ee888",
+    "lines": 75
+  },
+  {
+    "module": "SerialFour.Source32Coordinates",
+    "path": "SerialFour/Source32Coordinates.lean",
+    "sha256": "fe62892a416b306f9b8ed9afe905b9fa096b2f1e665d5f4dcecb5f563e0ea46c",
+    "lines": 171
+  },
+  {
+    "module": "SerialFour.Source32Cycle",
+    "path": "SerialFour/Source32Cycle.lean",
+    "sha256": "f27bf99eb9bad9ddf8de707916b97adb76c252c4d915512df243516ecedcc5ff",
+    "lines": 228
+  },
+  {
+    "module": "SerialFour.Source32Finish",
+    "path": "SerialFour/Source32Finish.lean",
+    "sha256": "9dad7cc250eef859fef3866cdcd8e41ac5d52024a1587d2cb4ebc95a30e9a45f",
+    "lines": 226
+  },
+  {
+    "module": "SerialFour.Source32Main",
+    "path": "SerialFour/Source32Main.lean",
+    "sha256": "2ad65178b3a0ca1f173db0d4377c3f4de0a578639cf86649ade1cbdb2999c818",
+    "lines": 102
+  },
+  {
+    "module": "SerialFour.Source32NoCycle",
+    "path": "SerialFour/Source32NoCycle.lean",
+    "sha256": "fd978ad20f6dba40532e8338a94603275b4b8ed2d3fefa0e13a2957a6d14facc",
+    "lines": 154
+  },
+  {
+    "module": "SerialFour.Source32NoN",
+    "path": "SerialFour/Source32NoN.lean",
+    "sha256": "40aa4352c1e23ed59bbaeeeeee6e9eb2e8b2a8fd45f7e878acd21a89a300353d",
+    "lines": 205
+  },
+  {
+    "module": "SerialFour.Source32PropertiesCycle",
+    "path": "SerialFour/Source32PropertiesCycle.lean",
+    "sha256": "89717b18248e4a05c4c9add37879a487cbba6d096557e5e4cb29831123a511b3",
+    "lines": 58
+  },
+  {
+    "module": "SerialFour.Source32Separator",
+    "path": "SerialFour/Source32Separator.lean",
+    "sha256": "7794eba07d0e6e0b267e106a71a652605d0f21ed8e35b27f6ee9a8e0eebcae56",
+    "lines": 104
+  },
+  {
+    "module": "SerialFour.Source32TracedK",
+    "path": "SerialFour/Source32TracedK.lean",
+    "sha256": "e60ec08903d1b14ba7cbb040f86ba76e35d90992b720b099c2f14858c9fdadd9",
+    "lines": 144
+  },
+  {
+    "module": "SerialFour.Source33Active",
+    "path": "SerialFour/Source33Active.lean",
+    "sha256": "1b95652e778a46a7aeceb19150354c925a12a4fa75f3f461f68eef8878ccd9c1",
+    "lines": 99
+  },
+  {
+    "module": "SerialFour.Source33BadR",
+    "path": "SerialFour/Source33BadR.lean",
+    "sha256": "de965556d42d84601d1620cbcfc94749b9ce0876d26318305e4643393151792e",
+    "lines": 90
+  },
+  {
+    "module": "SerialFour.Source33BadRWitness",
+    "path": "SerialFour/Source33BadRWitness.lean",
+    "sha256": "538a82e10e51d78defc4570548ee76b090f5e79d5e21a7e2d209675cf9c12229",
+    "lines": 101
+  },
+  {
+    "module": "SerialFour.Source33Coordinates",
+    "path": "SerialFour/Source33Coordinates.lean",
+    "sha256": "121112def4ecaa4d37bf225d651d8bcf3d4cfb97f7ed56604250240d450871d6",
+    "lines": 109
+  },
+  {
+    "module": "SerialFour.Source33CutSaturation",
+    "path": "SerialFour/Source33CutSaturation.lean",
+    "sha256": "e0a46c1317b3f51215fc741a2ea31aa8da6112dfe0296cf66ffb286ad2db9e8d",
+    "lines": 119
+  },
+  {
+    "module": "SerialFour.Source33Finish",
+    "path": "SerialFour/Source33Finish.lean",
+    "sha256": "1f954aa1a9277eeb6ded29ca333dfd519890df1cf69bd37fc3cac7e2200c4b03",
+    "lines": 119
+  },
+  {
+    "module": "SerialFour.Source33KindK",
+    "path": "SerialFour/Source33KindK.lean",
+    "sha256": "5090b40a8318b9550077d68edd057234276022a00c3024717fe7394cde1e9b6d",
+    "lines": 152
+  },
+  {
+    "module": "SerialFour.Source33KindKCycle",
+    "path": "SerialFour/Source33KindKCycle.lean",
+    "sha256": "b720f0e884feedb91b9c35bf0f345d5e7e2670174a6dda57fcb09825f90c1208",
+    "lines": 82
+  },
+  {
+    "module": "SerialFour.Source33KindKFinish",
+    "path": "SerialFour/Source33KindKFinish.lean",
+    "sha256": "b30ff02d41962455465f6e67ff76fe9cff43f5209322aa8ef0ea92673982d033",
+    "lines": 131
+  },
+  {
+    "module": "SerialFour.Source33KindS",
+    "path": "SerialFour/Source33KindS.lean",
+    "sha256": "7789604f335b8167960d59a3efee38283ff8e704ff99fbea0ae238268247ce96",
+    "lines": 155
+  },
+  {
+    "module": "SerialFour.Source33KindSFinish",
+    "path": "SerialFour/Source33KindSFinish.lean",
+    "sha256": "5a965f9d1f4021837d59f269c959eb1114a39953e54fdd2704f24c5f3d58d10e",
+    "lines": 196
+  },
+  {
+    "module": "SerialFour.Source33KindSTrace",
+    "path": "SerialFour/Source33KindSTrace.lean",
+    "sha256": "ff1ab26db97918367130b100a5856db455ab3f8e36267ebbb751083a2997cd70",
+    "lines": 19
+  },
+  {
+    "module": "SerialFour.Source33LClosure",
+    "path": "SerialFour/Source33LClosure.lean",
+    "sha256": "e02bfa5532cdd6c3ebb9ea63eff461488e5486091bd27eace6b74d7e72230b2e",
+    "lines": 169
+  },
+  {
+    "module": "SerialFour.Source33Main",
+    "path": "SerialFour/Source33Main.lean",
+    "sha256": "8600a2fd9e155bdb60fc6ca4fa773005ee7c01f1dd4646175d512d14d6f077cb",
+    "lines": 60
+  },
+  {
+    "module": "SerialFour.Source33Mandatory",
+    "path": "SerialFour/Source33Mandatory.lean",
+    "sha256": "512f74f4f96bccc63b13308a0789adab27a4f8e8223fd841e0ae075fbec56f10",
+    "lines": 104
+  },
+  {
+    "module": "SerialFour.Source33Mirror",
+    "path": "SerialFour/Source33Mirror.lean",
+    "sha256": "6ca814862e4412d3fafd991a5f4561a05f530c3680a7282a95c4b7bfefd2104f",
+    "lines": 138
+  },
+  {
+    "module": "SerialFour.Source33NeutralGeometry",
+    "path": "SerialFour/Source33NeutralGeometry.lean",
+    "sha256": "a61327170e01d267c7a86b76461ba121744da31fec376829c92fc4bc8018064a",
+    "lines": 118
+  },
+  {
+    "module": "SerialFour.Source33NoRB2",
+    "path": "SerialFour/Source33NoRB2.lean",
+    "sha256": "ad81a909962a8751ea0fba12f029738f5acb4358937583b278170eacc2a1f266",
+    "lines": 136
+  },
+  {
+    "module": "SerialFour.Source33PureCycle",
+    "path": "SerialFour/Source33PureCycle.lean",
+    "sha256": "b693508b243ec77d100f4b34e92eb12794839928d12bcdc44dc8993286ca6637",
+    "lines": 138
+  },
+  {
+    "module": "SerialFour.Source33PureR",
+    "path": "SerialFour/Source33PureR.lean",
+    "sha256": "5f4922af6d98d0a577fffce35586e0f6970421b8c3250dcef6e6579eb15490aa",
+    "lines": 115
+  },
+  {
+    "module": "SerialFour.Source33RCut",
+    "path": "SerialFour/Source33RCut.lean",
+    "sha256": "9e773dd0c43fa1565a366fff438f0424b916b11635444548aa664ef1d8c29acf",
+    "lines": 244
+  },
+  {
+    "module": "SerialFour.Source33RCutPick",
+    "path": "SerialFour/Source33RCutPick.lean",
+    "sha256": "210cc8f321f905c29315e5860c3e005a28a0e5c26db4ca7d819858ab88ddc316",
+    "lines": 112
+  },
+  {
+    "module": "SerialFour.Source33Star",
+    "path": "SerialFour/Source33Star.lean",
+    "sha256": "f4a37cb27a78bace911c2e3fef45593e871ef6f69a2802f7da5d5ed65b803513",
+    "lines": 149
+  },
+  {
+    "module": "SerialFour.Source33Types",
+    "path": "SerialFour/Source33Types.lean",
+    "sha256": "7ed50d877f0953934c4eb0fa06111e7facaf68ae839a5a48e4107207765872b3",
+    "lines": 106
+  },
+  {
+    "module": "SerialFour.SourceO22",
+    "path": "SerialFour/SourceO22.lean",
+    "sha256": "fd2f57883561c8b4c6dfcf15b2729d1413c29546b8ce22b2943ec31e10895c94",
+    "lines": 76
+  },
+  {
+    "module": "SerialFour.SplitCut",
+    "path": "SerialFour/SplitCut.lean",
+    "sha256": "9fe362434f7c0b37514ee7605d910d2c9840686d2690c6eba8c65772f8210e68",
+    "lines": 157
+  },
+  {
+    "module": "SerialFour.SplitFrame",
+    "path": "SerialFour/SplitFrame.lean",
+    "sha256": "bcb9383a26d2dfe86a75f9b0b6c0645d0b767f2e904345072b3285d999ecaa7b",
+    "lines": 122
+  },
+  {
+    "module": "SerialFour.SplitMain",
+    "path": "SerialFour/SplitMain.lean",
+    "sha256": "2e9b96b43e68ec898465925b9dedaf9600377501a086c97e695ac86f85db1bf9",
+    "lines": 93
+  },
+  {
+    "module": "SerialFour.SplitMix",
+    "path": "SerialFour/SplitMix.lean",
+    "sha256": "980fdd78d36e781c94465763e41f0517938b47c30d4132b3667d2746d806bca7",
+    "lines": 97
+  },
+  {
+    "module": "SerialFour.SplitNoMix",
+    "path": "SerialFour/SplitNoMix.lean",
+    "sha256": "ce8d25e24bafefb579f5f17c1ca4d5b76aba026c2a7ae7d003d8f32aa2b1e961",
+    "lines": 85
+  },
+  {
+    "module": "SerialFour.SplitSingleton",
+    "path": "SerialFour/SplitSingleton.lean",
+    "sha256": "8aee856f7a3dc2b28bfc52f809b9c23794173a8f4d901f5fedb7ca84a2f7bec5",
+    "lines": 113
+  },
+  {
+    "module": "SerialFour.TightGram",
+    "path": "SerialFour/TightGram.lean",
+    "sha256": "6108ec13edbd3819da7343cfa388e5a7345da26d52720be261d3cc4dc09afdcd",
+    "lines": 114
+  },
+  {
+    "module": "SerialFour.TightProjection",
+    "path": "SerialFour/TightProjection.lean",
+    "sha256": "5325ceb042abdc0008f7ed8c41c529c40a20298db6765df05e7914d3cbfa56ac",
+    "lines": 133
+  },
+  {
+    "module": "SerialFour.TraceEndpoint",
+    "path": "SerialFour/TraceEndpoint.lean",
+    "sha256": "cbf99e1b43eb5d0c8ba182caab1ba9359b4810b4344e8f8c81d429545e82cacc",
+    "lines": 90
+  },
+  {
+    "module": "SerialFour.TraceFreePairViable",
+    "path": "SerialFour/TraceFreePairViable.lean",
+    "sha256": "785f9aca5953a4571c8be144eaed00fc0ff699da21728ba768c21fe401977f62",
+    "lines": 193
+  },
+  {
+    "module": "SerialFour.TracedRank",
+    "path": "SerialFour/TracedRank.lean",
+    "sha256": "c5711a2dd7eab9a1dc5836089f2630abb1ae51607b0ae179b7f5a45706153db7",
+    "lines": 135
+  },
+  {
+    "module": "SerialFour.TripleEndpoint",
+    "path": "SerialFour/TripleEndpoint.lean",
+    "sha256": "9fc61d8a413444bde1b2dc943a045b43d78d556f4f67a407353355ee9b4eeba9",
+    "lines": 119
+  },
+  {
+    "module": "SerialFour.TripleResidual",
+    "path": "SerialFour/TripleResidual.lean",
+    "sha256": "597f0cda893a0250f158995e4fe9273147927596df6839b4c13441677109e6aa",
+    "lines": 158
+  },
+  {
+    "module": "SerialFour.TripleRows",
+    "path": "SerialFour/TripleRows.lean",
+    "sha256": "dc2046bc947ad2b6a65eb0fa81fdc87f3fcad890fb890def82e07e72c12b6ad5",
+    "lines": 67
+  },
+  {
+    "module": "SerialFour.TwoOmitted",
+    "path": "SerialFour/TwoOmitted.lean",
+    "sha256": "128967f8c82ed53b65b2adc598607410ff243be44d6dd89b74ffc843006c8130",
+    "lines": 170
+  },
+  {
+    "module": "SerialFour.TwoOmittedUnique",
+    "path": "SerialFour/TwoOmittedUnique.lean",
+    "sha256": "0042490023cdeda4cb37ec5b0c0109384d3ec221026be18cab2499e1224a1b4c",
+    "lines": 166
+  }
+]

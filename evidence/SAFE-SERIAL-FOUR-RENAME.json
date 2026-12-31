@@ -1,0 +1,1829 @@
+{
+  "transform": "token SerialFour -> SafeSerialFour, round-trip verified",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "shared_exact_exchange": [
+    {
+      "file": "ExactExchange/Augment.lean",
+      "sha256": "0d869badd737269e1fc92e24b5125aec1651f0f33f4993ff873276db07901873"
+    },
+    {
+      "file": "ExactExchange/BasisTransition.lean",
+      "sha256": "5d0418f952cc35f1e718c3fa1984101f02d30698c8b4d6f3058b61d6ac5c8e89"
+    },
+    {
+      "file": "ExactExchange/CauchyBinet.lean",
+      "sha256": "c190cf75b687347c6e46b7d780d0ac250c4dcb7b2ff9e0d1b46c1d8f31a1f164"
+    },
+    {
+      "file": "ExactExchange/CommonMinor.lean",
+      "sha256": "53d3393cc11e051b327cb8db68fd3563dd53aa9b135f6e24a8805db0ce2b6e55"
+    },
+    {
+      "file": "ExactExchange/ExchangeCore.lean",
+      "sha256": "03adb15a835b0c377ba5700732a962cb28923e63271c83e8f71b4521434bbd09"
+    },
+    {
+      "file": "ExactExchange/KernelBlock.lean",
+      "sha256": "4954637b60742d04d1c50d1b2065a2cd73031f501c6e2d860a3584523a869a6c"
+    },
+    {
+      "file": "ExactExchange/LiftActual.lean",
+      "sha256": "b2d2e56fb2293b738249085f82ce45c65bf45cf743cd12a016b37bdd10c1d5b1"
+    },
+    {
+      "file": "ExactExchange/LiftLabels.lean",
+      "sha256": "e218fb9ebb3795d924abae0dada0b1b7f744280631705fce7dc79148646ac6e8"
+    },
+    {
+      "file": "ExactExchange/LiftMatrices.lean",
+      "sha256": "3c28ad305e72a57b1617ccbf4470d9c6daa00561430581dd390b67cdba586902"
+    },
+    {
+      "file": "ExactExchange/Normalized.lean",
+      "sha256": "bf78f73be141305f76f8f33130a11e8e55f1b7d24ff8411a4dfc7b213ecf81bc"
+    },
+    {
+      "file": "ExactExchange/NormalizedGap.lean",
+      "sha256": "88d16127c0fc8f8b5f12944f245e4ecad277d205f1f325e7f75cc8bf700e2524"
+    },
+    {
+      "file": "ExactExchange/Reach.lean",
+      "sha256": "e063727e0615e589c155b5342408fbe76868be4787eb8a88e245f8549d54e4de"
+    },
+    {
+      "file": "ExactExchange/SignatureRank.lean",
+      "sha256": "160750f4d7b0fc3f4ab68b2ee21fe07fbe2a65ae95a6fd788f93c76cfd103a5c"
+    },
+    {
+      "file": "ExactExchange/WitnessNormalize.lean",
+      "sha256": "16b8a76e72368f4727df94f3ddb54c4b7a17c4d706202818033d41301af95c4d"
+    }
+  ],
+  "renamed_sources": [
+    {
+      "source": "SerialFour/ActiveCollapse.lean",
+      "destination": "SafeSerialFour/ActiveCollapse.lean",
+      "source_sha256": "591a32ac39c68bcc06bdbcecdd902c52aa097073d71ace4e656d93ed464ca471",
+      "renamed_sha256": "e438c1f01c6e7b0b527032acef38c466125a3c320f1363caa5c07639d0935514",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/ActiveFourCanonical.lean",
+      "destination": "SafeSerialFour/ActiveFourCanonical.lean",
+      "source_sha256": "be7c65c73b2659dcb896401077f8c49760e17ab6f871dd7b98fec6633385fea4",
+      "renamed_sha256": "82cc17bdfeaaecb30afb21a2c4ab093de22ce441df0cf4d19909ad835e2e94c4",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/ActiveFourCert.lean",
+      "destination": "SafeSerialFour/ActiveFourCert.lean",
+      "source_sha256": "1676739cd000b9340e953431b2dc94e7a31141ed5a6955b1cedda5fc8572da05",
+      "renamed_sha256": "651e5b2caeabde36d3da677bb5f660cb38c9c4e750b3b801d3126513b95cd3cb",
+      "renamed_token_count": 15
+    },
+    {
+      "source": "SerialFour/ActiveFourCertBase.lean",
+      "destination": "SafeSerialFour/ActiveFourCertBase.lean",
+      "source_sha256": "de8b3e8b806f9842d919597aa435ffff0cec2f3cafd7265d49850cec9e031d8f",
+      "renamed_sha256": "d43f18a3e36dd2f1a2573dd077dff8bf4e067375f4c6edd2ef07012030e492ae",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck00.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck00.lean",
+      "source_sha256": "dabfa057d3de6ad49097d757de150a71454124dbc28634c649657ffb16d0f60a",
+      "renamed_sha256": "edd4d79109c27c854ddffad4447d28c7933cd474cd4b9788a278d7322172ec34",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck01.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck01.lean",
+      "source_sha256": "d31076683a6904cdf16dabeec60093cd734edb54b7fc9bbc0c03cee7430a9dea",
+      "renamed_sha256": "0e1be1ffeea5dc023ef683aeef69108661586bd4d485bdc180c8c1ff24058767",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck02.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck02.lean",
+      "source_sha256": "6ffd1dde07e570625e436ec5325f8fc0a75266fc11031a504c9e6a6566363f71",
+      "renamed_sha256": "a0ac121f3bad7139fdba784762c6cb0150e95b89138e26d0a911ab5b493d541c",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck03.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck03.lean",
+      "source_sha256": "86046942462e0439553d0875fc226a00e04e07ce59d02479b7f304de076b5324",
+      "renamed_sha256": "e001f9aeff3b39cb4fa981d2cb0264459732fd42d7e2d71d0762c47df916c6ff",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck10.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck10.lean",
+      "source_sha256": "77bf9ee289d287082bd04bb10b45c1ad39d76674bc28f63da36332d8a1e35b16",
+      "renamed_sha256": "163eddeda35aa1395fe21dad4e11524bb148480f01decdcc16f03d97ab425b39",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck11.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck11.lean",
+      "source_sha256": "371d1db7e192a8f21e3f9544f2d638ee9e183ae4ec192e7460179b633f1682a5",
+      "renamed_sha256": "1be69b05b7a029afea96c43801255e998b72cd9b2644be6a42ec289e1b455ec9",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck12.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck12.lean",
+      "source_sha256": "55aad9b2819f2395ed95cbbd8e74ebfdf3fd76e4be41cfec8ae24e41eb4d0664",
+      "renamed_sha256": "5da8fefae1cdf6b4b16ba8eb513d1c7f539f511023d26d71b8a51af9c5033dfb",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck13.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck13.lean",
+      "source_sha256": "83b246a4ddf6dd2626cc2f5c3370851a761a4ef3fea468c3de56c1d1a996849a",
+      "renamed_sha256": "511081ee2af6560b0dc80d54a5c21ece18313fb3d55d7b8dbd5928d37a30d406",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck20.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck20.lean",
+      "source_sha256": "454d4e958fd4180473238fe56967dd93b19c04cd73daa783606159c02eb787d9",
+      "renamed_sha256": "c51285049d72bb54ee5d49e5e66c2ca7cff3d461c5278648e57d40a88e9d30a5",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck21.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck21.lean",
+      "source_sha256": "5e03e12f8a3047355cf0e2646d8db2fb0294fa27a1366b68a1bc3c07b0dd3470",
+      "renamed_sha256": "03a90598289dcb3e8a4de479b6b1ffb113744ca95824fede98c88fb1c328bf0d",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck22.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck22.lean",
+      "source_sha256": "4f0547b8e6a3f4cc2f4f8b75d1297e230b7025b60b10b018c7aab829d31764d8",
+      "renamed_sha256": "8956cc672b0c4fae861db60f08f1b56c9b4e3ec5a67d4090fb34b5f5ead200de",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourCheck23.lean",
+      "destination": "SafeSerialFour/ActiveFourCheck23.lean",
+      "source_sha256": "03f9ce507b08bf38e63309c3cc3c104bd993d3406eab015544348c8dbe204b84",
+      "renamed_sha256": "1f0e03fb4baaf034f7163a259aa9263e4b9a2c52c53c6ed3b5aeed3fba699da7",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveFourConditions.lean",
+      "destination": "SafeSerialFour/ActiveFourConditions.lean",
+      "source_sha256": "57e3d44cf3eb73923146b3c53f491768c7207f924c978af2c4fc3de5e336e63b",
+      "renamed_sha256": "82c11e5875b8d8997d3b31e958d16f61b1f7b83a5b908b0cc527f28d43335e0c",
+      "renamed_token_count": 10
+    },
+    {
+      "source": "SerialFour/ActiveFourMain.lean",
+      "destination": "SafeSerialFour/ActiveFourMain.lean",
+      "source_sha256": "b90387eaa46a4ae3928e24fbfa69669f480ca894cdfcf97d746d8f6b0385167e",
+      "renamed_sha256": "a135715be20fc211be011815a13f2ff6f6cb3c5c75cab0d2eea79dbaf030c0f4",
+      "renamed_token_count": 10
+    },
+    {
+      "source": "SerialFour/ActiveFourMasks.lean",
+      "destination": "SafeSerialFour/ActiveFourMasks.lean",
+      "source_sha256": "7f691960301efb77bd37a66e77e99bef918b77651bc5a2d23757b481174c4d68",
+      "renamed_sha256": "a44852969bf08fc3742cfdab1210f091e05e569e4ef8211d4c8a41b74ae3ae3e",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/ActiveFourMasksTwo.lean",
+      "destination": "SafeSerialFour/ActiveFourMasksTwo.lean",
+      "source_sha256": "5fc94e2dc5fcb6b6f47f221c55ba53a7f79da43eb99938710bfe045bcd3196b1",
+      "renamed_sha256": "b99d45de3840cd1bb75ee089e9bc3c7b4d7db00f2c2e0033242aeb7354f1b478",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/ActiveFourPrefix.lean",
+      "destination": "SafeSerialFour/ActiveFourPrefix.lean",
+      "source_sha256": "f7ecf61a6ec26fc678af9ce8f74a50d731e74551a77dd13aed7b5b3efad47ffb",
+      "renamed_sha256": "9abe3225ff5e40ab3af2e97ec6bbb54d4275cd11d5c39b3c5ff7cdd3a524243e",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/ActiveFourShape.lean",
+      "destination": "SafeSerialFour/ActiveFourShape.lean",
+      "source_sha256": "b60789dd9f6a962b8c5b368cfd0d5d6e928f52a889912b59b651fe4ae00bd555",
+      "renamed_sha256": "1cbdbca48b2b94db68ce50db1ea32df2a004c20d534eac488abfac8bb3c16077",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/ActiveLayers.lean",
+      "destination": "SafeSerialFour/ActiveLayers.lean",
+      "source_sha256": "b05bdac70fb4fd299139ea4bd132bc4d7b9b9fa21c2ad379ee405a041c0c547c",
+      "renamed_sha256": "c0d91ddc8188468a0fd25f591caa26d856318e652c9dc5fb257b7006157060cb",
+      "renamed_token_count": 11
+    },
+    {
+      "source": "SerialFour/ActiveLift.lean",
+      "destination": "SafeSerialFour/ActiveLift.lean",
+      "source_sha256": "f206302275b80125c253f3bb705c69108902a63b10929951a1dc2e52ac72ceb6",
+      "renamed_sha256": "fd3b65584e80191e92bcae93e4fd3351ff3b7f3ed0e3e1b104fef7ca5f418411",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ActiveLiftSplit.lean",
+      "destination": "SafeSerialFour/ActiveLiftSplit.lean",
+      "source_sha256": "ffeac9650e8de9b69c79d31d4b3b544e921e133df3744e7e93ff5e3059e04e3d",
+      "renamed_sha256": "57658e18069cde8adb3c2717943d7b287929402056cc38579a3a9879a1f690c7",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/ActiveTripleDispatch.lean",
+      "destination": "SafeSerialFour/ActiveTripleDispatch.lean",
+      "source_sha256": "6578599e3041590d1ffd63a88491ebfbabbe572a8755da123cb3449ab712dc11",
+      "renamed_sha256": "f38eb3095f932bd1ddae4b2c1243b04c3709568fbba613d133a55aea5331764e",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/ActiveTripleFinal.lean",
+      "destination": "SafeSerialFour/ActiveTripleFinal.lean",
+      "source_sha256": "ab49233ffa8a296acd236699ff0018a04781e7868198a5acc4f619f64c025569",
+      "renamed_sha256": "2a26c4e6fc81a936a50c3a292a1048f069b7c617d8e4de9a0eb9bc4dfa11a4bf",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/ActiveTripleFrame.lean",
+      "destination": "SafeSerialFour/ActiveTripleFrame.lean",
+      "source_sha256": "1afb68df9397ec5ce9f6a74c04ab8becca59edd786664e3aaa6ea04b5d3ec4ad",
+      "renamed_sha256": "916b4d7a04c5655267a7419c402a6d96a5004dabd78c57643fac1423a08fcf14",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/ActualClassification.lean",
+      "destination": "SafeSerialFour/ActualClassification.lean",
+      "source_sha256": "fc22ababb5acaa15239fab64c97af0ab2a3fda85108a5146b97eff0c4a2fa80a",
+      "renamed_sha256": "8a3011feac2bbd6997e6cf38d8071f80602dd7617dd90206a3a7a94596384e4e",
+      "renamed_token_count": 12
+    },
+    {
+      "source": "SerialFour/ActualNearTight.lean",
+      "destination": "SafeSerialFour/ActualNearTight.lean",
+      "source_sha256": "a9b68b57873fa7d8c6e05fc4e98f98203619580f997b862477cfa4179ca93885",
+      "renamed_sha256": "167e3411824551e49b0893d5fdd92e5730e4abad127946645eec705a000477f7",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/AdjacentTwo.lean",
+      "destination": "SafeSerialFour/AdjacentTwo.lean",
+      "source_sha256": "97ba80014165a4db268b50e7e0ac433d4d4317877219bfd7dd11c24eea603702",
+      "renamed_sha256": "87e66bd8221423cbadc730224ad93a6210a2187431c0052ec3cf69b6b10f9734",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/AllRetain.lean",
+      "destination": "SafeSerialFour/AllRetain.lean",
+      "source_sha256": "06f17141b8840d2b805ed3eab95486320f3c221ea1f03088ebdaff5a1b999c7e",
+      "renamed_sha256": "d5a126a94c81dbb7fdfd91c713bd45c08e31234d4e29ea32ffb54ae755de2d95",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/AtomClassification.lean",
+      "destination": "SafeSerialFour/AtomClassification.lean",
+      "source_sha256": "eec570878487ed09090b6c2e9aa992ad84ae706e8fc3f27cae1477bce819eb60",
+      "renamed_sha256": "f384da7c9e49b77c745e9d6517fa9a72bf7c05a6c4223306354b82ab39d42a70",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/BasisPrefix.lean",
+      "destination": "SafeSerialFour/BasisPrefix.lean",
+      "source_sha256": "9133a6a3bc7587dc4e5698e3605445ff60d521f475cb8080461ba781794e17c5",
+      "renamed_sha256": "be245521dcd66147ceb1600905a12e2e971a87bcc13500f78a8906b78cdf0281",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/BilateralUsable.lean",
+      "destination": "SafeSerialFour/BilateralUsable.lean",
+      "source_sha256": "6225465364615dd6dbe7dc7247f41c42c60f2a79941229881ec5aed3c5bc4490",
+      "renamed_sha256": "86685aab73bdf64bdf08e8d69acedda1aeda77bbd1a317590f1fe73d2538c7ed",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Cert1001.lean",
+      "destination": "SafeSerialFour/Cert1001.lean",
+      "source_sha256": "a062eb7e9690519c6065271d85762dfc34a2fecb6fcb54395fd5a5f76e8fdc07",
+      "renamed_sha256": "64d388b8b2750b49a22a6613698cb91345f94433eb08fcca471ab231e0c67cce",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Cert1002.lean",
+      "destination": "SafeSerialFour/Cert1002.lean",
+      "source_sha256": "927f38bf7ec5a46fa4bb16605982c2f29578aebbb5111836e79d2ad4d0d864c2",
+      "renamed_sha256": "654c053bc983fd5422f430bfde0d2944499e621674ece14b038ccd777b68b62e",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Cert1200.lean",
+      "destination": "SafeSerialFour/Cert1200.lean",
+      "source_sha256": "7d6e705807fed38b29c3c3d2837e4b4d5a66c05943efdc01e3642e644509c269",
+      "renamed_sha256": "7e3de004ccbb75c34cb0852b3437d9631f7d1d9c06fd02e6a95dde7646a2f907",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Cert1200Sample.lean",
+      "destination": "SafeSerialFour/Cert1200Sample.lean",
+      "source_sha256": "0fbb335eac7720be7b74f14a781266b11b5dc6aa1c4e835ec7fc25739acda9b3",
+      "renamed_sha256": "b3bd6f3a01c185c5ec671722d38d472d4e4ea9952ec6468b72b657046ad78024",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Cert1230.lean",
+      "destination": "SafeSerialFour/Cert1230.lean",
+      "source_sha256": "bd71b429c7744de5e4ed7843e352a7992452cd301cfc3ea6627f2260770553bf",
+      "renamed_sha256": "df69c3b6b0fc3285817c382dbb1d6252033d50082d3646aee2430c851f1a6e0b",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/ContractRank.lean",
+      "destination": "SafeSerialFour/ContractRank.lean",
+      "source_sha256": "592f7c16cc7053d3ec786137f7bd72684595f806326ce57f9b4d47950b0c3df0",
+      "renamed_sha256": "24de577caca7be94c822626bf0984146309a2a574f7fcb9c283c4536a7b8a036",
+      "renamed_token_count": 2
+    },
+    {
+      "source": "SerialFour/Core.lean",
+      "destination": "SafeSerialFour/Core.lean",
+      "source_sha256": "3e1cdccac1db00c1fed79e6ce25b9de7755a5d5c6707916165fe50a65c2131bf",
+      "renamed_sha256": "37b59927bed34ce023420c8e2d6812befaa22a7923887deea702905f02c1bbac",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/CutSaturation.lean",
+      "destination": "SafeSerialFour/CutSaturation.lean",
+      "source_sha256": "e0780f3d5717ff5cd70a7b2fe75ee8ab247cf22c5ef79e3f45e0ceb1761c9c7c",
+      "renamed_sha256": "f44496ee1dd574c54fd2fd35662018092576b928d52b4437836a11924afc787a",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/DenseO2Axes.lean",
+      "destination": "SafeSerialFour/DenseO2Axes.lean",
+      "source_sha256": "c314fb8b7ae84b4aaa4533ac45e16e3e4f09f5746c23bd2800990ce157ab0e98",
+      "renamed_sha256": "da3380459758833b5753a305023128ab26ee93d2b08f084b8277ab2c3296367e",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Both.lean",
+      "destination": "SafeSerialFour/DenseO2Both.lean",
+      "source_sha256": "0ee7bafe34dba25c771d1c49f7acd8b4f158346644e209648fc883d108a45d85",
+      "renamed_sha256": "1fa3cd91dacbb27998ce6a7e038f38ed1920a33129cf2ed979ea67ccd400727b",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/DenseO2Cycle.lean",
+      "destination": "SafeSerialFour/DenseO2Cycle.lean",
+      "source_sha256": "3a830c790a8cd5a269821f04aa416778d9c52d2f4eaa8da67a7fe3f5db04f872",
+      "renamed_sha256": "dcaeec16c9b8f8dcd24a94dd9245c1e1875ae1e0be620c5a9c4a74f191bde873",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/DenseO2Extension.lean",
+      "destination": "SafeSerialFour/DenseO2Extension.lean",
+      "source_sha256": "85446d3c50344b9a385d234e10f8691648ff107df7c892f1e227ff6394e8af08",
+      "renamed_sha256": "5fbed2cef1f5cdc9309071f7687ed0ffd4a4ad775d443767cd513b12339805a4",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Finish.lean",
+      "destination": "SafeSerialFour/DenseO2Finish.lean",
+      "source_sha256": "31bdb9a596dba9af118cef3a05af2174f069bdc7c816df35808f9a4daff0bae9",
+      "renamed_sha256": "035bec3ffb74e7c43f5a33601c1814bd63da2e2cb49289ecc71465b527027845",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Left.lean",
+      "destination": "SafeSerialFour/DenseO2Left.lean",
+      "source_sha256": "41231268eef686f8bc13ea8be7d5ca3705e14118da7e156136e7d9decafa5f07",
+      "renamed_sha256": "7980679a9bde35933b7cb3d7c3e6b66a9147fcc5a8367badd45b58585ebe2ad3",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2MissingO.lean",
+      "destination": "SafeSerialFour/DenseO2MissingO.lean",
+      "source_sha256": "7516dd70a8573b2942fb4939518f2a16f57303c08b1e01aa5fc3eb19d745063f",
+      "renamed_sha256": "09ce66ccdf82160ec4f9c779814aff8a37a489424e41b9675ee882ee8f8a62af",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Neutral.lean",
+      "destination": "SafeSerialFour/DenseO2Neutral.lean",
+      "source_sha256": "27f8badc5ace49a9983a50492bcc3331e66377a9ac1a7e672af2452d3d33c722",
+      "renamed_sha256": "93b844f4f7066deb27f41b2bcd58eb0cc2cdc0368c3321f41f4b98ec8a876eea",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Patterns.lean",
+      "destination": "SafeSerialFour/DenseO2Patterns.lean",
+      "source_sha256": "2b6fbd6a7cbb39d663d0f1a4ee88558361d13a6a8fcfe08a6dd5a15fc1918e04",
+      "renamed_sha256": "e4942f1ac392cc23674afc7d9c7b789d64a4ef7a3aefd60666c7fd365e7b696b",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Second.lean",
+      "destination": "SafeSerialFour/DenseO2Second.lean",
+      "source_sha256": "5f67333adad3f9f6db3973fca59dfba786972b9789c697e6f669909aa12f0040",
+      "renamed_sha256": "03beee1d2da108ffb7a5022fb82a55bb8011c004649ff6642da055220ae3d94d",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseO2Shape.lean",
+      "destination": "SafeSerialFour/DenseO2Shape.lean",
+      "source_sha256": "affb84c4183eed6113c0cfa939ca5565c0bf64ecab8587464b79da71ca9380d2",
+      "renamed_sha256": "9594dc454ab27c2451273d39b01681147d9c9a400b7a5c68f95bc0e0a3200e4b",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/DenseO2Trace.lean",
+      "destination": "SafeSerialFour/DenseO2Trace.lean",
+      "source_sha256": "5dc1fc463e1c828731a233f278a75fa9ed42109cd6caa727b7b095cb6a067332",
+      "renamed_sha256": "7f56c5bdb93779eeb5816560dd1ea85c093f88f292df1f5f5cc08c35fbd5ae3d",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DenseTriple.lean",
+      "destination": "SafeSerialFour/DenseTriple.lean",
+      "source_sha256": "0332eae6b9e78f2e5e2fb18617f7168e7c4461a5d8e22a331500b115a020c182",
+      "renamed_sha256": "8187870098341da140f2e504dc7c4c4e6eb09e34b28f001e01e6dddbb19bd367",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/DetFour.lean",
+      "destination": "SafeSerialFour/DetFour.lean",
+      "source_sha256": "2f464141a547743f45dd03808a6165bd805161aa23b46ff031f8a9d1b2f37cab",
+      "renamed_sha256": "3d4ed2dc60c8d40f7ccdec7b479f5576db11d07f7ca50cfbc1ef86bb3b76a392",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DetTools.lean",
+      "destination": "SafeSerialFour/DetTools.lean",
+      "source_sha256": "4cc81e63802e7c40302997d68bbc64ad5f68d85a8e5c54f60e92cc552de27dcb",
+      "renamed_sha256": "ce65630c37ccbfe4e3c9ced9499a8e9a370bd286dd0c3ecd66410589a9b15305",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/DistinctRetain.lean",
+      "destination": "SafeSerialFour/DistinctRetain.lean",
+      "source_sha256": "a5e5bb69bfc81dfcecda28a76b75be211ccc9a511bbc0354ccb31d66bc5298ca",
+      "renamed_sha256": "03f1b0bfd280866e63ed4328d5922ad7ea0c5eaaa13483e00962c5dd74030c37",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DistinctRetainFinish.lean",
+      "destination": "SafeSerialFour/DistinctRetainFinish.lean",
+      "source_sha256": "33e73c027365ea4ab7ff9291de0ad7c1bd644897bcdac328b0e17e58c513f73e",
+      "renamed_sha256": "d4920fe65e79db0c95c40ed72580e3b3b84f58fe3f0c6fcbda45ff5ec849c7e0",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleBlockCut.lean",
+      "destination": "SafeSerialFour/DoubleBlockCut.lean",
+      "source_sha256": "35083b0736b164602ad8aac6b20f7a12cc6c99e479a423a6b50712516b57296e",
+      "renamed_sha256": "6365606a3f1acad24522de832b90b14801f2282301449dbc5cbe44ab82631c1f",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DoubleBlockNoThree.lean",
+      "destination": "SafeSerialFour/DoubleBlockNoThree.lean",
+      "source_sha256": "e4b8161301782c81b79e8825c5d5487ff6b1a032e341bf930df073965ae0312f",
+      "renamed_sha256": "4019b2074d5c6e20975db0170b16fb3f8a807e5b0c81d5c0b7aa222389df7882",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleBlockTargets.lean",
+      "destination": "SafeSerialFour/DoubleBlockTargets.lean",
+      "source_sha256": "0b707cbfc7ccbef39076fad69738ec2fc9a4eed0921e76a1d8c8e4a6ac8f5963",
+      "renamed_sha256": "c552959ea1720670cd9471b2fc36e478731889284f89205d6f091eebb5434131",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DoubleBlocksBasic.lean",
+      "destination": "SafeSerialFour/DoubleBlocksBasic.lean",
+      "source_sha256": "ee76162614a21c911c9df03fa9dd05ea68989765d9adad56ba3c4bdb110da6b1",
+      "renamed_sha256": "6aa99b38582cc0bbf4b480b37904802f905db2fd5b97ce6741a25f807680dece",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleCycleFinish.lean",
+      "destination": "SafeSerialFour/DoubleCycleFinish.lean",
+      "source_sha256": "32453e4e437083ab7ad9e5593ba5b2012d1372ff76adbe744130d4ea42208699",
+      "renamed_sha256": "3cc92394e730bc2ae4f3d1232e8168c5825811b41e8999f5459117e7bc15263c",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleCyclePartner.lean",
+      "destination": "SafeSerialFour/DoubleCyclePartner.lean",
+      "source_sha256": "a6e5d4fc300c8fab4c25929f41f1abce5a11d6408f4269b988144619c66e7a2e",
+      "renamed_sha256": "16b2e53239e295fd934950a03be306d1d34890c35856671b7d932d835eb15782",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleCycleResidual.lean",
+      "destination": "SafeSerialFour/DoubleCycleResidual.lean",
+      "source_sha256": "77a7a3268378f0f5b81018daee82f8336c2eed09d097759f03ac695fcbec0b98",
+      "renamed_sha256": "4cf5ffb8f79fb65024b2ca3d775ee59ed77cf290296eae33c9b49d793713af9e",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleDoubleMain.lean",
+      "destination": "SafeSerialFour/DoubleDoubleMain.lean",
+      "source_sha256": "be3b1adb69e08455263546c23f06769429745100cba02439910cbcf93438a8a7",
+      "renamed_sha256": "4a2fae2847cd39aee24d88d05b4108da2b28718d725e85248210507baf7141bc",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoublePlaneFinish.lean",
+      "destination": "SafeSerialFour/DoublePlaneFinish.lean",
+      "source_sha256": "a3d6ee94c448f4df75c439c92375e1405a6595399effbad02eda722116dcf945",
+      "renamed_sha256": "da218932896778af9a249d8b62ffd425066bea86ee6796ea208919dd59e61245",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoublePlaneGeometry.lean",
+      "destination": "SafeSerialFour/DoublePlaneGeometry.lean",
+      "source_sha256": "abeafd36fd4c93470fb5147005107e8de58707f1458367e7c7e8161728b1c8ec",
+      "renamed_sha256": "729af96041cf04d5a22ff805c676c49ef81dacb913ce8476fc1c65f8ae957e5a",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/DoublePlaneGrid.lean",
+      "destination": "SafeSerialFour/DoublePlaneGrid.lean",
+      "source_sha256": "aa32c698c341c7ad3901623b8961cb6898445efa5206f70c8fc191c3ce2a9faf",
+      "renamed_sha256": "ac31ae0acee4cea471812876f15ccc7872648b84da1ca099386a1933a8965c26",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoublePlanePartition.lean",
+      "destination": "SafeSerialFour/DoublePlanePartition.lean",
+      "source_sha256": "dd07a10c3bec07895951a58bf3e9ef6a4e1c1943abf8d97120d473b9de6d77cd",
+      "renamed_sha256": "8f6f7674291a72e70ca0748818b798002cdf4d48f5fe56a12b7e203e6449afef",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DoublePlanePartner.lean",
+      "destination": "SafeSerialFour/DoublePlanePartner.lean",
+      "source_sha256": "12e5cffef8c1e6ac119a11b30c7e7661df77493dfa28fc6c53413c9b11945618",
+      "renamed_sha256": "18912393bacadf30802d729d7a976d5cf91e3c91222a12ecafc02befd654af20",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoublePlaneViable.lean",
+      "destination": "SafeSerialFour/DoublePlaneViable.lean",
+      "source_sha256": "26e08ef8580a652119e786b6736ffaaca4409c7018f5cab14d8a2c5b76e29ff4",
+      "renamed_sha256": "394bbeb43d2019693fa18ba90b022be43bff3763a7118e512e2d5a415ec3fa36",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleRetain.lean",
+      "destination": "SafeSerialFour/DoubleRetain.lean",
+      "source_sha256": "e4d3fba0877459d19d26c6b3a392d14d5ae838e0590f3ca26293361aa2cfe436",
+      "renamed_sha256": "1cc5206e8bc1febcc2b7072b8e2fb3ceb6bf53c77c1e3d5b704e26161b5d12dd",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleRetainFinish.lean",
+      "destination": "SafeSerialFour/DoubleRetainFinish.lean",
+      "source_sha256": "9012e19dda393d36859c7b0785121fa7933b92f571fdcb4d192dc5970c10cc4b",
+      "renamed_sha256": "9a84e7d743832438ccb75f78317f52700ab8e98ee0e91f5c59e880ea2ea21782",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleSameBase.lean",
+      "destination": "SafeSerialFour/DoubleSameBase.lean",
+      "source_sha256": "6b7b4dc6cc68fb4b0e2f3da71ce8d5ebc0f9c08977009d48bc18a4c15393c047",
+      "renamed_sha256": "3999065b5a45c90502d1da318a5a8b3faea73049a6d5a24190795acd448e0cc1",
+      "renamed_token_count": 9
+    },
+    {
+      "source": "SerialFour/DoubleSameCenters.lean",
+      "destination": "SafeSerialFour/DoubleSameCenters.lean",
+      "source_sha256": "b356f6efad2e2f7522cabf1a7ac060074d35832a92cc0c2a93d5e5544b19fe93",
+      "renamed_sha256": "9267f4a03160f970e6200ea44be0f2092659c4a2af27ba675849d0a26194f5d0",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/DoubleSameDifferential.lean",
+      "destination": "SafeSerialFour/DoubleSameDifferential.lean",
+      "source_sha256": "1d2743f5be3834ae67e94678a588b08738dec60148ed1826cd56a2f71099b4c2",
+      "renamed_sha256": "9c5118f7b15064facc07017c58f179d01ab7e831cfd6c870b5bc54326d17a589",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/DoubleSameMain.lean",
+      "destination": "SafeSerialFour/DoubleSameMain.lean",
+      "source_sha256": "33933244c1902ca1ca46f40a0ab24656eee1e6e3ade213e9781ce106f6a7dcd9",
+      "renamed_sha256": "e38e878fe8ff21487e2a20be61a6b9a393cd28fc43e9c62aed5b0b0c110cc5fb",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/DoubleSingleAux.lean",
+      "destination": "SafeSerialFour/DoubleSingleAux.lean",
+      "source_sha256": "2f368dc1e729399203c706c8eaafb8bb350e99612b037f22c823308457adad69",
+      "renamed_sha256": "21d78515ed607431d1ccb0f3d8043510dad7c89dda1e21a3ec4b59f35ff6e208",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/DoubleSingleMain.lean",
+      "destination": "SafeSerialFour/DoubleSingleMain.lean",
+      "source_sha256": "d07c6f562868a4039a4efe81c20c06c41d97b6a040eb664b65ffd2648a85c9b6",
+      "renamed_sha256": "787dec001f522a47bea6f6571793d4891ff50fe34f2b2e8d963b45a71944f34b",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/FinalCertBase.lean",
+      "destination": "SafeSerialFour/FinalCertBase.lean",
+      "source_sha256": "faa3b9ddd266461f7652d52777468d10a494420e96cbc6832cde4fe515ff35f3",
+      "renamed_sha256": "e9006364c72c07c26cfa438d7539a0c80931f8d782b2741a0be806a3c19263f7",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalDispatch.lean",
+      "destination": "SafeSerialFour/FinalDispatch.lean",
+      "source_sha256": "d3236e5f30a5011bff8b684babfc253c1085654fe9bb75b090a8c3545792c381",
+      "renamed_sha256": "41f2dba10aa84bfd51620500e3cfc6ec9a963bdfa0e1d4bf3b58bf4adec9b795",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/FinalMain.lean",
+      "destination": "SafeSerialFour/FinalMain.lean",
+      "source_sha256": "816db7361f8529698eb4e9ac3a2d7f62553d47e949fccbb9ffa5c799c969e668",
+      "renamed_sha256": "b8e3b1a7384312ef0f9cf619558cba872a5d8827709371078163ae297928f81b",
+      "renamed_token_count": 20
+    },
+    {
+      "source": "SerialFour/FinalNormalize.lean",
+      "destination": "SafeSerialFour/FinalNormalize.lean",
+      "source_sha256": "3b6a890fb2b8951b3e7b0d7ee44e74edd5ffa0747c9aa8a0c752148b4b131a6c",
+      "renamed_sha256": "75f4a2e7894b1f8baf8027e6614637966e58f0bebe585728c8876bd61cbde23a",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalPairCuts.lean",
+      "destination": "SafeSerialFour/FinalPairCuts.lean",
+      "source_sha256": "c16f3a93dada5ec081547b9ba7361af223506d7c82be50abc52f8641a32f8fa8",
+      "renamed_sha256": "520e1bc7e2845c4c9704ae2401e58d05fca9b27b60f409999cba465f1c7955ef",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/FinalPartner.lean",
+      "destination": "SafeSerialFour/FinalPartner.lean",
+      "source_sha256": "bd789127fbd37fa6d67ff552ed3d32366100071280a3fb24821e501439ce91f5",
+      "renamed_sha256": "cacb9b285a1576b51a9617dfdf2e06f3ae9a39248348e5393faf43c88ad722f4",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/FinalPartnerCancel.lean",
+      "destination": "SafeSerialFour/FinalPartnerCancel.lean",
+      "source_sha256": "23789f37afae27982d6e07cd9040b8e983c78233af5822e4b65fbcc44927571a",
+      "renamed_sha256": "1bea49037e4a547af92e94962d114d38703db6569fa6ab8b902f739913b6fdb1",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/FinalPlaneBasis.lean",
+      "destination": "SafeSerialFour/FinalPlaneBasis.lean",
+      "source_sha256": "a0d8a2bd59ecdf3a5aaf86bafc72bb976cdf37ef6308768cb3dbf8c605c1fd4a",
+      "renamed_sha256": "5aebfda866c5d565b03a5f97d589a1d6392fc6cc72056a42ec4c36a45c8bf9a1",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalPlanes.lean",
+      "destination": "SafeSerialFour/FinalPlanes.lean",
+      "source_sha256": "41103988ffe5ad384e4db6273c519c1ab07202896cde46b561549c3cd136386e",
+      "renamed_sha256": "1abc9879490c7d84221e375b235267ab4c8594342b5f37eca1cf07fbc62b3c3b",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/FinalRadical.lean",
+      "destination": "SafeSerialFour/FinalRadical.lean",
+      "source_sha256": "d35af8344911eb7ed3ab459b13c7d80c9b88ec50a89d96b2946f0eed73a8180a",
+      "renamed_sha256": "6b7f7f1574d15318b7a400f4c531e3f8688543ccbdd46200d6cdbc7fc4ea2063",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalZeroCenters.lean",
+      "destination": "SafeSerialFour/FinalZeroCenters.lean",
+      "source_sha256": "070770defc3d33cf557ff9a175d6000aaaad912dd218b4b69fab5ec8f55cdc86",
+      "renamed_sha256": "b45b8c83ce26672d145a488afcc26918dc2941e55a9c8f1eeae51df1b72287ad",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/FinalZeroFinish.lean",
+      "destination": "SafeSerialFour/FinalZeroFinish.lean",
+      "source_sha256": "7c986c14218b355e22df9cf8e3d16b0f3beaf78a95f18ac5d919475900aee38a",
+      "renamed_sha256": "3614fa229062b8d36b61bba7c94634c2628913874b2bbe178086077dce945df1",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/FinalZeroGeometry.lean",
+      "destination": "SafeSerialFour/FinalZeroGeometry.lean",
+      "source_sha256": "f602d2fc878313f35a3e81bc524c74bac8c8b0b47191c3795b90c2d9cef1df05",
+      "renamed_sha256": "78a7904a6ca85745798690ada6200fe7521ec92abd39df41158c99632a03c383",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalZeroInactive.lean",
+      "destination": "SafeSerialFour/FinalZeroInactive.lean",
+      "source_sha256": "889ec57d17efb9177a28e9370baa3a23688f75f32fcff74bef091333a41201f6",
+      "renamed_sha256": "1708c0cca51686fd839da2a0884401acfb85883f833d16e97bd3ccc7684e693a",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalZeroNormalize.lean",
+      "destination": "SafeSerialFour/FinalZeroNormalize.lean",
+      "source_sha256": "46144e30cb8033eb4823bf438f32c95db8ab9befce59a43ab94ae870a3077a6b",
+      "renamed_sha256": "e484997bdeb833b5538764e1eee401bc7364c8ece7b5bf9e426c81d4f31999a4",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FinalZeroPartner.lean",
+      "destination": "SafeSerialFour/FinalZeroPartner.lean",
+      "source_sha256": "7570281b72730188d5bd1b036f80b1b8401c248496992c77ee16c4dfd658523c",
+      "renamed_sha256": "6812d0fc68b36ea6c2c51285d4475c286ee53ee1f5416f79339799a91e7186e1",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/FlagFour.lean",
+      "destination": "SafeSerialFour/FlagFour.lean",
+      "source_sha256": "fdfd7ea289bb8ff1849f3f58e465598b9ba297c04b597080750875077c63aec1",
+      "renamed_sha256": "4a5131a98347982901e30380f5ffb550f32edee7a1c44734dfec305958d46d23",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/GramConnected.lean",
+      "destination": "SafeSerialFour/GramConnected.lean",
+      "source_sha256": "ad232a805cece7163513be52b5586e033abf418bc8b91cb4fa0089648413eece",
+      "renamed_sha256": "48f4851de828a382ef49e4d58dbcfa69776712fdf31eea5320c4cd0880252b91",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/IndependentFinal.lean",
+      "destination": "SafeSerialFour/IndependentFinal.lean",
+      "source_sha256": "f8fefef574086b95284179b7ee7d99cbd8655069ce09b49fe3b53e05bc35a75c",
+      "renamed_sha256": "be3d5b00d05fd0ff48d79d2846deb6082c9972315e289425126706c8ea3c51dc",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/LiftNearTight.lean",
+      "destination": "SafeSerialFour/LiftNearTight.lean",
+      "source_sha256": "6d6e3a554e3c1fa5dfebb4297175d0d962ab2423e414e62a385afd306a0b416b",
+      "renamed_sha256": "9399a9d43f3e3afaa30d04c27735aa27f8b26016a4e8a8d21f2a111fe2975d6e",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/LocalEndpoint.lean",
+      "destination": "SafeSerialFour/LocalEndpoint.lean",
+      "source_sha256": "7484e5576b3b8b8293fc59feff4acc9444c1ef9ce7dd373775bbcdc2387210d4",
+      "renamed_sha256": "6ddadb32acaefaa65fcdf4517a10f1c86806a10a90b937a5caaf9fa12d67a905",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/LocalMatching.lean",
+      "destination": "SafeSerialFour/LocalMatching.lean",
+      "source_sha256": "05951d0d5b27ce63f3876e1748205cbc71316583dcf669c31554142c0a50ebbb",
+      "renamed_sha256": "16531d47ae5d6de1df8e2f00965493f158d22c4bc6997e94c1126f82f802b274",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/LocalMono.lean",
+      "destination": "SafeSerialFour/LocalMono.lean",
+      "source_sha256": "f8dda26a6801fd46e264af9f50d672c26efc31d2b26dc8ff0d204ced52d0aef6",
+      "renamed_sha256": "f71ba69e61ea1a50a22e5a2dcc23f6d8841500f33a5e53bf70c481e6d5c90862",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/LocalReciprocal.lean",
+      "destination": "SafeSerialFour/LocalReciprocal.lean",
+      "source_sha256": "d221d24640da4d4832398bacff1a7e3239ffea687ef67e95708dfc8149c23158",
+      "renamed_sha256": "cd0ede3d36d6b91fc88d52989546d9bb7cb79c056c59967fa3bc55475845b2f2",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/LocalSameCenter.lean",
+      "destination": "SafeSerialFour/LocalSameCenter.lean",
+      "source_sha256": "2ac7356e8193cb90726beace95ed4c0f0e1541b4cfaa27327d0dd5cf3a6d56b0",
+      "renamed_sha256": "a81a50fed566a6ffa0fb7f3f6c5f923fa3d85544e538027b83618f8d285bcc79",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/LowBBase.lean",
+      "destination": "SafeSerialFour/LowBBase.lean",
+      "source_sha256": "b4be6ffa9da7b34a0ac064ad61f5afedce4bf5006dcf6fcc27ac467ebb12a46d",
+      "renamed_sha256": "a9ca8f139ebfe33348ff6b330d5d6cd8fd4c6437c1a914c305fa3dfb46247e76",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/LowBFinish.lean",
+      "destination": "SafeSerialFour/LowBFinish.lean",
+      "source_sha256": "a7bf7977d30513d5b9e7075ed4ecaab464a8c6e6660310558c90961afc923c7f",
+      "renamed_sha256": "b3b60f14d550d25e9559326bc94ae4d9e730d3fbde4540ca88abf48fd6e052dc",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/MinimalAtoms.lean",
+      "destination": "SafeSerialFour/MinimalAtoms.lean",
+      "source_sha256": "7bd5429cec8fb828d67da359c8953848b6312996d0a6fb9e54b0a3715a13e1d0",
+      "renamed_sha256": "48c599cca6c686364d12c839a50b20613a438ec524ec51a929ae98c19421869c",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/MinimumReduction.lean",
+      "destination": "SafeSerialFour/MinimumReduction.lean",
+      "source_sha256": "f5d5476f7109dc1135e5e08b6bd0111a8e4d17c3b13da4648463acd37c42df5e",
+      "renamed_sha256": "3c0f94b1892dc0aea0e199cf37130cdec5eb03afe89a10b692986ea6e429c975",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/MonoEndpoint.lean",
+      "destination": "SafeSerialFour/MonoEndpoint.lean",
+      "source_sha256": "54cc717d2899abbdc38e047c51c6ffd25bf4a70e66d307495d13ed4759cb671e",
+      "renamed_sha256": "356b90b692f86058a62d4f7c67ad6f23bf1edd06c7e28b7f414581e6c8433589",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/MonoEndpointFinish.lean",
+      "destination": "SafeSerialFour/MonoEndpointFinish.lean",
+      "source_sha256": "66165a364a059905c05b9adf9d1f0a31651429e0f2034b5ef4bd4c0fb5345142",
+      "renamed_sha256": "00f260fe7ee11f6cc08c6f381a3783aeb83f2b859f66097f25262d323c081ce6",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/N2FinalActive.lean",
+      "destination": "SafeSerialFour/N2FinalActive.lean",
+      "source_sha256": "d749da9ffb0a5f3389cf3162fb82647be2cdb05e0599b0fa8fe1d3624eaba46a",
+      "renamed_sha256": "c287cb568560c52352b67d8e1c2951766362cc30b5b7c619736276c43ac2271a",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/N2FinalChain.lean",
+      "destination": "SafeSerialFour/N2FinalChain.lean",
+      "source_sha256": "abb8157c342cda4f895c29615e4ae0c3eeee404d6843b6020c0478ca6ac69fd0",
+      "renamed_sha256": "63b3e97b44ff6110688caa8f61537f44f09d8a1b05ebb7f4079080335f76048e",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/N2FinalCoords.lean",
+      "destination": "SafeSerialFour/N2FinalCoords.lean",
+      "source_sha256": "53475bbf5f18d2d6987687c88e01c9ef9c2493c479af97b331af69b67e301eb1",
+      "renamed_sha256": "559dd65ed3d0de6e91e64c065b8afc78869997dcd3ab96fd2f096bf46bf8c754",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/N2FinalMain.lean",
+      "destination": "SafeSerialFour/N2FinalMain.lean",
+      "source_sha256": "7ed6d1c3e29effcdc36cefeb184e7a384619da472819cdde84bce574520bbe18",
+      "renamed_sha256": "8110c594ad2a371011b9749d19016e11b0e9660ea41fb8d099aebcb2a5541346",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/NoPure.lean",
+      "destination": "SafeSerialFour/NoPure.lean",
+      "source_sha256": "99a81906c2abe44ac6a35e012b5384c70c97dd08330249441af98e8c5e36e0fb",
+      "renamed_sha256": "443ae250b3df936ce87816c8cfb0b5a03733e58939e53b4c08c69648ecfdf657",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/NonusableTwo.lean",
+      "destination": "SafeSerialFour/NonusableTwo.lean",
+      "source_sha256": "7648d49d71c2ff7537a4ebade1fb4405868498e1b662553bb1c5b82fde803cd3",
+      "renamed_sha256": "3e2672db41c9bbfdc0106cc1f43cd38e4be18a3cc68637cc15fa80956e6fdab3",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/NormalizedDoubleBlock.lean",
+      "destination": "SafeSerialFour/NormalizedDoubleBlock.lean",
+      "source_sha256": "16aa87781da2b02a0d4de26ee21c7d6e2322573cb9706bd3cd8cd2416fb7c6ba",
+      "renamed_sha256": "0f7c7a755b2be39324df85ccb7082eb6d6512699623d867a2040abef7a3f4fd1",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/NormalizedFullCut.lean",
+      "destination": "SafeSerialFour/NormalizedFullCut.lean",
+      "source_sha256": "50372cd8e2fb66bb819895ad15f78d2eb70ac9971e2722c8cfc72d1d6fa6a0cf",
+      "renamed_sha256": "33e6564453d40680473d4f123c2ac951a6c6784ef997d0c53d757575c6e948b9",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/NormalizedLowB.lean",
+      "destination": "SafeSerialFour/NormalizedLowB.lean",
+      "source_sha256": "244128577fae0146d86eaf44bdd9ee8147c9de3678753375e8da9010d7f54a79",
+      "renamed_sha256": "b4819f3ace6fd6668e856249214254ec757c11aea57558c31e18b38de45d9f79",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/NormalizedRankCut.lean",
+      "destination": "SafeSerialFour/NormalizedRankCut.lean",
+      "source_sha256": "fa33e85276a70e17bd30d5efc6dba795d59c50c3570e96f6a0e211cf5c1c56a9",
+      "renamed_sha256": "c92b23c5afc06e9d4a4130d4024cde57b1ccdb8d30ca686b0a7c996189c568ea",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/NormalizedSeparation.lean",
+      "destination": "SafeSerialFour/NormalizedSeparation.lean",
+      "source_sha256": "064ebe31eb73f7172ce6bd6a81d64573b4b9f62acc0e4ff5ab2d504e53135741",
+      "renamed_sha256": "3c62ffd9d48169f88722c1ca14df35df4c34397a991dc3b02efde6cf13cbb6f5",
+      "renamed_token_count": 2
+    },
+    {
+      "source": "SerialFour/OMissingChart.lean",
+      "destination": "SafeSerialFour/OMissingChart.lean",
+      "source_sha256": "5b14652029a193b60416e289f6fb7a0745a85f621362666bd32f7dbc89ebe815",
+      "renamed_sha256": "515442dfd3448ef33a1eefefce9f316a51b620caed2da62f8921d9f9b0d25ed8",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/OMissingFinish.lean",
+      "destination": "SafeSerialFour/OMissingFinish.lean",
+      "source_sha256": "0d2d8f8e3499fb29675080b3460f12ec78dc003208babd1481aceba4fa214dd8",
+      "renamed_sha256": "3055a15816ad954dbaf8426f2fea5d093de51da35d3e942208646674247c2bdd",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/OMissingSpan.lean",
+      "destination": "SafeSerialFour/OMissingSpan.lean",
+      "source_sha256": "ac680f3495f51ad8e2c260a5697cfa1008d0f11aa5d122c14c16fa6b55181ba7",
+      "renamed_sha256": "334788e7e52f6f8518c4e3ebf81a7702e1a4832b5b487ab5c205ca96dde5d766",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OMissingViable.lean",
+      "destination": "SafeSerialFour/OMissingViable.lean",
+      "source_sha256": "6120bd8b244f024839008aef89bdede8e219cd90d1b17c24bc9cdfcdeb413298",
+      "renamed_sha256": "f67e0d9865bf51914d78997bfe2e2741801fb2cbccdc110f9b51e741a187524b",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/OSourceComplete.lean",
+      "destination": "SafeSerialFour/OSourceComplete.lean",
+      "source_sha256": "a84b274f7d3d31500ba821824f0349b7aa65599a9b19cfbb16f7247b3d0c45a9",
+      "renamed_sha256": "06270855ca25497adf6dd7806c127962af31f5104244b621a9e414770273672c",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OSourceSink.lean",
+      "destination": "SafeSerialFour/OSourceSink.lean",
+      "source_sha256": "17d82673189c2c56eb78539828643db8ed20995d3d352e61fe53f107b02a37c4",
+      "renamed_sha256": "76b268099a3d6636264f78ecea40fe18c993e98ad3cc2e233ef81f582141a679",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/OUnionActual.lean",
+      "destination": "SafeSerialFour/OUnionActual.lean",
+      "source_sha256": "838c3cbb9159e281b3b684a1b6d0bb1ad30d0daec75671fd846abc7f2fa99c0a",
+      "renamed_sha256": "0fcce3949a4e48f801d2eef26e925f1395678a3e808f9bebf6a78421dfd8f6d3",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OUnionLinear.lean",
+      "destination": "SafeSerialFour/OUnionLinear.lean",
+      "source_sha256": "2efd10036cbf8e8c224a5f455eef01e8b5e3746a9e9a39acad98d7cc5a00bece",
+      "renamed_sha256": "58006e39176430dc693454769e6aeec76c9095c2798af6c8c46709aba6eea965",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/OmittedGram.lean",
+      "destination": "SafeSerialFour/OmittedGram.lean",
+      "source_sha256": "d827102a9100a51c24ebf9eccd6ff2853aaf667309df8d34f81c0b5619afb8c9",
+      "renamed_sha256": "a9a4e518ff050d6c1598b30c805757219beb2de4ff87f6603fc2779e390b8370",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/OmittedOneFinish.lean",
+      "destination": "SafeSerialFour/OmittedOneFinish.lean",
+      "source_sha256": "fc5a6e82bc865b79dc744036e4930a7a09b28661d4235d94b416fc50e5412fc3",
+      "renamed_sha256": "25341c3925304e2689e8069a33321f30f1d050ce669c31f520a287682877541c",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OmittedPivotShape.lean",
+      "destination": "SafeSerialFour/OmittedPivotShape.lean",
+      "source_sha256": "560dbd5437f95df042281df13264903331311b36446c4220bab48fe03b9d9337",
+      "renamed_sha256": "ad971543b4d06e1f8fe844a3c27cc16d84c1c5be398afbd93dab431858f41fb1",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OmittedSpan.lean",
+      "destination": "SafeSerialFour/OmittedSpan.lean",
+      "source_sha256": "9d2cdf58a77773a8ff0a2caecf1003321c60e57e5ab4842c35f1c9e30d1a8372",
+      "renamed_sha256": "7513bfd95cdfa0ce9ce43dcd1f53c91618ddd6b47ce2d65d2a3d48f1771b5182",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/OmittedTwoActive.lean",
+      "destination": "SafeSerialFour/OmittedTwoActive.lean",
+      "source_sha256": "0b428bf99fd4d1476fc0d2126d717bbc8c60052ebf3ac2a774e6f43f16cb255c",
+      "renamed_sha256": "a7afbb8ddc8958764d015a88f428b3f26266962d9968532599459a135fe347ab",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/OppositePartner.lean",
+      "destination": "SafeSerialFour/OppositePartner.lean",
+      "source_sha256": "fbd60271846133acd46a7fe6a37877afdea19b8cad9f0c9579ae0bcd31b81f80",
+      "renamed_sha256": "57b43fd28c947f70f41a1489e016317f2eadaa088481e0cb8ae6faccbf5c808f",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OrderedLocal.lean",
+      "destination": "SafeSerialFour/OrderedLocal.lean",
+      "source_sha256": "6d63b7a9b31db334d1bf873831b338deebe6f376ef30bd55a284f6eae843ed22",
+      "renamed_sha256": "9398ed8c32570ddbdf6a04962a875874941e7756a5005f8034211400b4f99846",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/OverlapCut.lean",
+      "destination": "SafeSerialFour/OverlapCut.lean",
+      "source_sha256": "a6404455109c9d2d71ab1bd35ec9a6e09a52463e5769c200a55276a400e326a2",
+      "renamed_sha256": "e3831467d5b957bf36fb4e5a10689e1ac5d3d37efbf52bf52e2d1dcfbc89078c",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/OverlapRange.lean",
+      "destination": "SafeSerialFour/OverlapRange.lean",
+      "source_sha256": "b9beb7d947afae5dcf62760876c98ddcaabbac24e339bf575cba2c7c695b8382",
+      "renamed_sha256": "4c3dd018a62c8cb3a0ae7466e250a83c41dc01d7a513d4bd49a9e6f14aa5d386",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/PairArithmetic.lean",
+      "destination": "SafeSerialFour/PairArithmetic.lean",
+      "source_sha256": "29939374936fb905fe482f53b221af58c6deb5ee405ed8c7e797afa42d493706",
+      "renamed_sha256": "406765d93a198fd9db6570251172127463bdb07727a88951689afbee20b7e4f1",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/PairChartSymmetry.lean",
+      "destination": "SafeSerialFour/PairChartSymmetry.lean",
+      "source_sha256": "4c2d935b89ea4c175288b082462889beec831889c642da93bdcfd2122570fb47",
+      "renamed_sha256": "7e4e80751ae7909dc5a06071d01cd19b00d713f94d8a32bffd5741260225d646",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/PairEndpoint.lean",
+      "destination": "SafeSerialFour/PairEndpoint.lean",
+      "source_sha256": "8cd96b715e5aa5a7a5bc8ca4a387d6326f11db2ba91f2d7772461e02c884a59a",
+      "renamed_sha256": "2ea70106669de2b1b876c18d03cdeae7483f979f766ba4efabed8e97d8359d55",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/PairEndpointDet.lean",
+      "destination": "SafeSerialFour/PairEndpointDet.lean",
+      "source_sha256": "ff94ca4aebf0944dc27e6d81af1895f72202086ae1c4886db344e89a638dfa13",
+      "renamed_sha256": "fe22d6d6f88a5425c94bb5f4552afd88c0d53f20dcc6342d0f7ee61407a339a4",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/PairKernel.lean",
+      "destination": "SafeSerialFour/PairKernel.lean",
+      "source_sha256": "8deeeb623bb2addb72bae0c1998a4501741df769cba9454ad58d6b1c2a5dd574",
+      "renamed_sha256": "ce3d229c47ca2a3497b94ca01f0ca197766440026e87b3dd4d14bd61baadbce0",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/PairMulti.lean",
+      "destination": "SafeSerialFour/PairMulti.lean",
+      "source_sha256": "2c0061105e2a4c4da3118e50dedc383a84dc2acbdd636d38a9d369d95fc74aa9",
+      "renamed_sha256": "d2e6157b4c7e77ff0c4cd7fef18bba0b914210c806eca63f9cda3c42b613a07b",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/PairObstruction.lean",
+      "destination": "SafeSerialFour/PairObstruction.lean",
+      "source_sha256": "9cdc0cf09ba7e2aa4e7be05da39534cbfc99d60405f10eb35eead3d1da4d4f45",
+      "renamed_sha256": "90bc0f8f29ac1e493930275b9e39f4e2a8af7edf3421e2b747778dea4a989b10",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/PairPlane.lean",
+      "destination": "SafeSerialFour/PairPlane.lean",
+      "source_sha256": "e4a28bae88e83d859a0d2d8884185f1d206d792d3688beeecb35989e1b3f9080",
+      "renamed_sha256": "a0bf4e796af4215d102c1222b3b272fc1873ac1e5ccea1c23fa965fad7942ae2",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/PairQuotient.lean",
+      "destination": "SafeSerialFour/PairQuotient.lean",
+      "source_sha256": "08f468e8ab9784a90bf8fe2ba058b5c972bb7deaa6d06941fd51e855219f7ca1",
+      "renamed_sha256": "64bff1c91b7ad91d73e04b5306908fbf5b09eba76378514bf8b28854208689c4",
+      "renamed_token_count": 9
+    },
+    {
+      "source": "SerialFour/PairStrong.lean",
+      "destination": "SafeSerialFour/PairStrong.lean",
+      "source_sha256": "f810271164d46392c27693ca9b731e5aa62b7276e13f907209ca838f93e6e231",
+      "renamed_sha256": "50a8dbfdda8b8514b1b3a13825d91c94fa73000a7817bc04c175833524c0a7e6",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/PairViable.lean",
+      "destination": "SafeSerialFour/PairViable.lean",
+      "source_sha256": "24cde991749fe36b28efa44215bf4b35604fa72f45b033fd2aa40a068f087943",
+      "renamed_sha256": "771bb71ff2cc66a2cbf98706e658b9a1e491f90b6839781c162748ddf315acc7",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/PermSupport.lean",
+      "destination": "SafeSerialFour/PermSupport.lean",
+      "source_sha256": "a82347f4ed24475572e4ba1bb09f7aefaeaaa16f3e2bb9de4fcb9889e69371c1",
+      "renamed_sha256": "3f544608524db0861751fc388892cf6654f33ac625ed6317abc13c7d687a890e",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/PermSupportDet.lean",
+      "destination": "SafeSerialFour/PermSupportDet.lean",
+      "source_sha256": "e77228488ab37569cd9cc9a9cc8e4ba5ff5165a5d0d34e0db005dfe0cfec7ca5",
+      "renamed_sha256": "3420850f1976d19796e46983f17717a5407488f0eda2e6809a988ca2087f33f7",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/Pivot.lean",
+      "destination": "SafeSerialFour/Pivot.lean",
+      "source_sha256": "4a4ebe98691ab40ef9ef9861d262542cbf8ddcba3efc840be371c2abdebd24ba",
+      "renamed_sha256": "3e5ca2d8d4a9237918dcd814d33db42367c829156a8c92c06f745eb1dc3a9e03",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/PrincipalCycle.lean",
+      "destination": "SafeSerialFour/PrincipalCycle.lean",
+      "source_sha256": "813095e2f565c746e1c29bc44e8d37879f47ffee9267e99fb0a3a87713cc7a03",
+      "renamed_sha256": "b3e3dc201922bf49e7d9d1f83502f4507241fd1d99bfead2164a68c00276de0e",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/ProjectionActual.lean",
+      "destination": "SafeSerialFour/ProjectionActual.lean",
+      "source_sha256": "85b7ebee95cc3c107c3ad00310bb7fdb7c53a62d4a94560a86623dc984d065a3",
+      "renamed_sha256": "1bba49269b1fe46c17393c478f802ab15e8e29df8385eeb0e97d7cfb94e28f01",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/ProjectionBorder.lean",
+      "destination": "SafeSerialFour/ProjectionBorder.lean",
+      "source_sha256": "49dcb143940e9dd541713cb3528bd3445305ed11f90fee018d2e6067bac2ae8a",
+      "renamed_sha256": "34605f7996a22dbbb0e6f20eedf901bcfa23e296e8d144d672a821aae173c261",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/ProjectionPair.lean",
+      "destination": "SafeSerialFour/ProjectionPair.lean",
+      "source_sha256": "45a1c29e3221c3d7c8a9fda9604aa396b0c9ebd864b4839f64c206dda77a2ab5",
+      "renamed_sha256": "030d9f0ac13f304e724022606661d3bf1ac7cc01a86c31260374a04e754f4e3d",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/RankThree.lean",
+      "destination": "SafeSerialFour/RankThree.lean",
+      "source_sha256": "16828fbef3b1186151926b5361187aa152e5f729c18c56809e144d8d9adf244f",
+      "renamed_sha256": "2b87c06a2d87bdcfec9a019ad53976644da662827803d1ec693765e18ddb2257",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/RankThreeFlag.lean",
+      "destination": "SafeSerialFour/RankThreeFlag.lean",
+      "source_sha256": "bd2f9b411a1c10fc53b6eaf427cc68992b17a4bcf665447fde3b3ed50afd6bf4",
+      "renamed_sha256": "e6b3648a4d57f5250ca58985113a55d7e8afe07f068500f1dd5ff2753ab95166",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/RankTwo.lean",
+      "destination": "SafeSerialFour/RankTwo.lean",
+      "source_sha256": "b68a69d6b5a19be657f68d07f7c1b310e31b8830b7d5d921ccae8e544beb5274",
+      "renamed_sha256": "cc8b70730c96878e04daa83e9d8c13c6fbdbc511a08496dbca28a9927158b678",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/RawNearTight.lean",
+      "destination": "SafeSerialFour/RawNearTight.lean",
+      "source_sha256": "5b2289eb62395cd2072719d0da4b2a46f9145292964c098b98b50ff1bce0f265",
+      "renamed_sha256": "f2f3f528495c69aa1dd3dd29b6fa2bb513f1d3fcf05fdc614e050d95932e489f",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/RawRankCut.lean",
+      "destination": "SafeSerialFour/RawRankCut.lean",
+      "source_sha256": "2183377e009daa7245353ad1dab466f7711050b841858a762fe940200adf4d84",
+      "renamed_sha256": "ef6874caa156f974ac4ca76bdba4fc2fab38c5be1448e70d8ad165ffdf0cca7a",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/RowChart.lean",
+      "destination": "SafeSerialFour/RowChart.lean",
+      "source_sha256": "a958ba5566323343bddc89f9a1c1037de7a1d1e8f1dc0c170b079bc48e6c088f",
+      "renamed_sha256": "e3b9c0ae507a9c34bbe788e22a1d935a4cffa10300e7407bf6ba475454eadcff",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SafeCharFour.lean",
+      "destination": "SafeSerialFour/SafeCharFour.lean",
+      "source_sha256": "35c1e0cbc7fbba57b4b9e6b0c05388ed69a9502f58b6878f6ad01e083eb7c4b1",
+      "renamed_sha256": "cf1885ced6baa33c03df35d55321c1fc8246b2ed43a83b1e077e1651188cfa22",
+      "renamed_token_count": 2
+    },
+    {
+      "source": "SerialFour/SafeCharP.lean",
+      "destination": "SafeSerialFour/SafeCharP.lean",
+      "source_sha256": "439a2dba41884e91779e00cdee55c30178993ed08b2ec3a0b4ee273d903b3d34",
+      "renamed_sha256": "fa7913ca64adbb0324b347a2f1e6bb0053e0182dfb145e30f94e6f112e2c18e0",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/SafeCharSanity.lean",
+      "destination": "SafeSerialFour/SafeCharSanity.lean",
+      "source_sha256": "de693138b93689454ba025e77de5e6a9c5c9104d0f739d4fc0c2b55de90aa59a",
+      "renamed_sha256": "a8cd58eca43481e25029317956f5ed87f28e682f46edd535d4628e1a4b417b37",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/SameCenterMain.lean",
+      "destination": "SafeSerialFour/SameCenterMain.lean",
+      "source_sha256": "a80c3ba4c7c67e87089acffc75db518d8cf27ef6f1a27748d638b090ca96d79f",
+      "renamed_sha256": "bfa1be061a4b7af7ffdf51650139afab7cd19a6809896fb19888c18f81f04ffc",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/SameContribBase.lean",
+      "destination": "SafeSerialFour/SameContribBase.lean",
+      "source_sha256": "0bb58fe1699d904f372e65aa6e842b4e5a49b24c145252af6d643f41cfa4c43b",
+      "renamed_sha256": "09a3723b6c24123c1f0a4ab180af3c96e782d3d4525b914875d3ed597188b167",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/SameContribMix.lean",
+      "destination": "SafeSerialFour/SameContribMix.lean",
+      "source_sha256": "6f388fd0f3b681d36bec32fc08d9a5f6ccddf740ff4ed065eee138ef8a271143",
+      "renamed_sha256": "af64d2caa0027cd77bbccbecac32954538cb5604a96ebe1f6396da6adee0609c",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SameContribO.lean",
+      "destination": "SafeSerialFour/SameContribO.lean",
+      "source_sha256": "a455282494d808664700335dee7c2ad8a28021989f82300f6a9e98e135b7a7f2",
+      "renamed_sha256": "5d8c3de8aa45602cb423bb5e3878a81a1323c7bc1c9d0e3c13dec74068a9cfb0",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/SameDual.lean",
+      "destination": "SafeSerialFour/SameDual.lean",
+      "source_sha256": "ce813b16fbc84c2c8433efa8d16174d2845d8b639238f7c63f197902cdd8712f",
+      "renamed_sha256": "0b6d63342a454487c5e7bda15305f6396111799605e5c813a235220f36a53e00",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SameFrame.lean",
+      "destination": "SafeSerialFour/SameFrame.lean",
+      "source_sha256": "d1cfa5bc0b85bfac26b5088f042d495d3e097d200e216048c91cc59cbaad36f2",
+      "renamed_sha256": "b387dc7fd65b2bacac8c10fae664922a0663e2af95c72d141a1549638675b431",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SamePureReduce.lean",
+      "destination": "SafeSerialFour/SamePureReduce.lean",
+      "source_sha256": "5502f7df27d336bab4b560bea691afe4c7c471eeb6cfab5d1eb09b11282ffcb8",
+      "renamed_sha256": "13779a2ad6d9d5abd78863e913a033e0e3b40f814b468758f2bab9c4a522120d",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SameScale.lean",
+      "destination": "SafeSerialFour/SameScale.lean",
+      "source_sha256": "dc17b288df929c3604d45aa684d9cf4636df148cf9f8d919bdb5a220b98c4f36",
+      "renamed_sha256": "ca985f8b8309a73c976dae5a528d08e0c9d6d53c9ec927087c17e4967cb83f66",
+      "renamed_token_count": 13
+    },
+    {
+      "source": "SerialFour/SameTests.lean",
+      "destination": "SafeSerialFour/SameTests.lean",
+      "source_sha256": "b238559cf1bbcdc9601f9e38abd0098abd740633616ae698a3e13d09bc2cb5a5",
+      "renamed_sha256": "848daae272ce87dab3859b79a0edfbf5cf8713dd2f60796e8c5f9dd78c6eff0e",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SchurLift.lean",
+      "destination": "SafeSerialFour/SchurLift.lean",
+      "source_sha256": "23c788293d01422c165f45d8445cdb401f9bba7f0f2e85abe3f7ff35666766fb",
+      "renamed_sha256": "e44f0b775a1b728717085fb1b5aac72ae55f76cb89ef23ac3d0e7534885250dc",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/Singleton1000.lean",
+      "destination": "SafeSerialFour/Singleton1000.lean",
+      "source_sha256": "cdbcc4e89742e610dd454e96ed728b9fb1f4ead3f77ffe7c249da1008afdf657",
+      "renamed_sha256": "8f7f75c5e134012beaa07966aefaee63bcb3ebd51b48bb9fbcc8a4426b953218",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/SingletonA.lean",
+      "destination": "SafeSerialFour/SingletonA.lean",
+      "source_sha256": "0fbc2342e914316d77a14329e38d50c8c46a249f41d1a120e00bee1c08a94b34",
+      "renamed_sha256": "8982a96b60d724057f1765da0c70ab7cb1cd1b3b4954abface4d531a754f0932",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SingletonB.lean",
+      "destination": "SafeSerialFour/SingletonB.lean",
+      "source_sha256": "b7313ca0189f8514f7336343a0f9ab4c2bbd3c3f33c967d8c83d0d4ab8127ce2",
+      "renamed_sha256": "0299c1f93c2849fcc2c673b84b4dc476813aa1a5c9edfb0d190154825a66c69d",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SingletonC.lean",
+      "destination": "SafeSerialFour/SingletonC.lean",
+      "source_sha256": "4599f39772f0e417b943615fade92ea6f19aea9dc26e7df58409ba010ff39115",
+      "renamed_sha256": "817155700ca61e9a130a67739900318bfa73128ad0a9099e46880352e6e9745b",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SingletonChart.lean",
+      "destination": "SafeSerialFour/SingletonChart.lean",
+      "source_sha256": "b52c917f813e4cfba2d243b53ba64b367533fadee9c14dfe86f4804b03be7b4b",
+      "renamed_sha256": "36c0af3ce3a423f2706451cff4a77c4a741e6f98149da388a418fb28a8e2adcd",
+      "renamed_token_count": 9
+    },
+    {
+      "source": "SerialFour/SingletonCycleArrows.lean",
+      "destination": "SafeSerialFour/SingletonCycleArrows.lean",
+      "source_sha256": "02ce7bb042cfa02ddb652d039bb3701b2bc7b64b367ef572fe32a0cd6053688a",
+      "renamed_sha256": "03f2bdaa7858185aba1968ec4e895e7167660e7b2e597e615d8a3a9abbbe278b",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/SingletonCycleFinish.lean",
+      "destination": "SafeSerialFour/SingletonCycleFinish.lean",
+      "source_sha256": "6cae0a7bae860abfe2d90d220d70bef2612dd2b6a80851bcd3dd938cee3352a1",
+      "renamed_sha256": "1eb72130afd53585df90a7739a4156e511362bbc1b83d40b0192f0cbe8938488",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SingletonCycleNeutral.lean",
+      "destination": "SafeSerialFour/SingletonCycleNeutral.lean",
+      "source_sha256": "9ad4be1b6ea09d4ec6d03ca312d74dd223960c05b2a60425ce4bbba9306c195c",
+      "renamed_sha256": "9f2124de1744f45779c7e1a68e4ea8ad62b2489dfe34cc66b4a8ff0e3086347c",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/SingletonCycleTypes.lean",
+      "destination": "SafeSerialFour/SingletonCycleTypes.lean",
+      "source_sha256": "ce706e577cd882f04f823b7b80d9c78373a325957492c96e3c10090c32245c97",
+      "renamed_sha256": "80a0e8b93b966cfd2d85b29d82f2359f8cd1301ced4f2f12671836b313b14181",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SingletonMain.lean",
+      "destination": "SafeSerialFour/SingletonMain.lean",
+      "source_sha256": "8ae79cc731a511092d4fd66b5b6155f0bff9bc9c40ed31dc76c29c62481ae825",
+      "renamed_sha256": "2567b128a59cf216b58109f8b694974933f3b1a9e8470ad7cf8973bff620e9eb",
+      "renamed_token_count": 8
+    },
+    {
+      "source": "SerialFour/SingletonPlane.lean",
+      "destination": "SafeSerialFour/SingletonPlane.lean",
+      "source_sha256": "d908dcf5a847cb70659949c6ee2875cb12df2ad6d00b7d392c20a071140daf6f",
+      "renamed_sha256": "ca1d1c6de73eb5cbd12767c73435d8c078738790c1665bf0dc5839d63008caa8",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/SingletonRep.lean",
+      "destination": "SafeSerialFour/SingletonRep.lean",
+      "source_sha256": "131bbe55f6f8a1af5b585cf8fd45700e553bb46771f69929ba0c156765325360",
+      "renamed_sha256": "b94fd9ea270a5f32b661d3d08163e7e05209f11744531aa002911f62a27cf277",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/SingletonRules.lean",
+      "destination": "SafeSerialFour/SingletonRules.lean",
+      "source_sha256": "7a8c8c9bcac900f2dceb606180023d864789fcf9e94c1c19e2a1f74ddfafcc3d",
+      "renamed_sha256": "1a5de91448c9c27c1ae6326718534dbfd024a70158e1b3b073485d6406eaa635",
+      "renamed_token_count": 9
+    },
+    {
+      "source": "SerialFour/SingletonSupport.lean",
+      "destination": "SafeSerialFour/SingletonSupport.lean",
+      "source_sha256": "03c6c420e3f39d170fb4f393301959b4d2231c8a86b546c5f9a7c7c66bff2184",
+      "renamed_sha256": "a9d2663983ba090eead449218be85ee3bcef9089d0876f8a78149df7b38e1366",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/SingletonThreeFunctions.lean",
+      "destination": "SafeSerialFour/SingletonThreeFunctions.lean",
+      "source_sha256": "da3188427dca0c0a66faf444632e895a5a89d85fbe66b8110d1d5d47c005bede",
+      "renamed_sha256": "6a8fdc0b4bb27d00d54968d66127ac714c1fc607b130364dff290ff6ee74419d",
+      "renamed_token_count": 11
+    },
+    {
+      "source": "SerialFour/SingletonTypeLists.lean",
+      "destination": "SafeSerialFour/SingletonTypeLists.lean",
+      "source_sha256": "bd13afd13fc5af6734ded7a3bbcddf8ae9a69635875200ab161910feeaa914d4",
+      "renamed_sha256": "eaf52ce7f6ff2e07edb2628e481ec53940de9a4fbd721952d38af726fbf52b4e",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/SingletonTypes.lean",
+      "destination": "SafeSerialFour/SingletonTypes.lean",
+      "source_sha256": "605bde72d9db60bf2a963af2f9ef3b35b58924d2b9a04d8da5d472fd6fd02327",
+      "renamed_sha256": "61f24c4f2592fc2b78edff9676e1e7b06b58ad9ae5ac422068797185fdabf3ee",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/Source23Coordinates.lean",
+      "destination": "SafeSerialFour/Source23Coordinates.lean",
+      "source_sha256": "f2759c69d1af2cfe8332db1af26655bd043524e55c1149c838ee8c9632eafbfb",
+      "renamed_sha256": "ba36aabd358dcae7cbcfae90da56c5929b373c03ebfded107760357c5ccb8db4",
+      "renamed_token_count": 9
+    },
+    {
+      "source": "SerialFour/Source23Cycles.lean",
+      "destination": "SafeSerialFour/Source23Cycles.lean",
+      "source_sha256": "3e5d51f3c8d6fbfcce79919ddcbc77260194891b2b23c065157ce9650fe4f7a4",
+      "renamed_sha256": "ef5bdb81a1dcf326feea01ce0f6a96bcec3906b43c7a6d0bbfb37be36a53ce79",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source23Main.lean",
+      "destination": "SafeSerialFour/Source23Main.lean",
+      "source_sha256": "cc856f182b37d18220cd1e36facc568711a5b4cfc8da2f16f387de2ae678f7be",
+      "renamed_sha256": "cd7ac0f173e62b09d2d0de0177c68cf040ee60f0242fe11d38063f783c791d2c",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/Source23PureR.lean",
+      "destination": "SafeSerialFour/Source23PureR.lean",
+      "source_sha256": "870f196d54f322e4ccb8d6643e465715f921bd67a8940f403e70553e1403927b",
+      "renamed_sha256": "f73611305bb5cfb1a0e2e684cdf5a19782befc645f3b8cd1b16fcfabe050e688",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/Source23Quotient.lean",
+      "destination": "SafeSerialFour/Source23Quotient.lean",
+      "source_sha256": "d19756f2041175fe958c35106053b0ebf3901aa1fd6e3a84288e8249f72ab10f",
+      "renamed_sha256": "2e91c0061127cae5cc6f7fb931508bf3ce846e450920028abb37950259bd4c08",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source23Trace.lean",
+      "destination": "SafeSerialFour/Source23Trace.lean",
+      "source_sha256": "cd3c3d9aa1538ca7d264a8c9b2b834dd6dc508cd0d2f3597a65c58ba032f33f2",
+      "renamed_sha256": "eb4172239ed434126193206cef91bfdc9c4bc3ce51c50eed45d37bace039f71f",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source23Viable.lean",
+      "destination": "SafeSerialFour/Source23Viable.lean",
+      "source_sha256": "8088b59c9735486500f5ad777787f5eabb66044ca8a61727a5fec8ee605dd374",
+      "renamed_sha256": "0d995f27ec626ad83fcff9f9494dd83729758236a02d35c251bed49156b541c3",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source32Bridge.lean",
+      "destination": "SafeSerialFour/Source32Bridge.lean",
+      "source_sha256": "fde078cb896d9463e67219ee2098f837474f2994374bdefdce0c98b4d05fa68b",
+      "renamed_sha256": "de01a97666232e320ae0bc427ebc3935afa8bf495327af974c93900acb9d9c67",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/Source32Centered.lean",
+      "destination": "SafeSerialFour/Source32Centered.lean",
+      "source_sha256": "b117feb4889691d248bc34d2632eaaa9faa27f80d8a01b8bfc9039fff0e33872",
+      "renamed_sha256": "6b5b8cad5fc590c18c89791431445d90ead266461a253190ae4ffca358e85a89",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source32Coordinates.lean",
+      "destination": "SafeSerialFour/Source32Coordinates.lean",
+      "source_sha256": "399e7def076eb87bb4e7e0fef624f120814485f48b8ea8a84f7bd11e44c4e3d5",
+      "renamed_sha256": "3586301acd5565b006b8f23fca076af0d36587f46793a695a658aeced02cf1cf",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/Source32Cycle.lean",
+      "destination": "SafeSerialFour/Source32Cycle.lean",
+      "source_sha256": "bf95237156b920028a49c53536a330435553b845e480b7286a7a82ba803977ff",
+      "renamed_sha256": "b75688a90f53b1384f1d327379e655384051947fa789e21fc6d009a1e9575c8d",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour/Source32Finish.lean",
+      "destination": "SafeSerialFour/Source32Finish.lean",
+      "source_sha256": "5a7374e734d84beaa2b470d9e510dd8b5620d2aa3f8460184d30fca1f67e060b",
+      "renamed_sha256": "33c350c39a93a1302f09e0fab55dcc174b4dede7721115c39baeec8946e6b7e1",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source32Main.lean",
+      "destination": "SafeSerialFour/Source32Main.lean",
+      "source_sha256": "a0648aae0db9d27215f50a544e324ebc66ea3326a8c7c870709cc22eb9a73c55",
+      "renamed_sha256": "57a9c50a9ef4d6cd287704fec64497c7308b782bbbf62ee2e28a0688b3f782e1",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source32NoCycle.lean",
+      "destination": "SafeSerialFour/Source32NoCycle.lean",
+      "source_sha256": "950888dbd38edb78a7451cf58eaea9a8c8d41122277e4aa57f397a4af656b2c7",
+      "renamed_sha256": "cec67640105789835e4e5878ccbffc2185f34e33fbe8e390ce8cbe06f0962bba",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/Source32NoN.lean",
+      "destination": "SafeSerialFour/Source32NoN.lean",
+      "source_sha256": "216328513278c1f44d49642788888f4022b9b0023383708dcbbe3d6307c74e7c",
+      "renamed_sha256": "39565edd4dd833fc1ff2c9286b23a3d8ddbfb5bcd1e823e8fa8d545720bfdd4f",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source32PropertiesCycle.lean",
+      "destination": "SafeSerialFour/Source32PropertiesCycle.lean",
+      "source_sha256": "9bb32221f8501433df9c619078f575c0ff5184284cbdea21f2918b8433f505e1",
+      "renamed_sha256": "9616e66a38b88e07b1edecd4f8872d2ad5b0e01a900192cad0e67d6226062d48",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source32TracedK.lean",
+      "destination": "SafeSerialFour/Source32TracedK.lean",
+      "source_sha256": "e205c3b10c57db960507a4ca3d82cab0e8b96f13fa9daa1d400ec9ab02083d16",
+      "renamed_sha256": "7c381e20e2f068fcf946f5731ff08c8c1098b1347d9e4ebdd2f5c6e671743d3b",
+      "renamed_token_count": 7
+    },
+    {
+      "source": "SerialFour/Source33Active.lean",
+      "destination": "SafeSerialFour/Source33Active.lean",
+      "source_sha256": "ff3748cadbba2d1008b1e5762da46b939c27275541722d03c1893df6d398fa2c",
+      "renamed_sha256": "b9b07849412a7c60a9f39f46ec8beca1ebc93ad2e49e067bd790a365a4fc5c0b",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33BadR.lean",
+      "destination": "SafeSerialFour/Source33BadR.lean",
+      "source_sha256": "40ca1aeafcbfca6e168a77a7c6643a025d536aea8edf11f5c0bd708223a545a6",
+      "renamed_sha256": "cc525bc0c7430b9515e32e0436b7efdc7e858eb85187b2e1c0b2e0bf2954bdf8",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33BadRWitness.lean",
+      "destination": "SafeSerialFour/Source33BadRWitness.lean",
+      "source_sha256": "2d06f5a36899ae33ab5f2c6546722bb5e78775c0876de5bc352a0944ea59549d",
+      "renamed_sha256": "6e14b9cd9f001e1669a3fcf22822a268e483304ca8faf28ab8d98ba8b175d010",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Coordinates.lean",
+      "destination": "SafeSerialFour/Source33Coordinates.lean",
+      "source_sha256": "d3fd8e84468d6aa55e8a6ae61d3ea0dda6b5c0ead6522fbbefbc93ead31b79c3",
+      "renamed_sha256": "eba44361caf06e234b5a091ef6cb9e0384971fd03167bea70437ff8fc96b8de6",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/Source33CutSaturation.lean",
+      "destination": "SafeSerialFour/Source33CutSaturation.lean",
+      "source_sha256": "e0a46c1317b3f51215fc741a2ea31aa8da6112dfe0296cf66ffb286ad2db9e8d",
+      "renamed_sha256": "fd61e748dda2f48b903e58ddec732cce7b01169c1184ecf386891f0fe48bb440",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Finish.lean",
+      "destination": "SafeSerialFour/Source33Finish.lean",
+      "source_sha256": "f9967be88f46ef931599aaf8a7793af9e3fc0026d308440e2c29ca0e64de5c7b",
+      "renamed_sha256": "1e7f52f5ab2cde7b04de8ffccd0103a76c4d1f12438615e9400432bc21abf393",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33KindK.lean",
+      "destination": "SafeSerialFour/Source33KindK.lean",
+      "source_sha256": "c6facd453c83af239381c3429aaafba39251f7567ae6b42bc5e61cc7b5f63e56",
+      "renamed_sha256": "5bc78e16b79a25ed8d1c8007821b0ab9a312ca04999bd7906d0796fda1db9c08",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33KindKCycle.lean",
+      "destination": "SafeSerialFour/Source33KindKCycle.lean",
+      "source_sha256": "8ec4c158337d0c56480445cdd50e01d57d50f1eeed77aca388b798f83e0fe81b",
+      "renamed_sha256": "76de65a3cfe6ce9f49222705c342b086e6600d2543b8880eef17182a2c65ff4c",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33KindKFinish.lean",
+      "destination": "SafeSerialFour/Source33KindKFinish.lean",
+      "source_sha256": "4dec9120cb42cedfceec836a9c24d37078fb45fff775ccc9cf2eb9dccc9b1278",
+      "renamed_sha256": "56a7cf057a668bb1736652b4f0e9caa3959272381c63b2786fb9e20a307f3d94",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33KindS.lean",
+      "destination": "SafeSerialFour/Source33KindS.lean",
+      "source_sha256": "23ab76546cb878384258707b0bd95a2fff3bab72a24deca36e6aff49243ff87d",
+      "renamed_sha256": "2e20d64cf6b35147ff2b4afe82b53c54e1c2c99b56e5d2a208b49336bed8a4c5",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33KindSFinish.lean",
+      "destination": "SafeSerialFour/Source33KindSFinish.lean",
+      "source_sha256": "1c9a9d147fb750f7a10fe88df0de2549a5adc26b5e09867af11ec4e5f6877d2c",
+      "renamed_sha256": "c475554d3872dce0f41f52d5134707b7d65853b0644f25fc0421aa2c365164a0",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33KindSTrace.lean",
+      "destination": "SafeSerialFour/Source33KindSTrace.lean",
+      "source_sha256": "334c941fd47e0fb2262ebd6dedcf706e7fc26d8c5eb2b6e3cf2a67a96615f440",
+      "renamed_sha256": "0bf05d7cf2c02341112a6beebf6b0c8d56fee9d0d43ea796c8aa06bfa25602d5",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33LClosure.lean",
+      "destination": "SafeSerialFour/Source33LClosure.lean",
+      "source_sha256": "a68a3e72a9d6d0c1311e1541f13493cf9838b0db9475453d3c78bb43d8ff3913",
+      "renamed_sha256": "2187479831c3f4e680996ba462426b2d7280b0eed4d42875aba6c097e1eb4a64",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Main.lean",
+      "destination": "SafeSerialFour/Source33Main.lean",
+      "source_sha256": "5b08d26b7a372e978dfb5ce6b03e520d60105b633e3b344703dc7a264ec5a941",
+      "renamed_sha256": "56f2fd8b2cfb2acf21ba7d681ae39e7f26e155a14dd107a3d6eac60131435edd",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Mandatory.lean",
+      "destination": "SafeSerialFour/Source33Mandatory.lean",
+      "source_sha256": "960d1e3c90e678200932fab086c481357e1242ba5d16e0d16d45b4db66474a15",
+      "renamed_sha256": "d96151f39e3b30da7f9b66f7811cf121b0c54d899484e2a453c1a34974d87b98",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Mirror.lean",
+      "destination": "SafeSerialFour/Source33Mirror.lean",
+      "source_sha256": "901d1e6a44c0de4f1eb7d6e4ae710c6361b848c8975bad7c7c67fe71270aa8d4",
+      "renamed_sha256": "ffca4d68ff5430945869dc0cd4d1128e9770fa6736d64256a34ed7eff5c3e04c",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33NeutralGeometry.lean",
+      "destination": "SafeSerialFour/Source33NeutralGeometry.lean",
+      "source_sha256": "6944675ef657497d3c1f5f0ddb2f2ec63aa8174684fb9a22bb4036a980dac0cb",
+      "renamed_sha256": "0ba0dccb38f3bcbc4eb151256c8695eb67f9b2ed78b4a9e02ef84c0f37d5a84c",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33NoRB2.lean",
+      "destination": "SafeSerialFour/Source33NoRB2.lean",
+      "source_sha256": "3d50ba1dd7dba50e8c2c5002ba318403926daed6cabdbe9fbe285296e91e4d30",
+      "renamed_sha256": "d4fd566fbc0210729996af66f9af8bc6b97a061522c285b9554a304613f4befa",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33PureCycle.lean",
+      "destination": "SafeSerialFour/Source33PureCycle.lean",
+      "source_sha256": "8843ce10b7584e85e9ff824e8ce7ee72e788ef63d314584e946667c8e76cb19b",
+      "renamed_sha256": "245199c8c94bf1be431c89600327aabb9dd1e2f40478eaade6754152da4045c9",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33PureR.lean",
+      "destination": "SafeSerialFour/Source33PureR.lean",
+      "source_sha256": "7a95fcf0abe5ec8633349927b2a0ac74340eb112b62c5ba5a97c7f7c31e8a38e",
+      "renamed_sha256": "e1b8986130445c8c53bb1d24bd7dcc3b8e9559bb071c960ce0e2d546bddc2c29",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33RCut.lean",
+      "destination": "SafeSerialFour/Source33RCut.lean",
+      "source_sha256": "7a32da5fb0b903c8b62154998e3cfca0303bd1f4c59dab4584e6c955d116f5fc",
+      "renamed_sha256": "0c367f6a9382ba9d97e3298782c3213fe27410e32796e81ab2edc6864bdc84d5",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33RCutPick.lean",
+      "destination": "SafeSerialFour/Source33RCutPick.lean",
+      "source_sha256": "302cffa908e08f10b7c86b6a87ebb1d49884266d900d89b9827ba28646d897ef",
+      "renamed_sha256": "6ef3b15cc2a2d4c03a59e8bb30ec92dac2fb27a5b6e975ca7e56d4826cb2d7e2",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/Source33Star.lean",
+      "destination": "SafeSerialFour/Source33Star.lean",
+      "source_sha256": "b172f13145ec3985dd2687a9d8a05651a49affe2153ef5abfa192abcb0f795e9",
+      "renamed_sha256": "93ece40afaed89b64b39c99b04c7ddf8a890326271d936184d4efe2712a822b1",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/Source33Types.lean",
+      "destination": "SafeSerialFour/Source33Types.lean",
+      "source_sha256": "c3f983aec525ebfb3816d2a796f5f990b05cf24c19396e90adf4d56ed79d152d",
+      "renamed_sha256": "ebfcd3c1772421a530a2eab9243f8b0ec42bb023ad4f2b0adb402dde31cbcb89",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/SourceO22.lean",
+      "destination": "SafeSerialFour/SourceO22.lean",
+      "source_sha256": "fd2f57883561c8b4c6dfcf15b2729d1413c29546b8ce22b2943ec31e10895c94",
+      "renamed_sha256": "2a082015e10df3aeaa7af81adedea62fdf6c07b364718cfefbbb22e6395d8cc7",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/SplitCut.lean",
+      "destination": "SafeSerialFour/SplitCut.lean",
+      "source_sha256": "67f79cb9a6df9276320df7c3b3801d3a82675d436caa1f9f62c6e11601210769",
+      "renamed_sha256": "d48de7c6047c1fa567ccb649abd4c4732074487ae649c5735f9f3ff6376f5585",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SplitFrame.lean",
+      "destination": "SafeSerialFour/SplitFrame.lean",
+      "source_sha256": "bcb9383a26d2dfe86a75f9b0b6c0645d0b767f2e904345072b3285d999ecaa7b",
+      "renamed_sha256": "bbe113082f865fbd1107d0da677314f6c3e8ba3769c89453bb1cdf661db99c9b",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SplitMain.lean",
+      "destination": "SafeSerialFour/SplitMain.lean",
+      "source_sha256": "a6417dc36cbab061d687dd79cd192906dcb248fa39ded42be9dbb5e98da39f21",
+      "renamed_sha256": "99d8eab5ed2c981c6584519c077f23669b97c9ec375d25f5f3e33ff1abc8c626",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SplitMix.lean",
+      "destination": "SafeSerialFour/SplitMix.lean",
+      "source_sha256": "7828916bc3e5057a3ec550b9d3628acd4e37af439fab52b97ea5a7858f7fd196",
+      "renamed_sha256": "f1136130fd5af2d4f2c23d97d874ec4da3ba3b0a121091b41550d8be8bdc2399",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SplitNoMix.lean",
+      "destination": "SafeSerialFour/SplitNoMix.lean",
+      "source_sha256": "f27d5026b30fe0cf97ec227dce5f24e6aec65e60a90f1eb8a9115d7a8c7731cb",
+      "renamed_sha256": "60df0e701533cc928cf2b6e801a6f9c045785a9df692b2a51f0d07f79a5c9f03",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/SplitSingleton.lean",
+      "destination": "SafeSerialFour/SplitSingleton.lean",
+      "source_sha256": "56e7b0f8bf006ffcdb33c784e6d5fcf6f6dafa33adf01303189a73b899a3031b",
+      "renamed_sha256": "fa30e5e799bfdb08b18e1707604fa39bb38864c002bf34efb2525fb408a2da29",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/TightGram.lean",
+      "destination": "SafeSerialFour/TightGram.lean",
+      "source_sha256": "6108ec13edbd3819da7343cfa388e5a7345da26d52720be261d3cc4dc09afdcd",
+      "renamed_sha256": "2d66eeacd5b3500e724def116283b412d45eba8aa91e4c7facbbeabb500aa3e8",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/TightProjection.lean",
+      "destination": "SafeSerialFour/TightProjection.lean",
+      "source_sha256": "5325ceb042abdc0008f7ed8c41c529c40a20298db6765df05e7914d3cbfa56ac",
+      "renamed_sha256": "f9ef4ac9a2688a41f798129a0e622e20b2257daf6293affc9b3088c1614ee1e5",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/TracedRank.lean",
+      "destination": "SafeSerialFour/TracedRank.lean",
+      "source_sha256": "c5711a2dd7eab9a1dc5836089f2630abb1ae51607b0ae179b7f5a45706153db7",
+      "renamed_sha256": "2f6a4c951fdf74fc664101f41472bc90c2a4399f08e2ab38135212c82bde6912",
+      "renamed_token_count": 3
+    },
+    {
+      "source": "SerialFour/TripleEndpoint.lean",
+      "destination": "SafeSerialFour/TripleEndpoint.lean",
+      "source_sha256": "27b2fc46edc6bb657bbe551b8deea8b6f5c85a5ef616f483c55f5299b7967778",
+      "renamed_sha256": "72f45f45d06be6a07b00b2dbea745a40de17de3c78edfc1c6f56807c77a0a339",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/TripleResidual.lean",
+      "destination": "SafeSerialFour/TripleResidual.lean",
+      "source_sha256": "7910ed54bfa32afd434ac2315ddc3418797ec44bfd3eb1f5c71d8c1f1a5d19c0",
+      "renamed_sha256": "6acb0734310d5e72ff43c3a1ccd0760b88cf2bac23c23266dd70383689f828b9",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/TripleRows.lean",
+      "destination": "SafeSerialFour/TripleRows.lean",
+      "source_sha256": "dc2046bc947ad2b6a65eb0fa81fdc87f3fcad890fb890def82e07e72c12b6ad5",
+      "renamed_sha256": "d5eda839cc4a1aac77c42a5bb9fc0e621d0372f1970b1d401892370591d53310",
+      "renamed_token_count": 4
+    },
+    {
+      "source": "SerialFour/TwoOmitted.lean",
+      "destination": "SafeSerialFour/TwoOmitted.lean",
+      "source_sha256": "c8569b2b50019d88fdc79c38b4cb62762838f3b13bfe7c3f97478856332c256c",
+      "renamed_sha256": "6881d6c565b27ace64146edadde74cbba720fd99118c9075f8663a8ed8d974f3",
+      "renamed_token_count": 5
+    },
+    {
+      "source": "SerialFour/TwoOmittedUnique.lean",
+      "destination": "SafeSerialFour/TwoOmittedUnique.lean",
+      "source_sha256": "1e5d9b38b7236531098c8db8fa571ac3d5dae4622ae5062b3e4f3580fc0b6595",
+      "renamed_sha256": "b6897abd32059c68fb2c24c7ebc549ec763b30791c3d7bad02656dcf3a4e2c8c",
+      "renamed_token_count": 6
+    },
+    {
+      "source": "SerialFour.lean",
+      "destination": "SafeSerialFour.lean",
+      "source_sha256": "ca41dc0a14fcfe4e997ad459d240c37ac11edab702e7f127e305bf232a87ca20",
+      "renamed_sha256": "fbdf4275bfcba1bb659af7f7d59d5b5cdb59a1c41bed2e7406858e5a1ecb9601",
+      "renamed_token_count": 1
+    }
+  ]
+}
