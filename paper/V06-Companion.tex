@@ -17,8 +17,8 @@
 \newcommand{\Ann}{\operatorname{ann}}
 \newcommand{\Span}{\operatorname{span}}
 \title{Serial symmetric exchanges of four prescribed elements outside characteristics two and three}
-\author{Shaohang Ni\\\small AI-assisted mathematical research project}
-\date{30 December 2026\\\small Private manuscript; native and independent kernel verification}
+\author{Shaohang Ni\thanks{Beijing Institute of Technology, Beijing, China. Email: \href{mailto:1120241342@bit.edu.cn}{\nolinkurl{1120241342@bit.edu.cn}}.}}
+\date{30 December 2026\\\small Companion manuscript V06; native and independent kernel verification}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -95,7 +95,7 @@ to \(\mathbb F_5\); the terminal declarations use only
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 The literal ambient-matrix theorem has the same scope. The reduction
 from represented matroids to matrices is mathematical, not a separate
-Mathlib matroid-interface theorem. The exact named export passed nanoda (27,116 declarations, no typechecker errors) and con-ron (25,641 declarations accepted). Senior and human review remain pending; priority and publication acceptance are not claimed.
+Mathlib matroid-interface theorem. The exact named export passed nanoda (27,116 declarations, no typechecker errors) and con-ron (25,641 declarations accepted). This historical companion is accompanied by the separately AI-reviewed V08 supplement. Human peer review and publication acceptance are not claimed; no priority claim is made.
 
 
 
@@ -3644,21 +3644,14 @@ the complementary rank-three projection has field trace zero.
 These facts show that the partner-existence and tight-cut deductions
 in the proof cannot be used without modification in characteristic
 three. The example is not a counterexample to the serial-exchange
-statement: the coordinate-zero block splits off. We leave the
-characteristic-three case unresolved.
+statement: the coordinate-zero block splits off. This companion treats only characteristics other than two and three; the separate V08 supplement proves the characteristic-three case.
 
-\section*{Acknowledgments}
-This study is part of an AI-assisted mathematical research project
-organized by Shaohang Ni. OpenAI's ChatGPT Dot (nicknamed Seed)
-coordinated the research, verification and artifact preparation.
-GPT-6.2 Astra agents developed and independently reviewed the
-proofs and Lean implementation. GPT-6.3 Astra contributed earlier
-research coordination and review. The author organized the experiment
-and accepts responsibility for communicating the result and its
-stated limitations. The machine-checked result is not a substitute
-for independent human peer review.
+\paragraph{Code and verification availability.} The proof sources and verification records are archived at the \href{https://github.com/Niba-C/Serial-Four-Symmetric-Exchange/tree/a6dbdbc3826be0165e757f9d7a1657fd2da3cb17}{pinned proof-source revision}. The present editorial revision leaves the mathematical proof sources and historical verification evidence unchanged.
 
-\clearpage
+\paragraph{AI declaration and author contributions.} Shaohang Ni initiated and organized the project, provided computing resources and coordinated reviews. GPT-6.2 Astra agents coordinated by OpenAI's ChatGPT Dot (Seed) carried out most of the mathematical proof development, Lean formalization, AI review and initial drafting. GPT-6.3 Astra in Codex contributed to research direction and review of the project.
+
+\paragraph{Author responsibility.} Responsibility for the article rests with the human author. No independent human verification of the full proof or journal peer review is claimed.
+
 \begin{thebibliography}{99}
 
 \bibitem{regular}
@@ -3702,7 +3695,7 @@ S.~McGuinness, Serial exchanges in matroids,
 Mira-Cult, \emph{A prescribed set of four can fail}, online manuscript
 in the repository \texttt{Mira-Cult/math}, revision
 \texttt{e0f9cb2e03045303d44c3dd2002ed0d7418c5465}, accessed 29 December 2026.
-\href{https://github.com/Mira-Cult/math/blob/e0f9cb2/notes/combinatorics/serial-symmetric-exchange/manuscripts/prescribed-four.md}{Prescribed-four manuscript}.
+\href{https://github.com/Mira-Cult/math/blob/e0f9cb2e03045303d44c3dd2002ed0d7418c5465/notes/combinatorics/serial-symmetric-exchange/manuscripts/prescribed-four.md}{Prescribed-four manuscript}.
 
 \bibitem{oki-schwarcz}
 T.~Oki and T.~Schwarcz,

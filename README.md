@@ -10,7 +10,7 @@ The theorem concerns some legal ordering of the prescribed set, not every extern
 
 - [V06 companion (46 pages)](paper/V06-Companion.pdf): proof outside characteristics two and three.
 - [V08 sharp-field supplement (25 pages)](paper/V08-SharpFields-Supplement.pdf): characteristic-three proof, errata to V06, and unified field classification.
-- The corresponding LaTeX sources are in [paper/](paper/). These are frozen manuscript versions, retaining their original draft/private labeling. Publishing them here is not a claim of peer-reviewed acceptance or established priority.
+- The corresponding LaTeX sources are in [paper/](paper/). These public editions retain the original proof scopes of V06 and V08, with corrected publication metadata and pinned historical citations. Publishing them here is not a claim of peer-reviewed acceptance or established priority.
 
 ## Formal verification
 
@@ -25,7 +25,7 @@ The source includes the active SafeSerialFour and ExactExchange libraries. Mathl
 
 ## Reproduce
 
-With the pinned Lean toolchain and its bundled independent checkers on PATH:
+With the pinned Lean toolchain and its separately installed independent checkers on PATH:
 
 ```sh
 cd lean
@@ -39,3 +39,7 @@ The replay can require substantial RAM, disk space and time. On a clean checkout
 ## Attribution
 
 Organized by Shaohang Ni, with AI-assisted research, formalization and independent review as described in the manuscripts. Relevant prior results include Kotlar–Ziv, McGuinness, Oki–Schwarcz, Farhat and the previously documented Mira-Cult example, all cited in the manuscripts. GitHub publication is a public research record; human peer review and priority determination remain pending.
+
+## Author and editorial revision
+
+Shaohang Ni, Beijing Institute of Technology, Beijing, China. Email: [1120241342@bit.edu.cn](mailto:1120241342@bit.edu.cn). The 1 January 2027 editorial revision aligns author information, AI contribution and responsibility declarations, and stable source citations. The [pinned proof-source revision](https://github.com/Niba-C/Serial-Four-Symmetric-Exchange/tree/a6dbdbc3826be0165e757f9d7a1657fd2da3cb17) is the already published historical snapshot, not the commit of this revised PDF. Mathematical sources and historical verification evidence are unchanged. See the paper for the exact scope and AI contribution statement.

@@ -15,8 +15,8 @@
 \newcommand{\Iclass}{\mathcal I}
 \title{Serial symmetric exchanges of four prescribed elements outside characteristic two\\[4pt]
 \large Characteristic-three supplement to V06}
-\author{Shaohang Ni\\\small AI-assisted mathematical research project}
-\date{31 December 2026\\\small Private research supplement; native and independent kernel verification complete}
+\author{Shaohang Ni\thanks{Beijing Institute of Technology, Beijing, China. Email: \href{mailto:1120241342@bit.edu.cn}{\nolinkurl{1120241342@bit.edu.cn}}.}}
+\date{31 December 2026\\\small Research supplement V08; native and independent kernel verification complete}
 \begin{document}
 \maketitle
 
@@ -387,11 +387,11 @@ The remainder of V06 \vrefid{lem:usable} and \vrefid{lem:absentpair} now applies
 
 \section{Large and dense zero-trace active donors; the active Gram digraph}
 \label{sec:active}
-The proofs of V06 \vrefid{lem:Olarge} and \vrefid{lem:Odense} (lines 751--1177) use only the now-established support and rank-cut facts, actual partner existence, and explicit local triple and quotient identities. Cases involving a two-active traced donor are vacuous. The total-trace comparison of \(2\) with \(4\) in the dense-\(\Oclass\) calculation remains a contradiction because \(2\ne0\). They prove that every \(\Oclass\) donor has exactly two active coordinates and both factors nondense.
+The proofs of V06 \vrefid{lem:Olarge} and \vrefid{lem:Odense} (V06 source lines 748--1166) use only the now-established support and rank-cut facts, actual partner existence, and explicit local triple and quotient identities. Cases involving a two-active traced donor are vacuous. The total-trace comparison of \(2\) with \(4\) in the dense-\(\Oclass\) calculation remains a contradiction because \(2\ne0\). They prove that every \(\Oclass\) donor has exactly two active coordinates and both factors nondense.
 
-The proofs of V06 \vrefid{lem:pureNtriples} and \vrefid{lem:active3} (lines 1205--1642) apply to the remaining singleton-active \(\N\) and \(\Oclass\) cases. In particular the local retained \(\Oclass\)-pair observation uses only equality of the local pair products and global pair vanishing; the mixed-center calculation has determinant \(-\kappa^2\ne0\). All extensions are actual full extensions as in Section~\ref{sec:principal}, and all absent-pair cuts are the now-valid global ones. No two-active traced case is needed.
+The proofs of V06 \vrefid{lem:pureNtriples} and \vrefid{lem:active3} (V06 source lines 1202--1636) apply to the remaining singleton-active \(\N\) and \(\Oclass\) cases. In particular the local retained \(\Oclass\)-pair observation uses only equality of the local pair products and global pair vanishing; the mixed-center calculation has determinant \(-\kappa^2\ne0\). All extensions are actual full extensions as in Section~\ref{sec:principal}, and all absent-pair cuts are the now-valid global ones. No two-active traced case is needed.
 
-V06 \vrefid{lem:active4} and \vrefid{lem:activedag} (lines 1643--1999) likewise apply with one clarification in the all-\(\Oclass\) rectangle argument. Each possible double rectangle has its only diagonal entry \(1\). The four diagonal identities imply that the number of rectangles of each type is congruent to \(1\pmod3\), hence each occurs at least once. There are exactly four rectangles, so each occurs once as an integer; no unrestricted cast injectivity is asserted. The ensuing unique skip entry is impossible as before. All other support and determinant identities and the finite two-\(\N\), two-\(\Oclass\) certificate use only nonzero products and the preceding facts. The normalized \(\N\) triangle equality \(z+z^{-1}-2=0\) gives \((z-1)^2=0\), hence \(z=1\), identifying rank-one pairing. The shortest active cycles use a nonzero determinant term, with no trace multiplier.
+The doubly labelled V06 lemma \vrefid{lem:active4} and \vrefid{lem:activedag} (V06 source lines 1639--1993) likewise apply with one clarification in the all-\(\Oclass\) rectangle argument. Each possible double rectangle has its only diagonal entry \(1\). The four diagonal identities imply that the number of rectangles of each type is congruent to \(1\pmod3\), hence each occurs at least once. There are exactly four rectangles, so each occurs once as an integer; no unrestricted cast injectivity is asserted. The ensuing unique skip entry is impossible as before. All other support and determinant identities and the finite two-\(\N\), two-\(\Oclass\) certificate use only nonzero products and the preceding facts. The normalized \(\N\) triangle equality \(z+z^{-1}-2=0\) gives \((z-1)^2=0\), hence \(z=1\), identifying rank-one pairing. The shortest active cycles use a nonzero determinant term, with no trace multiplier.
 
 It follows that all principal active minors of sizes \(2,3,4\) vanish and the active digraph after identifying all \(\N\) into a single vertex and deleting the resulting internal self-loops is a finite directed acyclic graph. This conclusion was not assumed in the preceding full-Gram connectivity argument.
 
@@ -670,12 +670,15 @@ The prescribed-four property is stronger than ordinary rank-four full reversal, 
 For two disjoint rank-five bases \(A,B\) and any \(a\in A\), apply the theorem to \(A\setminus\{a\}\). After four exchanges the bases have the form \(\{a\}\cup Y\) and \((A\setminus\{a\})\cup\{b\}\), where \(b\) is the unique member of \(B\setminus Y\). Exchanging \(a,b\) then reverses them, so exactly five swaps suffice and \(a\) is last. This is an elementary consequence, not a separately machine-checked or new rank-five theorem: the prior Mira-Cult manuscript~\cite{mira-r5} states a stronger all-matroid result. A focused primary-literature comparison through December 31, 2026 found no retrieved proof subsuming our main general positive statement; this is not a claim of priority.
 
 \clearpage
-\section*{Acknowledgments}
-The project was organized by Shaohang Ni. OpenAI's ChatGPT Dot (Seed) and its GPT-6.2 Astra research agents contributed the ordinary proof, independent audits, and preceding formal development. GPT-6.3 Astra contributed an independent senior mathematical review, including the corrected triangular terminal argument and integration clarifications above. The author coordinates the project and assumes responsibility for communicating the work and its limitations. Human peer review and publication acceptance are not claimed.
+\paragraph{Code and verification availability.} The proof sources and verification records are archived at the \href{https://github.com/Niba-C/Serial-Four-Symmetric-Exchange/tree/a6dbdbc3826be0165e757f9d7a1657fd2da3cb17}{pinned proof-source revision}. The present editorial revision leaves the mathematical proof sources and historical verification evidence unchanged.
+
+\paragraph{AI declaration and author contributions.} Shaohang Ni initiated and organized the project, provided computing resources and coordinated reviews. GPT-6.2 Astra agents coordinated by OpenAI's ChatGPT Dot (Seed) carried out most of the mathematical proof development, Lean formalization, AI review and initial drafting. GPT-6.3 Astra in Codex reviewed the mathematics. The independent GPT-6.3 Astra review included the corrected triangular terminal argument and its integration.
+
+\paragraph{Author responsibility.} Responsibility for the article rests with the human author. No independent human verification of the full proof or journal peer review is claimed.
 
 \begin{thebibliography}{9}
 \bibitem{v06}
-S.~Ni, \emph{Serial symmetric exchanges of four prescribed elements outside characteristics two and three}, private manuscript V06, December 30, 2026. Lemma labels and cited line numbers refer to that exact separately verified revision.
+S.~Ni, \emph{Serial symmetric exchanges of four prescribed elements outside characteristics two and three}, companion manuscript V06, December 30, 2026. Lemma labels and cited line numbers refer to the exact separately verified historical revision: \href{https://github.com/Niba-C/Serial-Four-Symmetric-Exchange/blob/a6dbdbc3826be0165e757f9d7a1657fd2da3cb17/paper/V06-Companion.tex}{pinned V06 source}.
 \bibitem{mira}
 Mira-Cult, \emph{A prescribed set of four can fail}, online manuscript, revision \texttt{e0f9cb2e03045303d44c3dd2002ed0d7418c5465}, \href{https://github.com/Mira-Cult/math/blob/e0f9cb2e03045303d44c3dd2002ed0d7418c5465/notes/combinatorics/serial-symmetric-exchange/manuscripts/prescribed-four.md}{pinned source}.
 \bibitem{farhat-v2}
@@ -683,7 +686,7 @@ S.~Farhat, \emph{First and final partners in serial symmetric basis exchange}, H
 \bibitem{oki-v3}
 T.~Oki and T.~Schwarcz, \emph{Generalizing the Multiple Exchange Property for Matroid Bases}, arXiv:2511.16021v3, July 2026. \href{https://arxiv.org/abs/2511.16021v3}{Preprint}.
 \bibitem{mira-r5}
-Mira-Cult, online manuscript on prescribed-last exchange in rank five, revision \texttt{e0f9cb2}. \href{https://raw.githubusercontent.com/Mira-Cult/math/e0f9cb2/notes/combinatorics/serial-symmetric-exchange/manuscripts/rank-five-last.md}{Pinned source}.
+Mira-Cult, online manuscript on prescribed-last exchange in rank five, revision \texttt{e0f9cb2e03045303d44c3dd2002ed0d7418c5465}. \href{https://raw.githubusercontent.com/Mira-Cult/math/e0f9cb2e03045303d44c3dd2002ed0d7418c5465/notes/combinatorics/serial-symmetric-exchange/manuscripts/rank-five-last.md}{Pinned source}.
 \end{thebibliography}
 \end{document}
 
